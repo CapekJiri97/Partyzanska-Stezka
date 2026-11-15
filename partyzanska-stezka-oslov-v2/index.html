@@ -1,0 +1,2583 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Partyzánská stezka Oslov – Interaktivní průvodce</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,500;0,600;0,700;0,800;1,300;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      /* Butter white / aged yellowed plastic palette */
+      --bg-desk: #DDD3B6;
+      --plastic-base: #F6F0DC;
+      --plastic-light: #FCF9EE;
+      --plastic-shade: #EAE1C3;
+      --plastic-border: #C4B896;
+      --ink-black: #151412;
+      --ink-muted: #4A463B;
+      /* 1. akcent: lesní zelená (úkoly, kvíz, scroll na úkoly) */
+      --accent-forest: #243E2C;
+      --accent-forest-hover: #182B1E;
+      /* 2. akcent (třetí výrazná barva): teplá terakota pro tlačítko "O partyzánské stezce" a památník */
+      --accent-terracotta: #8F331E;
+      --accent-terracotta-hover: #702615;
+      --shadow-plastic: 0 8px 0 #C4B896, 0 16px 32px rgba(21, 20, 18, 0.18);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg-desk);
+      background-image:
+        radial-gradient(rgba(21, 20, 18, 0.04) 1px, transparent 0),
+        linear-gradient(180deg, #E2D9BE 0%, #D5CAA9 100%);
+      background-size: 16px 16px, 100% 100%;
+      color: var(--ink-black);
+      line-height: 1.65;
+      padding: 16px 12px 48px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app-wrapper {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    /* Hlavní plastová cedule */
+    .sign-board {
+      position: relative;
+      background: linear-gradient(165deg, var(--plastic-light) 0%, var(--plastic-base) 55%, var(--plastic-shade) 100%);
+      border: 3px solid var(--ink-black);
+      border-radius: 20px;
+      padding: 28px 22px 26px;
+      box-shadow: var(--shadow-plastic), inset 0 2px 0 rgba(255, 255, 255, 0.85);
+    }
+
+    /* Dekorativní nýty v rozích cedule */
+    .rivet {
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #FFFDF7, #B8AE8E);
+      border: 1.5px solid var(--ink-black);
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.8);
+    }
+    .rivet.tl { top: 12px; left: 12px; }
+    .rivet.tr { top: 12px; right: 12px; }
+    .rivet.bl { bottom: 12px; left: 12px; }
+    .rivet.br { bottom: 12px; right: 12px; }
+
+    /* =========================================
+       HORNÍ AKČNÍ LIŠTA
+       ========================================= */
+    .top-action-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 2px dashed var(--plastic-border);
+    }
+
+    .btn-about-trail {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--accent-terracotta);
+      color: var(--plastic-light);
+      border: 2px solid var(--ink-black);
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 800;
+      text-decoration: none;
+      cursor: pointer;
+      box-shadow: 0 3px 0 var(--ink-black);
+      transition: transform 0.12s ease, background-color 0.15s ease;
+    }
+
+    .btn-about-trail:hover {
+      background: var(--accent-terracotta-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-about-trail:active {
+      transform: translateY(1px);
+      box-shadow: 0 1px 0 var(--ink-black);
+    }
+
+    .btn-scroll-tasks {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--accent-forest);
+      color: var(--plastic-light);
+      border: 2px solid var(--ink-black);
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 3px 0 var(--ink-black);
+      transition: transform 0.12s ease, background-color 0.15s ease;
+    }
+
+    .btn-scroll-tasks:hover {
+      background: var(--accent-forest-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-scroll-tasks:active {
+      transform: translateY(1px);
+      box-shadow: 0 1px 0 var(--ink-black);
+    }
+
+    /* Hlavička zastavení */
+    .stop-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--ink-black);
+      color: var(--plastic-light);
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 5px 12px;
+      border-radius: 6px;
+      margin-bottom: 12px;
+    }
+
+    .stop-meta.memorial-badge {
+      background: var(--accent-terracotta);
+    }
+
+    h1 {
+      font-size: clamp(1.45rem, 4vw, 2.05rem);
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      color: var(--ink-black);
+      margin-bottom: 18px;
+    }
+
+    /* =========================================
+       OTOČNÉ KARTIČKY (PRO CEDULI V TERÉNU I ÚKOL)
+       ========================================= */
+    .flip-wrapper {
+      perspective: 1200px;
+      margin-bottom: 24px;
+    }
+
+    .flip-card {
+      display: grid;
+      transform-style: preserve-3d;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .flip-card.is-flipped {
+      transform: rotateY(180deg);
+    }
+
+    .flip-face {
+      grid-area: 1 / 1;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border: 2.5px solid var(--ink-black);
+      border-radius: 14px;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .flip-front {
+      background: var(--plastic-light);
+      box-shadow: 0 5px 0 var(--ink-black);
+    }
+
+    .flip-back {
+      background: #EFE7CC;
+      transform: rotateY(180deg);
+      box-shadow: 0 5px 0 var(--ink-black);
+    }
+
+    .irl-card .flip-front {
+      background: rgba(252, 249, 238, 0.9);
+    }
+
+    .irl-card .flip-back {
+      background: #F3ECD4;
+    }
+
+    .task-kicker {
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-forest);
+    }
+
+    .task-kicker.terracotta {
+      color: var(--accent-terracotta);
+    }
+
+    .task-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      margin-top: 2px;
+    }
+
+    .task-text {
+      font-size: 0.96rem;
+      font-weight: 600;
+      line-height: 1.6;
+    }
+
+    .btn-flip {
+      align-self: flex-start;
+      appearance: none;
+      background: var(--ink-black);
+      color: var(--plastic-light);
+      border: 2px solid var(--ink-black);
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.12s ease, background-color 0.15s ease;
+    }
+
+    .btn-flip:hover {
+      background: var(--accent-forest);
+      transform: translateY(-1px);
+    }
+
+    .btn-flip.secondary {
+      background: transparent;
+      color: var(--ink-black);
+    }
+
+    .btn-flip.secondary:hover {
+      background: rgba(21, 20, 18, 0.08);
+    }
+
+    /* =========================================
+       HLAVNÍ HISTORICKÝ TEXT A TEMATICKÝ NADPIS
+       ========================================= */
+    .story-section-header {
+      margin: 26px 0 16px;
+      padding-bottom: 10px;
+      border-bottom: 3px solid var(--ink-black);
+    }
+
+    .story-section-header h2 {
+      font-size: 1.35rem;
+      font-weight: 800;
+      line-height: 1.25;
+      color: var(--ink-black);
+    }
+
+    .story-block h3 {
+      font-size: 1.12rem;
+      font-weight: 800;
+      margin: 22px 0 8px;
+      color: var(--ink-black);
+    }
+
+    .story-block p {
+      font-weight: 600;
+      font-size: 0.98rem;
+      margin-bottom: 12px;
+      color: var(--ink-black);
+    }
+
+    .story-block ul {
+      margin: 10px 0 16px 20px;
+    }
+
+    .story-block li {
+      font-weight: 600;
+      font-size: 0.96rem;
+      margin-bottom: 8px;
+    }
+
+    .story-block strong {
+      font-weight: 800;
+    }
+
+    /* =========================================
+       DOBOVÉ FOTOGRAFIE A GALERIE (S ZOOMEM)
+       ========================================= */
+    .photo-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin: 18px 0;
+    }
+
+    .photo-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 12px;
+      margin: 18px 0;
+    }
+
+    .archival-figure {
+      background: var(--plastic-light);
+      border: 2px solid var(--ink-black);
+      border-radius: 12px;
+      padding: 8px;
+      margin: 16px 0;
+      box-shadow: 0 3px 0 var(--plastic-border);
+    }
+
+    .photo-grid-2 .archival-figure,
+    .photo-grid-3 .archival-figure {
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .archival-figure img {
+      width: 100%;
+      height: auto;
+      max-height: 360px;
+      object-fit: cover;
+      border-radius: 7px;
+      border: 1px solid var(--plastic-border);
+      display: block;
+      cursor: zoom-in;
+      transition: transform 0.15s ease;
+    }
+
+    .archival-figure.portrait img {
+      object-fit: contain;
+      background: #E7DFC6;
+      max-height: 300px;
+    }
+
+    .archival-figure.contain-img img {
+      object-fit: contain;
+      background: #E7DFC6;
+      max-height: 440px;
+    }
+
+    .archival-figure img:hover {
+      transform: scale(1.01);
+    }
+
+    .archival-figure figcaption {
+      margin-top: 8px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      line-height: 1.4;
+      color: var(--ink-muted);
+      text-align: center;
+    }
+
+    .letter-card {
+      background: var(--plastic-light);
+      border-left: 4px solid var(--ink-black);
+      border-top: 1px solid var(--plastic-border);
+      border-right: 1px solid var(--plastic-border);
+      border-bottom: 1px solid var(--plastic-border);
+      border-radius: 0 10px 10px 0;
+      padding: 12px 16px;
+      margin-bottom: 10px;
+      font-size: 0.93rem;
+      font-weight: 600;
+    }
+
+    /* =========================================
+       STRÁNKA KŘÍŽE (21 POPRAVENÝCH) – SEZNAM A KARTA
+       ========================================= */
+    .history-details {
+      background: rgba(252, 249, 238, 0.82);
+      border: 2px solid var(--ink-black);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin: 16px 0 22px;
+    }
+
+    .history-details summary {
+      font-weight: 800;
+      font-size: 0.98rem;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .history-details summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .history-details summary::after {
+      content: "Rozbalit ▼";
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 4px 9px;
+      border-radius: 6px;
+      border: 1.5px solid var(--ink-black);
+      background: var(--plastic-shade);
+      flex-shrink: 0;
+    }
+
+    .history-details[open] summary::after {
+      content: "Skrýt ▲";
+    }
+
+    .history-details-body {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1.5px dashed var(--plastic-border);
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 12px 0 16px;
+    }
+
+    .filter-pill {
+      appearance: none;
+      background: var(--plastic-base);
+      border: 2px solid var(--ink-black);
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--ink-black);
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .filter-pill:hover {
+      background: #FFFDF7;
+    }
+
+    .filter-pill.active {
+      background: var(--ink-black);
+      color: var(--plastic-light);
+    }
+
+    /* Karta vybraného hrdiny (objeví se po kliknutí na jméno) */
+    .hero-detail-card {
+      display: none;
+      background: var(--plastic-light);
+      border: 3px solid var(--ink-black);
+      border-radius: 16px;
+      padding: 20px;
+      margin: 18px 0 22px;
+      box-shadow: 0 6px 0 var(--ink-black);
+      animation: fadeSlideIn 0.25s ease;
+    }
+
+    .hero-detail-card.visible {
+      display: block;
+    }
+
+    .hero-card-top {
+      display: flex;
+      gap: 18px;
+      align-items: flex-start;
+      margin-bottom: 14px;
+    }
+
+    .hero-card-photo {
+      flex-shrink: 0;
+      width: 128px;
+      border: 2px solid var(--ink-black);
+      border-radius: 10px;
+      overflow: hidden;
+      background: #E7DFC6;
+      box-shadow: 0 3px 0 var(--plastic-border);
+    }
+
+    .hero-card-photo img {
+      width: 100%;
+      height: 170px;
+      object-fit: cover;
+      display: block;
+      cursor: zoom-in;
+    }
+
+    .hero-card-header-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .hero-card-num {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      background: var(--accent-terracotta);
+      color: var(--plastic-light);
+      padding: 3px 9px;
+      border-radius: 6px;
+      margin-bottom: 6px;
+    }
+
+    .hero-card-name {
+      font-size: 1.32rem;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 8px;
+    }
+
+    .hero-meta-box {
+      background: var(--plastic-base);
+      border: 1.5px solid var(--plastic-border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      line-height: 1.5;
+    }
+
+    .hero-meta-box div + div {
+      margin-top: 4px;
+      padding-top: 4px;
+      border-top: 1px dashed var(--plastic-border);
+    }
+
+    .hero-card-story {
+      font-size: 0.96rem;
+      font-weight: 600;
+      line-height: 1.65;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 2px dashed var(--plastic-border);
+    }
+
+    .hero-card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1.5px solid var(--plastic-border);
+    }
+
+    /* Seznam 21 jmen */
+    .names-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+      gap: 10px;
+      margin: 14px 0 24px;
+    }
+
+    .name-chip {
+      appearance: none;
+      width: 100%;
+      text-align: left;
+      background: var(--plastic-light);
+      border: 2px solid var(--ink-black);
+      border-radius: 12px;
+      padding: 9px 11px;
+      font-family: inherit;
+      color: var(--ink-black);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      box-shadow: 0 3px 0 var(--ink-black);
+      transition: transform 0.12s ease, background-color 0.15s ease;
+    }
+
+    .name-chip:hover {
+      background: #FFFDF7;
+      transform: translateY(-2px);
+    }
+
+    .name-chip.active {
+      background: var(--ink-black);
+      color: var(--plastic-light);
+    }
+
+    .name-chip-avatar {
+      flex-shrink: 0;
+      width: 44px;
+      height: 54px;
+      border-radius: 7px;
+      object-fit: cover;
+      border: 1.5px solid var(--ink-black);
+      background: #E7DFC6;
+    }
+
+    .name-chip.active .name-chip-avatar {
+      border-color: var(--plastic-light);
+    }
+
+    .name-chip-info {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .name-chip-title {
+      font-size: 0.92rem;
+      font-weight: 800;
+      line-height: 1.25;
+    }
+
+    .name-chip-sub {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .name-chip.active .name-chip-sub {
+      color: #D7CEB2;
+    }
+
+    .commanders-box {
+      background: rgba(252, 249, 238, 0.85);
+      border: 2px solid var(--ink-black);
+      border-radius: 14px;
+      padding: 18px;
+      margin-top: 24px;
+    }
+
+    .commanders-box h3 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .commanders-box p {
+      font-weight: 600;
+      font-size: 0.95rem;
+      margin-bottom: 10px;
+    }
+
+    /* =========================================
+       INTERAKTIVNÍ SEKCE DOLE (ÚKOLY A KVÍZ)
+       ========================================= */
+    .interactive-divider {
+      border: 0;
+      height: 3px;
+      background: var(--ink-black);
+      margin: 32px 0 24px;
+    }
+
+    .quiz-box {
+      background: var(--plastic-light);
+      border: 2.5px solid var(--ink-black);
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: 0 5px 0 var(--ink-black);
+    }
+
+    .quiz-question {
+      font-size: 1.08rem;
+      font-weight: 800;
+      margin: 6px 0 14px;
+    }
+
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .quiz-option {
+      appearance: none;
+      width: 100%;
+      text-align: left;
+      background: var(--plastic-base);
+      border: 2px solid var(--ink-black);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--ink-black);
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      transition: background-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .quiz-option:hover:not(:disabled) {
+      background: #FFFDF7;
+      transform: translateX(3px);
+    }
+
+    .quiz-option.wrong {
+      background: #F6DFD9;
+      border-color: var(--accent-terracotta);
+      color: var(--accent-terracotta);
+      animation: shake 0.32s ease;
+    }
+
+    .quiz-option.correct {
+      background: var(--accent-forest);
+      border-color: var(--accent-forest);
+      color: var(--plastic-light);
+    }
+
+    .quiz-option:disabled {
+      cursor: default;
+    }
+
+    .opt-letter {
+      font-weight: 800;
+      min-width: 22px;
+    }
+
+    .quiz-feedback {
+      margin-top: 14px;
+      font-size: 0.95rem;
+      font-weight: 800;
+      min-height: 24px;
+    }
+
+    .quiz-feedback.is-wrong {
+      color: var(--accent-terracotta);
+    }
+
+    .quiz-feedback.is-correct {
+      color: var(--accent-forest);
+    }
+
+    .cipher-reveal {
+      display: none;
+      margin-top: 12px;
+      padding: 14px;
+      background: #EFE7CC;
+      border: 2px solid var(--ink-black);
+      border-radius: 10px;
+      text-align: center;
+    }
+
+    .cipher-reveal.visible {
+      display: block;
+    }
+
+    .cipher-reveal-label {
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+    }
+
+    .cipher-word {
+      font-size: 1.55rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: var(--ink-black);
+      margin-top: 4px;
+    }
+
+    .memory-reminder {
+      margin-top: 14px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--plastic-border);
+      font-style: italic;
+      font-weight: 300;
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+      line-height: 1.45;
+    }
+
+    /* =========================================
+       ÚKOL 6 (FINÁLNÍ ODEMČENÍ ŠIFRY)
+       ========================================= */
+    .finale-box {
+      background: var(--plastic-light);
+      border: 2.5px solid var(--ink-black);
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: 0 5px 0 var(--ink-black);
+    }
+
+    .cipher-inputs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 10px;
+      margin: 16px 0;
+    }
+
+    .cipher-field label {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+      color: var(--ink-muted);
+    }
+
+    .cipher-field input {
+      width: 100%;
+      background: var(--plastic-base);
+      border: 2px solid var(--ink-black);
+      border-radius: 8px;
+      padding: 10px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--ink-black);
+    }
+
+    .cipher-field input:focus {
+      outline: none;
+      background: #FFFDF7;
+      box-shadow: 0 0 0 3px rgba(36, 62, 44, 0.25);
+    }
+
+    .finale-unlocked {
+      display: none;
+      margin-top: 18px;
+      padding: 18px;
+      background: var(--accent-forest);
+      color: var(--plastic-light);
+      border-radius: 12px;
+      border: 2px solid var(--ink-black);
+    }
+
+    .finale-unlocked.visible {
+      display: block;
+    }
+
+    .finale-unlocked h3 {
+      font-size: 1.18rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+      letter-spacing: 0.02em;
+    }
+
+    .finale-unlocked p {
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    /* =========================================
+       HOMEPAGE ("O PARTYZÁNSKÉ STEZCE")
+       ========================================= */
+    .home-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      margin: 18px 0 24px;
+    }
+
+    .stat-card {
+      background: var(--plastic-light);
+      border: 2px solid var(--ink-black);
+      border-radius: 12px;
+      padding: 12px 14px;
+      box-shadow: 0 3px 0 var(--ink-black);
+    }
+
+    .stat-value {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--accent-forest);
+      line-height: 1.2;
+    }
+
+    .stat-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      margin-top: 3px;
+    }
+
+    .how-it-works {
+      background: rgba(252, 249, 238, 0.85);
+      border: 2px solid var(--ink-black);
+      border-radius: 14px;
+      padding: 18px;
+      margin: 20px 0 24px;
+    }
+
+    .how-it-works h3 {
+      font-size: 1.1rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .steps-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .steps-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .step-num {
+      flex-shrink: 0;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--ink-black);
+      color: var(--plastic-light);
+      font-size: 0.8rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2px;
+    }
+
+    .stops-directory {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin: 14px 0 22px;
+    }
+
+    .stop-dir-card {
+      appearance: none;
+      width: 100%;
+      text-align: left;
+      background: var(--plastic-light);
+      border: 2px solid var(--ink-black);
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-family: inherit;
+      color: var(--ink-black);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 3px 0 var(--ink-black);
+      transition: transform 0.12s ease, background-color 0.15s ease;
+    }
+
+    .stop-dir-card:hover {
+      background: #FFFDF7;
+      transform: translateX(3px);
+    }
+
+    .stop-dir-card.memorial-dir {
+      background: #F9F2DF;
+      border-style: dashed;
+    }
+
+    .stop-dir-num {
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-terracotta);
+    }
+
+    .stop-dir-title {
+      font-size: 1rem;
+      font-weight: 800;
+      margin-top: 2px;
+    }
+
+    .stop-dir-status {
+      flex-shrink: 0;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 5px 10px;
+      border-radius: 8px;
+      border: 1.5px solid var(--ink-black);
+      background: var(--plastic-shade);
+    }
+
+    .stop-dir-status.done {
+      background: var(--accent-forest);
+      color: var(--plastic-light);
+    }
+
+    /* =========================================
+       SPODNÍ PŘECHOD A FOOTER MODUL
+       ========================================= */
+    .bottom-nav-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 26px;
+      padding-top: 18px;
+      border-top: 2px dashed var(--plastic-border);
+    }
+
+    .pager-group {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pager-btn {
+      appearance: none;
+      background: var(--plastic-base);
+      border: 2px solid var(--ink-black);
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: var(--ink-black);
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .pager-btn:hover:not(:disabled) {
+      background: #FFFDF7;
+    }
+
+    .pager-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    /* Footer modul */
+    .qr-footer {
+      margin-top: 20px;
+      background: var(--plastic-shade);
+      border: 2.5px solid var(--ink-black);
+      border-radius: 16px;
+      padding: 14px 14px 16px;
+      box-shadow: 0 5px 0 var(--ink-black);
+    }
+
+    .qr-footer-header {
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .qr-tabs {
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      gap: 6px;
+    }
+
+    .qr-tab {
+      appearance: none;
+      background: var(--plastic-light);
+      border: 2px solid var(--ink-black);
+      border-radius: 8px;
+      padding: 8px 3px;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--ink-black);
+      cursor: pointer;
+      transition: transform 0.1s ease, background-color 0.15s ease;
+    }
+
+    .qr-tab:hover {
+      background: #FFFDF7;
+      transform: translateY(-1px);
+    }
+
+    .qr-tab.active {
+      background: var(--ink-black);
+      color: var(--plastic-light);
+    }
+
+    .qr-tab.home-tab {
+      border-color: var(--accent-terracotta);
+      color: var(--accent-terracotta);
+    }
+
+    .qr-tab.home-tab.active {
+      background: var(--accent-terracotta);
+      color: var(--plastic-light);
+      border-color: var(--ink-black);
+    }
+
+    .qr-tab.memorial-tab {
+      background: #F4EAD0;
+    }
+
+    .qr-tab.memorial-tab.active {
+      background: var(--ink-black);
+      color: var(--plastic-light);
+    }
+
+    /* =========================================
+       LIGHTBOX PRO ZVĚTŠENÍ FOTOGRAFIÍ
+       ========================================= */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(21, 20, 18, 0.9);
+      padding: 20px;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox img {
+      max-width: 95vw;
+      max-height: 80vh;
+      border: 3px solid var(--plastic-light);
+      border-radius: 10px;
+      background: #151412;
+    }
+
+    .lightbox-caption {
+      color: var(--plastic-light);
+      font-size: 0.92rem;
+      font-weight: 700;
+      text-align: center;
+      max-width: 680px;
+    }
+
+    .lightbox-close {
+      appearance: none;
+      background: var(--plastic-light);
+      color: var(--ink-black);
+      border: 2px solid var(--ink-black);
+      border-radius: 8px;
+      padding: 8px 16px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      75% { transform: translateX(5px); }
+    }
+
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 680px) {
+      .sign-board {
+        padding: 24px 15px 22px;
+      }
+      .qr-tabs {
+        grid-template-columns: repeat(4, 1fr);
+      }
+      .photo-grid-2 {
+        grid-template-columns: 1fr;
+      }
+      .hero-card-top {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+      .hero-card-photo {
+        width: 150px;
+      }
+      .hero-card-photo img {
+        height: 200px;
+      }
+      .hero-meta-box {
+        text-align: left;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="app-wrapper">
+    <!-- Hlavní plocha plastové cedule (zežloutlý plast / butter white) -->
+    <main class="sign-board" id="sign-board">
+      <span class="rivet tl" aria-hidden="true"></span>
+      <span class="rivet tr" aria-hidden="true"></span>
+      <span class="rivet bl" aria-hidden="true"></span>
+      <span class="rivet br" aria-hidden="true"></span>
+
+      <div id="page-container"></div>
+    </main>
+
+    <!-- Footer modul s názvem stezky a přepínáním Úkol 1 – Úkol 6 + Kříž (21) -->
+    <footer class="qr-footer" aria-label="Navigace Partyzánské stezky Oslov">
+      <div class="qr-footer-header">
+        <span>Partyzánská stezka Oslov</span>
+        <span id="footer-counter">Úvodní stránka</span>
+      </div>
+      <div class="qr-tabs" id="qr-tabs"></div>
+    </footer>
+  </div>
+
+  <!-- Lightbox pro zvětšení historických fotek a portrétů -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Zvětšená fotografie">
+    <img id="lightbox-img" src="" alt="" />
+    <div class="lightbox-caption" id="lightbox-caption"></div>
+    <button type="button" class="lightbox-close" id="lightbox-close">Zavřít náhled ✕</button>
+  </div>
+
+  <script>
+    // =========================================================================
+    // DATA VŠECH 6 ÚKOLŮ / ZASTAVENÍ DLE "obsah stezky.docx"
+    // =========================================================================
+    const STOPS_DATA = [
+      {
+        id: 1,
+        badge: "1. ZASTAVENÍ • ÚKOL 1 (1 / 6)",
+        title: "Úvodní zastavení po cestě – Kdo byli partyzáni a co dělali?",
+        irlTitle: "Kdo byli muži v lesích „Mezi dvěma řekami“?",
+        irlText: "Vstupujete do lesů, kde se v letech 1942–1945 psaly jedny z nejstatečnějších i nejtragičtějších kapitol protinacistického odboje v jižních Čechách. V době nejtvrdšího teroru po heydrichiádě zde vznikla Ilegální odbojová skupina Oslov. Tvořili ji muži skrývající se v podzemních bunkrech i desítky obyčejných místních rodin, které jim s nasazením vlastních životů pomáhaly.",
+        storyHeading: "Příběh ilegální skupiny Oslov (1942–1945)",
+        storyHtml: `
+          <p>Píše se podzim roku 1942. Československo je sevřeno nacistickou okupací, přídělovým systémem a terorem po heydrichiádě. Za poslech zahraničního rozhlasu, neodevzdání obilí či masa z domácí porážky nebo za podání kusu chleba hledané osobě hrozí zatčení a trest smrti. Přesto se v hlubokých lesích mezi řekami Otavou, Vltavou a Lomnicí – v okolí Oslova, Zvíkovského Podhradí a Tuklek – rodí silné podzemní hnutí: <strong>Ilegální odbojová skupina Oslov</strong>.</p>
+
+          <h3>Kdo byli tito „partyzáni“ a odbojáři?</h3>
+          <p>Nebyla to žádná cizí armáda. Jádro skupiny tvořili tři političtí emisaři a muži na útěku před gestapem – politický organizátor <strong>Josef Lanc</strong> (krycím jménem <em>Černý Petr</em>), zkušený odbojář <strong>Josef Raiskup</strong> (<em>Velký Pepík</em>) a pražská spojka <strong>Josef Matějka</strong> (<em>Emil</em>). Ti se nejprve ukrývali v několika domácnostech (např. na statku rolníka Františka Charváta) a později žili v naprostém utajení v podzemních lesních bunkrech. Kolem nich však vznikla obrovská neviditelná síť desítek „obyčejných“ místních lidí: lesních hajných, rolníků, vorařů, řezníků, holičů, českých četníků, poštmistrů i mladých chlapců a žen. Přes den normálně pracovali na polích a v lesích, v noci nasazovali životy.</p>
+
+          <div class="photo-grid-2">
+            <figure class="archival-figure portrait">
+              <img src="img/01-josef-raiskup.jpg" alt="Josef Raiskup" loading="lazy" />
+              <figcaption>Josef Raiskup („Velký Pepík“)</figcaption>
+            </figure>
+            <figure class="archival-figure portrait">
+              <img src="img/02-josef-lanc.jpg" alt="Josef Lanc" loading="lazy" />
+              <figcaption>Josef Lanc („Černý Petr“)</figcaption>
+            </figure>
+          </div>
+
+          <h3>Jaká byla jejich náplň práce a proč existovali?</h3>
+          <p>Jejich cílem bylo oslabit nacistickou válečnou mašinérii, udržet v lidech naději a připravit region na ozbrojené povstání.</p>
+          <ul>
+            <li><strong>Informační boj:</strong> V podzemním bunkru na rozmnožovacím stroji tiskli tisíce protinacistických letáků a ilegální časopis Rudé právo. Šířili pravdivé zprávy z fronty zachycené na tajně sestrojených krátkovlnných vysílačkách.</li>
+            <li><strong>Záchrana životů:</strong> V lesních krytech (v Lísku, Petříkově, Říčkách) a na samotách ukrývali ruské a západní válečné zajatce, uprchlíky z nacistických táborů i lidi hledané gestapem.</li>
+            <li><strong>Sabotáže a zbraně:</strong> Shromažďovali zbraně, trhaviny (které horníci pašovali z příbramských dolů a dělníci po součástkách vynášeli ze strakonické zbrojovky), vyhazovali do povětří železniční tratě a dávali zápalné „hubky“ do železničních vagónů.</li>
+            <li><strong>Příprava na svobodu:</strong> Zakládali tajné tříčlenné buňky (tzv. trojky) a revoluční národní výbory, které měly na konci války převzít moc v obcích.</li>
+          </ul>
+        `,
+        fieldTask: "Na této stezce vás čeká 6 zastavení. Na prvních pěti získáte vždy jedno slovo do tajné partyzánské šifry, kterou na konci stezky u Oslova odemknete!",
+        quiz: {
+          question: "Jaké krycí jméno používal hlavní velitel oslovské skupiny Josef Lanc?",
+          options: [
+            { letter: "A", text: "Bílý Vlk", word: "POŠTOLKA", correct: false },
+            { letter: "B", text: "Černý Petr", word: "SPOJKA", correct: true },
+            { letter: "C", text: "Lesov", word: "STRÝČEK", correct: false }
+          ]
+        }
+      },
+      {
+        id: 2,
+        badge: "2. ZASTAVENÍ • ÚKOL 2 (2 / 6)",
+        title: "Hájovna Lísek – Srdce odboje a osudná past",
+        irlTitle: "HÁJOVNA LÍSEK",
+        irlText: "Hlavní centrum zdejšího odboje a útočiště velitelů skupiny Josefa Lance, Josefa Raiskupa a Josefa Matějky. Právě zde proběhla první ilegální schůze organizace. Lesní hajný Josef Dráb s manželkou Vlastou a bratrem Bohumilem patřili k nejaktivnějším členům odboje. Za svou statečnost byli v roce 1944 popraveni nacisty v Praze na Pankráci.",
+        storyHeading: "Tajný štáb u Drábových a osudný 11. srpen 1943",
+        storyHtml: `
+          <figure class="archival-figure contain-img">
+            <img src="img/03-hajovna-lisek.jpg" alt="Dobová fotografie hájovny Lísek" loading="lazy" />
+            <figcaption>Dobový snímek hájovny Lísek – hlavního štábu a křižovatky odbojářů</figcaption>
+          </figure>
+
+          <h3>Zázemí u Drábových</h3>
+          <p>Zdejší hájovna nebyla jen obyčejným domem lesníka, ale hlavním štábem a křižovatkou odbojářů. Když v květnu 1943 dorazila vlakem do Vlastce pražská spojka Josef Matějka, vedla jeho první cesta právě sem – do kuchyně hájovny Lísek. U stolu tu sedával velitel Lanc s Raiskupem, zatímco sedlák František Charvát z Oslova a Matěj Vlk ze samot sem v noci nosili potraviny. Odtud se nově příchozí odváděli do lesních bunkrů.</p>
+
+          <h3>Srpnová past (11. srpna 1943)</h3>
+          <p>Skupina byla nejprve zpozorována lesními dělníky, kteří poslali udavačský dopis gestapu. Statečný poštmistr v Záhoří dopis sice zadržel a spolu s vrchním četnickým strážmistrem ho zničili, dělníci si však brzy vynutili zakročení přímo na četnické stanici. Zároveň gestapo v Praze zatklo bratra velitele skupiny, Oldřicha Lance. Po krutém mučení gumovými hadicemi (kdy trpěl vředem na dvanácterníku) ho pod pohrůžkou vyvraždění rodiny donutili dělat „volavku“.</p>
+          <p>Ráno 11. srpna 1943 přijela k oslovskému lesu čtyři auta klatovského gestapa v čele s obávaným šéfem Winkelhoferem a gestapákem Ruprechtem. Devět gestapáků se převléklo do mysliveckých a lesnických uniforem s kulovnicemi přes rameno, aby v lese nebudili pozornost! Zmučený Oldřich Lanc musel dojít do hájovny Lísek a požádat hajného Josefa Drába, aby předal lživý dopis bratrovi v bunkru. Dráb netušil, že jde o past – předal dopis do bunkru a domluvil schůzku na 15. hodinu v hájovně Petříkov u soutoku. Když se zamyšlený hajný Dráb vracel k Lísku, vyskočil z houštin gestapák, s namířenou pistolí a výkřikem „Halt!“ ho zatkl. V hájovně Lísek už mezitím devět gestapáků drželo v koutě kuchyně čelem ke zdi jeho dvaadvacetiletou ženu Vlastu. Když pak velitel Josef Lanc dorazil na schůzku do hájenky Petříkov a otevřel dveře, střetl se s pohledem gestapáka Ruprechta. Lanc bleskově sáhl po zbrani, ale Ruprecht vystřelil první a na místě ho zastřelil.</p>
+
+          <h3>Moták s prosbou o černou nit</h3>
+          <p>Zatčený hajný Josef Dráb dokázal ještě na jaře 1944 z klatovského vězení propašovat dva tajné motáky své tetě Jindřišce Stehlíkové. V prvním varoval přátele a rodinu Průšových, ve druhém stála dojemná prosba: <em>„Drahá tetičko. Předem pozdrav a zaplaťpánbůh za všechno. Prosím Vás o kousek nitě, hlavně černé, do punčoch nasoukat. Příští týden někdo odjedeme. Na shledanou brzo.“</em></p>
+        `,
+        fieldTask: "Rozhlédni se kolem hájovny do lesa a představ si, že mezi stromy přicházejí cizí muži. Za koho se převlékli gestapáci z Klatov, aby v oslovských lesích splynuli s okolím? (Za myslivce a lesníky!)",
+        quiz: {
+          question: "O jakou obyčejnou věc prosil hajný Josef Dráb svou tetu v tajném motáku z vězení?",
+          options: [
+            { letter: "A", text: "O kousek černé nitě schované do punčoch.", word: "DRŽÍ", correct: true },
+            { letter: "B", text: "O kousek chleba a sůl.", word: "NESE", correct: false },
+            { letter: "C", text: "O čistou košili.", word: "PŘIJÍŽDÍ", correct: false }
+          ]
+        }
+      },
+      {
+        id: 3,
+        badge: "3. ZASTAVENÍ • ÚKOL 3 (3 / 6)",
+        title: "Partyzánský kryt – Tehdy pod zemí, dnes na dosah",
+        irlTitle: "PARTYZÁNSKÝ KRYT: Tehdy pod zemí, dnes na dosah",
+        irlText: "Stojíte v lesní lokalitě Krkavčina, v místech, kde se za války skutečně ukrývali členové oslovské odbojové skupiny. O kousek dál po stezce dolů můžete navštívit repliku partyzánského krytu. Zatímco dnešní dřevěný kryt uvidíte mezi stromy už z dálky, v roce 1943 byste přes původní bunkry přešli, aniž byste cokoliv tušili – tehdejší úkryty byly kompletně zakopané pod zemí. Po odhalení odbojové sítě gestapem v srpnu 1943 musely být tehdejší bunkry rozkopány a srovnány se zemí.",
+        storyHeading: "Život pod zemí a maskování lesních bunkrů",
+        storyHtml: `
+          <h3>Fotogalerie: Proměna místa v čase – obnova krytu</h3>
+          <div class="photo-grid-2">
+            <figure class="archival-figure contain-img">
+              <img src="img/04-dilna-stehlik.jpg" alt="Dílna truhláře Rudolfa Stehlíka v Písku" loading="lazy" />
+              <figcaption>Foto 1: Dílna truhláře Rudolfa Stehlíka v Písku, kde byla v roce 1942 tajně zhotovena dřevěná kostra původního bunkru.</figcaption>
+            </figure>
+            <figure class="archival-figure">
+              <img src="img/05-kryt-pred-obnovou-2014.jpg" alt="Stav krytu před obnovou v říjnu 2014" loading="lazy" />
+              <figcaption>Foto 2: Stav před obnovou (říjen 2014) – po rozkopání gestapem v roce 1943 zbyla v lese jen zarostlá prohlubeň plná mechu a listí.</figcaption>
+            </figure>
+          </div>
+
+          <h3>Jak vypadal původní kryt v roce 1943 a proč musel být zničen?</h3>
+          <p>První kryt poblíž hájovny Lísek byl příliš malý a nebezpečný. Proto hajný Josef Dráb požádal svého strýce z Písku, penzionovaného legionáře a zručného truhláře Rudolfa Stehlíka, aby pomohl vybudovat dokonalý podzemní úkryt v odlehlém houští zvaném Krkavčina (a později druhý kryt v houštinách asi 20 metrů od řeky Skalice):</p>
+          <ul>
+            <li><strong>Dokonalé maskování:</strong> Byla to prostorná podzemní jáma o ploše 7–8 m², dostatečně hluboká, jejíž stěny byly obložené prkny. Dřevěný strop pokrývala vrstva hlíny a mechu a shora byl zamaskován umělým polomem (popadanými stromy). Vchod tvořil dřevěný poklop s mechem. Aby partyzány neprozradil kouř z kamínek a větrací trubky, vyvedli komíny a větrák ven skrz tři malé vydlabané pařezy! Vyšlapanou pěšinku ke vchodu po každém průchodu zamaskovali tak, že do země zapíchali čerstvé stromky.</li>
+            <li><strong>Rozkopání gestapem:</strong> Po srpnovém zátahu roku 1943 donutilo gestapo spoutaného Josefa Matějku a devatenáctiletého Josefa Bártíka ml., aby jim lesní úkryty ukázali. Kryt nejprve vyfotografovala kriminální policie z Písku, ale protože se snímky nepovedly, přijel 15. srpna gestapák Straube, bunkry znovu vyfotil a následně musely být v jeho přítomnosti kompletně rozkopány a zničeny.</li>
+          </ul>
+
+          <h3>Co našlo gestapo uvnitř původního bunkru?</h3>
+          <p>Pod zemí se na několika metrech čtverečních skrývala kompletní domácnost, tajná tiskárna i zbrojnice:</p>
+          <ul>
+            <li><strong>Domácí potřeby a jídlo:</strong> Šlo o základní vybavení pro přežití v lese, které jim věnovali místní občané – prkna na vyztužení stěn (šalování), slamníky, přikrývky, teplé šaty, kamínka a zásoby základních trvanlivých potravin (mouka, sádlo, uzené maso, brambory, chléb).</li>
+            <li><strong>Odbojový materiál:</strong> V krytech shromažďovali zbraně, střelivo, ilegální letáky a výtisky Rudého práva a snažili se zachytávat zprávy z fronty.</li>
+          </ul>
+
+          <h3>Historická zajímavost: Falešný socialistický bunkr</h3>
+          <div class="photo-grid-3">
+            <figure class="archival-figure">
+              <img src="img/06-socialisticky-bunkr-1.jpg" alt="Ocelový nosník poválečného bunkru" loading="lazy" />
+              <figcaption>Novodobý ocelový nosník v konstrukci poválečného bunkru</figcaption>
+            </figure>
+            <figure class="archival-figure">
+              <img src="img/07-socialisticky-bunkr-2.jpg" alt="Betonový strop poválečného bunkru" loading="lazy" />
+              <figcaption>Betonová stropní deska z doby minulého režimu</figcaption>
+            </figure>
+            <figure class="archival-figure">
+              <img src="img/08-socialisticky-bunkr-3.jpg" alt="Vstup do poválečného bunkru" loading="lazy" />
+              <figcaption>Zarostlý vstup do bývalého poválečného bunkru v lese</figcaption>
+            </figure>
+          </div>
+          <p>Za minulého režimu byly v oslovském lese postaveny dva „bunkry“ jako součást tehdejší, ideologicky upravené a delší partyzánské stezky, jeden z nich se již nedochoval. Při jeho stavbě se však použily novodobé materiály, které za druhé světové války partyzáni v lese prokazatelně nepoužívali. Kvůli této historické nepřesnosti byla tato část ze současné trasy vypuštěna a dnešní stezka vede pouze po autentických místech.</p>
+        `,
+        fieldTask: "Dojdi k replice dřevěného krytu a nahlédni dovnitř. Představ si, že v takto malém prostoru pod zemí žilo několik mužů, stála tam kamínka, zbraně a tiskařský stroj. Zkus na 20 vteřin úplně ztichnout a zaposlouchat se do zvuků lesa – dokázal/a bys podle sluchu poznat, zda po pěšině přichází kamarád se zásobami, nebo cizí slídil? Poté se rozhlédni kolem krytu a najdi tři pařezy – dokážeš si představit, že by z nich stoupal kouř?",
+        quiz: {
+          question: "Jak partyzáni zamaskovali komín a větrák původního podzemního krytu, aby si jich v lese nikdo nevšiml?",
+          options: [
+            { letter: "A", text: "Schovali je do ptačí budky na stromě.", word: "BOTY", correct: false },
+            { letter: "B", text: "Zakryli je velkým balvanem.", word: "DOPIS", correct: false },
+            { letter: "C", text: "Vyvedli je skrz tři malé pařezy.", word: "KOPRETINU", correct: true }
+          ]
+        }
+      },
+      {
+        id: 4,
+        badge: "4. ZASTAVENÍ • ÚKOL 4 (4 / 6)",
+        title: "Soutok Otavy a Lomnice – Skok smrti a záhada Josefa Raiskupa",
+        irlTitle: "SOUTOK OTAVY A LOMNICE",
+        irlText: "Další důležité centrum partyzánského odboje. Na pravém břehu řeky Lomnice se v lesích nacházelo několik podzemních krytů – obývacích i zásobovacích. Nedaleko odtud, na břehu Otavy, stávala hájovna Petříkov (U Petrů). Zde byl při zátahu gestapa 11. srpna 1943 zastřelen velitel Josef Lanc a zatčen Josef Matějka. Celá rodina hajného Josefa Bártíka (otec Josef, matka Anastázie, devatenáctiletý syn Josef i dcera Vlasta Drábová z Lísku) byla za pomoc partyzánům 17. srpna 1944 popravena. Původní místa u řeky i hájovna Petříkov dnes leží pod hladinou Orlické přehrady.",
+        storyHeading: "Osud Velkého Pepíka a hrdinové ze Zvíkovska",
+        storyHtml: `
+          <div class="photo-grid-3">
+            <figure class="archival-figure">
+              <img src="img/09-hajovna-petrikov-1.jpg" alt="Hájovna Petříkov od řeky Otavy" loading="lazy" />
+              <figcaption>Hájovna Petříkov na břehu Otavy (Archiv Jana Bláhy)</figcaption>
+            </figure>
+            <figure class="archival-figure">
+              <img src="img/10-hajovna-petrikov-2.jpg" alt="Hájovna Petříkov ze stráně" loading="lazy" />
+              <figcaption>Hájovna Petříkov (U Petrů) před zatopením Orlickou přehradou</figcaption>
+            </figure>
+            <figure class="archival-figure">
+              <img src="img/11-lavka-lomnice-soutok.jpg" alt="Lávka přes Lomnici u soutoku s Otavou" loading="lazy" />
+              <figcaption>Lávka přes Lomnici u soutoku s Otavou (Sedláčkova stezka)</figcaption>
+            </figure>
+          </div>
+
+          <h3>Muž, který chtěl vyhodit do povětří Hitlera</h3>
+          <p>Josef Raiskup („Velký Pepík“) byl mimořádně odvážný a zkušený odbojář. Už v březnu 1939 při okupaci Prahy pronikl s bojovou skupinou podzemní stokou pod Pražský hrad, kde chtěli spáchat atentát na Adolfa Hitlera. Akce však ztroskotala na tom, že podzemní chodby byly v klíčových místech zamřížované a Hitler Hrad opustil dříve, než se k němu skupinka dokázala dostat. Později Raiskup dokázal utéct pražskému gestapu přímo z ordinace lékaře.</p>
+
+          <h3>Skok ze 40metrového srázu!</h3>
+          <p>Když 11. srpna 1943 ležela v hájence Petříkov mrtvola zastřeleného velitele Lance a šest gestapáků uvnitř čekalo v záloze, Raiskup (oblečený v manšestrovém kabátě) přišel na stráň nad soutokem Otavy a Lomnice, odkud bylo na hájenku dobře vidět. Když poznal, že se u hájenky něco stalo, stáhl se do lesa. Vtom k němu zezadu přistoupil velitel varvažovské četnické stanice Punčochář a zeptal se, co tam hledá. Raiskup se bleskurychle otočil, bez míření třikrát vypálil z pistole od boku (kulky zahvízdaly členům soudní komise těsně kolem uší) a vrhl se ze čtyřicetimetrového, hustě zarostlého srázu přímo k řece Otavě. Při dopadu se zranil, ale dokázal rychle přebrodit řeku a zmizet. Obyvatelé pracující na polích poblíž usedlosti u Průšů tento neuvěřitelný skok za střelby viděli na vlastní oči. Raiskup se pak schoval v jeskyňce blízko převozníka Jana Krátkého, jehož dcerka mu tam přinesla jídlo a obvazy.</p>
+
+          <h3>Tragické finále: Hrdina, nebo zrádce?</h3>
+          <p>Raiskup se přesunul na Příbramsko a později na Sedlecko, kde dál žil v podzemních bunkrech. Jenže gestapo mu bylo neustále v patách a nasadilo na něj konfidenty – Alexandru Guthovou (která byla doslova Raiskupovým zlým stínem) a agenta Josefa Fibicha („Malého Frantu“). Všude, kde se Raiskup objevil, začalo gestapo brzy zatýkat. Navíc měl neuvěřitelné štěstí – když 22. prosince 1944 gestapo s jednotkami SS obklíčilo bunkr na Sedlecku a hodilo dovnitř granát, Raiskup byl zrovna mimo bunkr a opět vyvázl! Mezi odbojáři začalo růst silné podezření, že „Pepík“ spolupracuje s gestapem. Sedlecká partyzánská skupina ho v nepřítomnosti odsoudila k smrti. Vylákali ho do Sedlce, zavedli směrem k Zadním Budám kolem lesíka proti Porostlému, kde ho vlastní spolubojovníci (Jaroslav Šika a Zdeněk Zákora) zastřelili a zahrabali v blízkém lesíku.</p>
+
+          <h3>Co odhalily archivy po válce?</h3>
+          <p>Když po válce vyšetřovatelé vyslýchali dopadené šéfy gestapa (Winkelhofera, Jantura i tlumočníka Dolejšího), všichni nezávisle na sobě vypověděli: <em>„Raiskup nikdy nepracoval pro gestapo. Je pravdou, že byl propuštěn s posláním konfidenta, avšak zavázal se k tomu jen proto, aby se dostal z vězení... Měl velké štěstí, že nebyl zatčen.“</em> Neohrožený odbojář tak na konci války pravděpodobně doplatil životem na krutou paranoiu a strach, který gestapo mezi lidmi zaselo.</p>
+
+          <h3>Zajímavost z okolí: Utajený hrdina ze Zvíkova</h3>
+          <p>S ilegální skupinou Oslov úzce spolupracoval také Josef Hruška, tehdejší kastelán na nedalekém hradě Zvíkov. Hrad za protektorátu lákal k výletům i nacistické mocipány – například poslední květnovou neděli roku 1943 musel kastelán Hruška obsloužit nezvané hosty z řad německých důstojníků písecké posádky a místních Němců (celkem asi 65 osob). Nacisté přitom netušili, že kastelán udržuje přímé kontakty s oslovskými partyzány. Hruška zároveň věděl o stycích některých místních kolaborantů s Němci. Několikrát na vlastní oči spatřil, jak jeden z těchto renegátů hází udavačský dopis do poštovní schránky přímo na hradě. Protože měl kastelán od hradní schránky klíče, schránku tajně odemkl, odesílanou poštu prohlédl a podezřelý dopis zničil, čímž odbojářům prodloužil svobodu.</p>
+        `,
+        fieldTask: "Podívej se směrem k vodě a strmým stráním kolem řeky. Troufl by sis v těchto místech skočit ze 40metrového srázu dolů, kdyby ti šlo o život jako Josefovi?",
+        quiz: {
+          question: "Jak se jmenovala hájenka u soutoku, která dnes leží zatopená pod hladinou Orlické přehrady?",
+          options: [
+            { letter: "A", text: "Hájenka Petříkov.", word: "A ROZTRŽENÉ", correct: true },
+            { letter: "B", text: "Hájenka Krkavčina.", word: "NEBO ZAŠITÉ", correct: false },
+            { letter: "C", text: "Hájenka U Tří korun.", word: "I POLITÉ", correct: false }
+          ]
+        }
+      },
+      {
+        id: 5,
+        badge: "5. ZASTAVENÍ • ÚKOL 5 (5 / 6)",
+        title: "Samoty – Co jedli, kde se skrývali a kdo je zradil",
+        irlTitle: "SAMOTY",
+        irlText: "Místní zemědělské usedlosti (Jednota, Pazderny a okolí), jejichž obyvatelé obětavě spolupracovali s partyzány, ukrývali je a zásobovali potravinami. Za pomoc odboji zaplatili životem: v Terezíně byl v prosinci 1943 zastřelen teprve devatenáctiletý Josef Průša a v listopadu 1944 byli v Praze na Pankráci popraveni jednadvacetiletý zemědělec Jaroslav Gottfried, vorař František Cink (31 let), rolník Matěj Vlk (55 let) a Václav Brož (32 let).",
+        storyHeading: "Neviditelná síť samot, zrádci a oběti nejmladších",
+        storyHtml: `
+          <h3>Co jedli muži v ilegalitě?</h3>
+          <p>Partyzán v lese nepřežije bez pomoci lidí z vesnice. Za protektorátu platil přísný přídělový systém – každé vejce, mléko, sádlo z domácí porážky i bochník chleba byly kontrolovány. Přesto sedláci z Oslova a okolních samot dokázali zhruba dva a půl roku živit muže v bunkrech i uprchlé zajatce. Hlavní zásobovací síť v Oslově vedl rolník František Charvát, který načerno porážel dobytek a maso předával oslovskému řezníkovi a hostinskému Čeňku Hrachovi (zeťovi Matěje Vlka ze samot), jenž z něj tajně připravoval zásoby do bunkru. Sousedé jako Bedřich Humpál nosili do lesa maso a čtyřkilové bochníky chleba.</p>
+
+          <h3>Záchrana rodiny z tábora v Letech a zrádce pod okny</h3>
+          <p>V prosinci 1942 přijela do Oslova žena s malými dětmi Tomáše Ištvána – Roma internovaného v nedalekém táboře v Letech, který chodil pracovat do oslovských lesů. Charvátovi je tajně ubytovali u sebe. Toho si ale všiml Michal Ledney, muž známý svým protičeským smýšlením, který kšeftoval se dřevem. Když se ocitl ve vazbě za podvody a předražování dříví, spojil se s nacisty a stal se nebezpečným konfidentem. V noci slídil kolem Charvátova statku i vily u Karla Fencla, vyzvídal na dělnících a z kapsy odloženého kabátu na dvoře Charvátovi dokonce ukradl dopis pro Raiskupa. Když v dubnu 1943 nacisté likvidovali tábor v Letech a odváželi Romy na smrt do Osvětimi, četnický strážmistr Beneš z Horního Záhoří Ištvána varoval. František Charvát pak Ištvána 14 dní ukrýval na statku, a nakonec ho hajný Dráb převedl za řeku Lužnici a dal mu na cestu 500 korun, čímž mu zachránil život!</p>
+
+          <h3>Varování před zatčením: Proč hospodáři neutekli?</h3>
+          <p>Podle rodinných vzpomínek na oslovského hospodáře Josefa Procházku přišlo do Oslova na jaře 1944 předem avízo, že se chystá další vlna zatýkání. Dva dny před razií navštívil Procházku jeden z učitelů oslovské obecní školy a dlouze spolu venku vážně mluvili. Ti, kteří měli být zatčeni, tak předem věděli, co je čeká – utéct ale nemohli, protože by to určitě odnesly jejich rodiny. Josef Procházka si proto druhý den došel vypůjčit koně a zasel vše, co bylo v plánu zasít na jaře, přestože se manželka divila, že je na setí ještě brzy. Hned další den přijelo do Oslova gestapo s českými četníky a Procházku zatkli.</p>
+
+          <h3>Mládí pod gilotinou: Byli stejně staří jako dnešní studenti</h3>
+          <p>Právě ze samot u Oslova pocházeli dva z nejmladších hrdinů celé skupiny:</p>
+          <ul>
+            <li><strong>Josef Průša:</strong> Mladík ze samot, který pomáhal odboji – roznášel mouku rodinám zatčených a obstarával vojenské mapy či kompasy. Zatčen byl 6. prosince 1943. Při krutých výsleších nepromluvil ani slovo, a proto byl po věznění odvezen do Terezína, kde byl popraven.</li>
+            <li><strong>Jaroslav Gottfried:</strong> Mladý zemědělec ze samot do odboje vstoupil v necelých 20 letech, sbíral po samotách potraviny a peníze pro lesní bunkry. Zatčen byl 10. dubna 1944 ráno a popraven gilotinou na Pankráci 7. listopadu 1944 ve věku 21 let.</li>
+          </ul>
+        `,
+        fieldTask: "Představ si, že jsi tajný kurýr a musíš donést jídlo lidem ukrytým v lese. V obchodech je ale všechno na přídělové lístky a všude lidé sledují jeden druhého. Co bys schoval/a do batohu, abys je zachránil/a před hladem, a přitom si ničeho nevšiml zvědavý soused? Zkus to namalovat nebo vypsat!",
+        quiz: {
+          question: "Jak zachránili odbojáři v čele s Františkem Charvátem a hajným Drábem život Tomáši Ištvánovi z tábora v Letech, když mělo dojít k transportu do Osvětimi?",
+          options: [
+            { letter: "A", text: "Schovali ho na půdě kostela v Písku.", word: "KALHOTY", correct: false },
+            { letter: "B", text: "Vydali mu falešnou německou uniformu.", word: "TAŠKY", correct: false },
+            { letter: "C", text: "Četník Beneš ho varoval, Charvát ho 14 dní ukrýval a hajný Dráb ho s 500 Kč převedl přes řeku Lužnici.", word: "NOVINY", correct: true }
+          ]
+        }
+      },
+      {
+        id: 6,
+        badge: "6. ZASTAVENÍ • ÚKOL 6 (6 / 6)",
+        title: "Vzpomínky zanechali nám, příklad dali světu",
+        irlTitle: "VZPOMÍNKY ZANECHALI NÁM, PŘÍKLAD DALI SVĚTU",
+        irlText: "Naše cesta po stopách partyzánů končí u Oslova. Při likvidaci odbojové sítě zatklo gestapo v celém kraji několik desítek lidí – přímo v Oslově si nacisté při zátahu v dubnu 1944 zřídili výslechový štáb v hostinci Čeňka Hracha. Dne 13. července 1944 zasedl v písecké sokolovně k výstražnému procesu nacistický soud (Volksgericht) a druhá vlna zatčených stanula před soudem 25. září 1944 v pražské Strakově akademii. Obhajoba trvala pět minut a rozsudek zněl: trest smrti. Na dřevěném kříži a pomníku v Oslově je vyryto 21 jmen místních občanů, kteří za naši svobodu položili život.",
+        storyHeading: "Poslední dopisy z Pankráce a osvobození Oslova",
+        storyHtml: `
+          <h3>Zpěv pod gilotinou a poslední dopisy z Pankráce</h3>
+          <p>Ve dnech 17. srpna 1944 a 7. listopadu 1944 dopadala v pražské věznici na Pankráci v tzv. „sekyrárně“ katova gilotina. Před smrtí směli odsouzení napsat poslední dopisy svým drahým – nejsou v nich výčitky ani strach, ale neuvěřitelný klid a láska k domovu:</p>
+
+          <div class="letter-card"><strong>Rolník František Charvát z Oslova (53 let):</strong> „Odcházím s úsměvem a klidem v přesvědčení, že jsem vědomě nikomu neublížil. Maminko a děti. Poslední sbohem. Odcházím, maje v rukou alespoň Vaše fotografie. Vzpomínejte jako já na vše v dobrém...“</div>
+          <div class="letter-card"><strong>Hajný Josef Dráb z Lísku (30 let):</strong> „Odcházím s pevnou a odhodlanou myslí, že jsem žádnému vědomě neublížil.“</div>
+          <div class="letter-card"><strong>Hajný Josef Bártík starší z Petříkova (56 let):</strong> „Loučím se s Vámi s klidným srdcem, že jsem nic zlého neučinil.“</div>
+          <div class="letter-card"><strong>Josef Bártík mladší (19 let):</strong> „Nermuťte se, odcházím klidný a ve vzpomínkách na Vás všechny.“</div>
+          <div class="letter-card"><strong>Anna Bartošová ze Štědronína (49 let):</strong> Popravena byla 7. listopadu 1944 v 16:00. Spoluvězni na celách smrti slyšeli, jak celou cestu k popravišti až do posledního okamžiku, než dopadla katova sekyra, nahlas zpívala českou hymnu <em>Kde domov můj</em>.</div>
+          <div class="letter-card"><strong>Bohumil „Míla“ Dráb (25 let):</strong> Popraven 7. listopadu 1944 přesně v den svých 25. narozenin. Krátce před popravou napsal rodině: „Dnes právě je to 25 roků, co jsem spatřil světlo světa, a dnes zas z toho světa odcházím... Vaše žádost o moji milost byla zamítnuta. Rozsudek bude vykonán dnes ve 4 hodiny. Přese všechno odcházím silný a statečný a budu se na Vás všechny dívat se shora a budu Vás alespoň v duchu posilovat. Škoda, že nemohu být pohřben tam u Vás, tak hrozně se mi líbil nový hřbitov. Byl bych alespoň tam, odkud jsem vyrostl.“</div>
+          <div class="letter-card"><strong>Čeněk Hrach z Oslova (29 let):</strong> Den před pražským soudem, 24. září 1944, psal z Pankráce rodičům a manželce Julče: „Zejtra mám soud tak nevím co mě očekává, ale doufám a prosím Boha, aby mě to dobře dopadlo a vrátil jse mezi Vás všechny domů. Pozdravujte ženu a ať mě také odpustí v čem jsem jí ublížil. Prádlo a pantofle ať mě pošle ale prádlo teplé... Já budu mít 1. října narozeniny a ty budu mít také smutné a ve vzpomínkách na Vás všechny doma. Budu končit, Julču a Vás všechny líbám...“</div>
+          <div class="letter-card"><strong>Josef Procházka z Oslova (43 let):</strong> Ve svém posledním dopise před popravou prosil manželku, aby se postarala o jeho maminku, která s nimi přišla ze Stehlovic – manželka jeho přání splnila a starala se o ni až do její smrti v roce 1949.</div>
+
+          <div class="photo-grid-2">
+            <figure class="archival-figure contain-img">
+              <img src="img/13-pankrac-gilotina.jpg" alt="Gilotina v pankrácké sekyrárně" loading="lazy" />
+              <figcaption>Gilotina v oddělení II A pražské věznice na Pankráci</figcaption>
+            </figure>
+            <figure class="archival-figure contain-img">
+              <img src="img/14-pankrac-mistnost.jpg" alt="Popravčí místnost na Pankráci" loading="lazy" />
+              <figcaption>Pohled do popravčí místnosti v pankrácké „sekyrárně“</figcaption>
+            </figure>
+            <figure class="archival-figure contain-img">
+              <img src="img/12-pankrac-rakve.jpg" alt="Rakve v pankrácké sekyrárně" loading="lazy" />
+              <figcaption>Dřevěné rakve připravené v prostoru sekyrárny</figcaption>
+            </figure>
+            <figure class="archival-figure contain-img">
+              <img src="img/15-pankrac-pudorys.jpg" alt="Půdorys pankrácké sekyrárny" loading="lazy" />
+              <figcaption>Dobový půdorys popravčího oddělení II A na Pankráci</figcaption>
+            </figure>
+          </div>
+
+          <h3>Dramatický konec války v Oslově (duben 1945)</h3>
+          <p>Ani po popravách utrpení místních rodin neskončilo. Dne 22. dubna 1945 se v Oslově (v domě čp. 1 popraveného Františka Charváta, v čp. 5 pana Kazimoura, čp. 7 pana Kříže a na faře) ubytovalo říšské německé vojsko. Dne 29. dubna 1945 na tyto vojáky zaútočil anglický letoun kulomety a malými zápalnými pumami. Německým vojákům se střely vyhnuly, ale těžce zasáhly místní usedlosti: u stavení čp. 3 Bedřicha Humpála a čp. 52 Čeňka Hracha shořely stodoly a kůlny se zásobami a stroji, usedlost pana Hejla čp. 6 přes veškerou snahu hasičů a občanů shořela celá a budovy čp. 1, 4 a 7 měly od kulometu rozstřílené obvodové zdi a střechy. Letoun poté pokračoval směrem na Zvíkov a u hájovny Dejmov postřílel kolonu německých vozatajů se zásobami.</p>
+          <p>Svobody se obec dočkala 9. května 1945, kdy do Oslova dorazili na motorkách vojáci Rudé armády a spolu s dobrovolnými hlídkami místních občanů vyčistili okolí od potulujících se Němců. Na zdejším hřbitově je dodnes pochován mladý kapitán Rudé armády, který padl na sklonku války v nedaleké obci Louka. V roce 1947 pak stanulo před soudem 8 udavačů, kteří nesli vinu na prozrazení oslovské skupiny – dva z nich byli popraveni a zbylí odsouzeni k těžkému žaláři.</p>
+
+          <h3>Památka obětí na dobových tablech (kliknutím zvětšíte)</h3>
+          <div class="photo-grid-3">
+            <figure class="archival-figure portrait">
+              <img src="img/17-tablo-popravenych-2.jpg" alt="Tablo popravených – Solperová, Sekera, Fencl, Říha, Charvát, Dráb, Bártík" loading="lazy" />
+              <figcaption>Solperová, Sekera, K. Fencl, J. a V. Říhovi, F. Charvát, J. Dráb, J. Bártík sen. a jun.</figcaption>
+            </figure>
+            <figure class="archival-figure portrait">
+              <img src="img/18-tablo-popravenych-3.jpg" alt="Tablo popravených – Bartošová, Brož, Cink, Gottfried, Hrach, Humpál, Procházka, Vlk" loading="lazy" />
+              <figcaption>A. Bartošová, V. Brož, F. Cink, J. Gottfried, Č. Hrach, B. Humpál, J. Procházka, M. Vlk, J. Cvrk</figcaption>
+            </figure>
+            <figure class="archival-figure portrait">
+              <img src="img/19-tablo-popravenych-4.jpg" alt="Tablo popravených – Drábová Vlasta, Bártíková Anastázie a další" loading="lazy" />
+              <figcaption>Vlasta Drábová, Anastázie Bártíková a další oběti z regionu</figcaption>
+            </figure>
+            <figure class="archival-figure portrait">
+              <img src="img/16-tablo-popravenych-1.jpg" alt="Tablo popravených – Bohumil Dráb a další" loading="lazy" />
+              <figcaption>Bohumil Dráb a další účastníci protinacistického odboje</figcaption>
+            </figure>
+            <figure class="archival-figure portrait">
+              <img src="img/20-tablo-popravenych-5.jpg" alt="Tablo popravených – Václav Němec a další" loading="lazy" />
+              <figcaption>Václav Němec a další spolupracovníci odboje</figcaption>
+            </figure>
+          </div>
+        `,
+        isFinale: true
+      }
+    ];
+
+    // =========================================================================
+    // DATA 21 POPRAVENÝCH HRDINŮ DLE "zastávka kříž - 21 popravených.docx"
+    // =========================================================================
+    const HEROES_21 = [
+      {
+        id: 1,
+        name: "Brož Václav",
+        registry: "č. 763",
+        group: "praha",
+        shortTag: "Oslov čp. 65 • † 7. 11. 1944 (32 let)",
+        photo: "img/hero-01-broz-vaclav.jpg",
+        basic: "Nar. 25. 3. 1912 (Štědronín) | odsouzen 25. 9. 1944 (Praha, Strakova akademie) | popraven 7. 11. 1944 v 16:00 na Pankráci (věk 32 let); delikt – politický delikt",
+        residence: "Oslov čp. 65 (samoty / okraj obce)",
+        story: "K partyzánům se dostal v červenci roku 1943 prostřednictvím oslovského rolníka Františka Charváta, od něhož se dozvěděl o pobytu ilegálních funkcionářů v okolních lesích. Václav Brož se s muži v lesích osobně seznámil, nosil jim potraviny a aktivně je podporoval. Po vlně zatýkání byl uvězněn v Praze na Pankráci a zařazen do obžaloby proti 23 členům ilegální skupiny z Oslova a Písku za porušení nařízení o sabotáži. Dne 25. září 1944 byl zvláštním soudem ve Strakově akademii odsouzen k trestu smrti. Hned večer po rozsudku mu dali železa a odvezli ho do pankrácké „sekyrárny“ (oddělení II A) na celu smrti č. 32 (případně 33), která přímo sousedila s popravčí místností. Zde se setkal s píseckým strážníkem Aloisem Taliánem a dalšími sousedy z oslovské skupiny – společně v krutém hladu, špíně a za neustálého týrání bachařů sledovali zprávy z front a doufali v konec války. Záznamy pankrácké sekyrárny potvrzují, že byl 7. listopadu 1944 v 16:00 skutečně popraven. Jeho jméno dnes stojí na čestném prvním místě oslovského kříže."
+      },
+      {
+        id: 2,
+        name: "Cink František",
+        registry: "č. 764",
+        group: "praha",
+        shortTag: "Vorař, Oslov-Jednota • † 7. 11. 1944 (31 let)",
+        photo: "img/hero-02-cink-frantisek.jpg",
+        basic: "Nar. 6. 7. 1913 (Oslov-Jednota čp. 48) | odsouzen 25. 9. 1944 (Strakova akademie) | popraven 7. 11. 1944 v 16:00 na Pankráci (věk 31 let); delikt – politický delikt",
+        residence: "Vorař, samoty u Oslova (Oslov-Jednota čp. 48)",
+        story: "Žil na samotách u Oslova, kde s partyzány obětavě spolupracovali obyvatelé všech tří tamních zemědělských usedlostí. Do odbojové sítě ho v květnu 1943 přivedl lesní hajný Josef Dráb z Lísku, který Cinka získal pro ilegální národní revoluční výbor. Cink se následně sešel s veliteli Josefem Rajskupem a Josefem Lancem a opakovaně jim dodával potraviny. Osudným se mu stal zátah gestapa v Oslově dne 10. dubna 1944, kdy byl v pět hodin ráno zatčen. Z vyšetřovací vazby putoval na Pankrác a dne 25. září 1944 byl ve Strakově akademii odsouzen k trestu smrti. Ráno 7. listopadu 1944 byl vyveden z cely smrti č. 33 na páté oddělení k popravě. Když s ostatními odsouzenými kamarády z Oslova procházel kolem cel spoluvězňů, volali na ně naposledy: „Pozdravujte naše rodiny!“ Ten den po čtvrté hodině odpoledne byl v pankrácké sekyrárně sťat gilotinou."
+      },
+      {
+        id: 3,
+        name: "Gottfried Jaroslav",
+        registry: "č. 765",
+        group: "praha",
+        shortTag: "Zemědělec, Oslov-Jednota • † 7. 11. 1944 (21 let)",
+        photo: "img/hero-03-gottfried-jaroslav.jpg",
+        basic: "Nar. 15. 5. 1923 (Oslov-Jednota čp. 33) | odsouzen 25. 9. 1944 (Strakova akademie) | popraven 7. 11. 1944 v 16:00 na Pankráci (věk 21 let); delikt – politický delikt",
+        residence: "Zemědělec, Oslov čp. 39 / samota Oslov-Jednota čp. 33",
+        story: "K odbojářům v lesích se dostal už v březnu roku 1943 (kdy mu nebylo ještě ani 20 let), když ho hajný Josef Dráb seznámil s velitelem Josefem Rajskupem. Mladý Gottfried pak vytrvale podporoval Rajskupa, Lance i další muže v ilegalitě tím, že pro ně po okolí sbíral potraviny a peníze, které pak funkcionářům předával. Zatčen byl gestapem v Oslově dne 10. dubna 1944 v pět hodin ráno – pouhý měsíc před 21. narozeninami. Dne 25. září 1944 si ve Strakově akademii vyslechl rozsudek smrti a byl v poutech převezen do pankrácké sekyrárny. Zde čekal na popravu v cele č. 32 a 33 v nelidských podmínkách, kde mělo 26 vězňů jen jedno umyvadlo, jednu nádobu s vodou, jeden ručník a zavšivené slamníky. Dne 7. listopadu 1944 byl odveden se skupinou oslovských sousedů na popraviště a v 16:00 popraven."
+      },
+      {
+        id: 4,
+        name: "Hrach Čeněk (Vincenc)",
+        registry: "č. 766",
+        group: "praha",
+        shortTag: "Hostinský a řezník, Oslov • † 7. 11. 1944 (29 let)",
+        photo: "img/hero-04-hrach-cenek.jpg",
+        basic: "Nar. 1. 10. 1915 (Smetanova Lhota) | odsouzen 25. 9. 1944 (Strakova akademie) | popraven 7. 11. 1944 v 16:00 na Pankráci (věk 29 let); delikt – politický delikt",
+        residence: "Hostinský a řezník v Oslově čp. 36, zeť Matěje Vlka ze samot",
+        story: "Pocházel z tradiční řeznické a hostinské rodiny a v Oslově si naproti dnešní školce zřídil řeznictví. Jeho tchán Matěj Vlk ze samot mu sdělil, že je ve spojení se dvěma ilegálními pracovníky v lesích, a na jeho žádost jim Hrach vydal půl kila masa; kromě toho tajně boural a zpracovával načerno poražené maso od sedláka Charváta pro lesní bunkry. Přes Františka Charváta osobně poznal velitele Rajskupa a Lance, opakovaně jim dával potraviny i peníze a v březnu 1943 s nimi propojil i obchodníka Rudolfa Krištofa. V dubnu 1944 přijeli gestapáci k Oslovu ve tři hodiny ráno s autobusem a četníky, kterým rozdali ruční granáty s pohrůžkou zastřelení, pokud jim zatýkaný uteče. V obci nejprve vzbudili starostu a hned poté zatkli Čeňka Hracha. Přímo v jeho hostinci si gestapáci zřídili štáb, kde prováděli prozatímní výslechy a shromažďovali další zatčené z vesnice. Dne 20. června 1944 byl Hrach převezen do Terezína na celu č. 20, kde s ostatními po večerech tajně zakládal budoucí národní výbor pro Oslov a kde jeho tchán Matěj Vlk všechny bavil slibem, že až se vrátí domů a bude posvícení, „Franta Charvát zabije prase, Hrach dá pivo“. Dne 25. září 1944 byl však Čeněk Hrach ve Strakově akademii odsouzen k smrti a 7. listopadu 1944 na Pankráci popraven společně se svým tchánem Matějem Vlkem. Jeho ženě Julii (Julče) tato dvojnásobná ztráta podlomila zdraví a krátce po válce zemřela; hostinec u Hrachů byl po roce 1948 zestátněn."
+      },
+      {
+        id: 5,
+        name: "Humpál Bedřich",
+        registry: "č. 767",
+        group: "praha",
+        shortTag: "Rolník a hospodář, Oslov čp. 3 • † 7. 11. 1944 (44 let)",
+        photo: "img/hero-05-humpal-bedrich.jpg",
+        basic: "Nar. 4. 9. 1900 (Oslov čp. 3) | odsouzen 25. 9. 1944 (Strakova akademie) | popraven 7. 11. 1944 v 16:00 na Pankráci (věk 44 let); delikt – politický delikt",
+        residence: "Rolník a hospodář, Oslov čp. 3 (statek hned vedle hostince u Hrachů)",
+        story: "Do pomoci partyzánům se zapojil přes sousedy Františka Charváta a Matěje Vlka, jejichž prostřednictvím se seznámil s Josefem Rajskupem, osobně se s ním sešel a přinesl do lesa jemu i Josefu Lancovi maso a chléb. Při nočním zátahu v Oslově v dubnu 1944 ho šel zatknout písecký policejní strážník Vladimír Dubský. Po pětiminutovém tlučení na dveře otevřel sám hospodář; uvnitř stála plačící manželka se sedmiletým dítětem a v kolébce spalo dvouleté děcko. Když policisté oznámili, že jdou provést prohlídku a zabavit rádio, Humpál zůstal klidný a řekl: „Já vím, že jdete pro mne. Jde také pan řídící?“ Nechali ho nasnídat, obléci a rozloučit se s rodinou – manželce dával ještě rady pro hospodářství, ale od malých dětí se vůbec nemohl odtrhnout. Když byl později strážník Dubský sám zatčen a umístěn na celu smrti č. 33 na Pankráci, přivítal ho tam právě Bedřich Humpál slovy: „Nazdar! Pamatuješ se na mne, já jsem Humpál a tys mne v dubnu zatýkal. Že jsme tehdy oba neutekli, ve zvíkovských lesích by nás byl nikdo nenašel.“ Po rozsudku smrti z 25. září 1944 přišel pro Humpála 7. listopadu 1944 v 8 hodin ráno opilý bachař Sauer a vyvolal ho z cely jako prvního. Humpál klidně odpověděl „zde“, protože podle zprávy z domova ještě věřil, že jde k advokátovi – místo toho byl odveden na páté oddělení a odpoledne sťat."
+      },
+      {
+        id: 6,
+        name: "Charvát František",
+        registry: "č. 617",
+        group: "pisek",
+        shortTag: "Rolník z Oslova • † 17. 8. 1944 (53 let)",
+        photo: "img/hero-06-charvat-frantisek.jpg",
+        basic: "Nar. 28. 7. 1891 (Oslov) | odsouzen 14. 7. 1944 (Písek, sokolovna) | popraven 17. 8. 1944 v 16:07 na Pankráci (věk 53 let); delikt – přechovávání osob říši nepřátelských a zbraně",
+        residence: "Rolník z Oslova, švagr ing. Ladislava Vaňka",
+        story: "Spolu s Karlem Fenclem vedl oslovskou skupinu, na svém statku přímo ukrýval osoby hledané gestapem a tvořil ústřední pilíř zásobování a organizace v obci. Rozšiřoval ilegální Rudé právo (které půjčoval i švagrovi ing. Vaňkovi) a osobně propojil s veliteli Rajskupem a Lancem celou řadu obyvatel Oslova a okolí – včetně Anny Bartošové, Václava Brože, Čeňka Hracha, Bedřicha Humpála, Josefa Procházky, Matěje Vlka či píseckého krejčího Františka Matáška. Dne 20. června 1944 byl odtransportován do Terezína, kde se na přímluvu ing. Jiřího Očenáška dostal s Karlem Fenclem a Aloisem Pazderníkem do zemědělského komanda (Feldkomanda) a pomáhal pro vězně shánět životně důležitou mrkev, řepu či brambory. Když se v Terezíně od nově příchozího Václava Řehoře dozvěděli o spojenecké invazi na západě, radoval se František Charvát s Matějem Vlkem: „Hoši, jsme zachránni, k soudu se již nedostaneme a na svatou Annu jsme doma. Do té doby budou Němci na hromadě.“ Dne 14. července 1944 byl však na výstražném zasedání Volksgerichtu v písecké sokolovně odsouzen k trestu smrti a 17. srpna 1944 v 16:07 na Pankráci popraven. Krátce před smrtí napsal rodině dojemný dopis na rozloučenou: „Odcházím s úsměvem a klidem v přesvědčení, že jsem vědomě nikomu neublížil. Maminko a děti. Poslední sbohem. Odcházím, maje v rukou alespoň Vaše fotografie. Vzpomínejte jako já na vše v dobrém...“"
+      },
+      {
+        id: 7,
+        name: "Procházka Josef",
+        registry: "č. 768",
+        group: "praha",
+        shortTag: "Hospodář, Oslov čp. 32 • † 7. 11. 1944 (43 let)",
+        photo: "img/hero-07-prochazka-josef.jpg",
+        basic: "Nar. 16. 1. 1901 (Stehlovice) | odsouzen 25. 9. 1944 (Strakova akademie) | popraven 7. 11. 1944 v 16:00 na Pankráci (věk 43 let); delikt – politický delikt",
+        residence: "Oslov čp. 32",
+        story: "O přítomnosti ilegálních pracovníků v oslovských lesích ho informoval soused František Charvát, který ho požádal o potraviny – Procházka tehdy pro muže v lese okamžitě předal dva čtyřkilové bochníky chleba. Později se při schůzce seznámil přímo s velitelem Josefem Raiskupem, prohlásil, že je ochoten spolupracovat, a v odbojové činnosti ho podporoval mimo jiné tím, že mu dál nosil potraviny. Zatčen byl gestapem při ranní razii v Oslově dne 10. dubna 1944 v pět hodin ráno. Společně s ostatními sousedy byl vězněn v Praze na Pankráci, dne 25. září 1944 odsouzen ve Strakově akademii k trestu smrti a 7. listopadu 1944 odpoledne v pankrácké sekyrárně popraven."
+      },
+      {
+        id: 8,
+        name: "Průša Josef",
+        registry: "Terezín",
+        group: "ostatni",
+        shortTag: "Samoty u Oslova • † prosinec 1943 (19 let)",
+        photo: "img/hero-08-prusa-josef.jpg",
+        basic: "Nar. 1924 (samoty u Oslova) | zatčen 6. 12. 1943 | popraven zastřelením v prosinci 1943 v Malé pevnosti Terezín (věk 19 let)",
+        residence: "Zaměstnanec firmy J. K. Hofmana, samoty u Oslova",
+        story: "Devatenáctiletý mladík ze zemědělských samot u Oslova, který ve velkém roznášel mouku a potraviny rodinám zatčených odbojářů. Právě v blízkosti polností u usedlosti Průšových skočil 11. srpna 1943 při zátahu gestapa velitel Josef Rajskup ze srázu do řeky Otavy, což lidé pracující na polích u Průšů viděli na vlastní oči. Rodinu Průšových zmiňuje ve svém tajném motáku z klatovského vězení i hajný Josef Dráb, který žádal tetu Jindřišku Stehlíkovou, aby Průšovým vzkázala, že Vlasta Bártíková je i s rodiči v Klatovech. V listopadu 1943 předal Josef Průša ilegální organizaci v Křtěnově vojenské mapy, kompasy a plány a v průběhu roku 1943 v lese odzbrojil, zastřelil a zakopal příslušníka gestapa, jenž ho sledoval. Dne 6. prosince 1943 byl zatčen četníky na příkaz gestapa. Při krutých výsleších v Klatovech odmítl mluvit, byl pevný a tvrdý, a proto byl za deset dní odvezen do Terezína, kde byl v devatenácti letech popraven zastřelením."
+      },
+      {
+        id: 9,
+        name: "Vlk Matěj",
+        registry: "č. 769",
+        group: "praha",
+        shortTag: "Rolník, Oslov-samoty • † 7. 11. 1944 (55 let)",
+        photo: "img/hero-09-vlk-matej.jpg",
+        basic: "Nar. 23. 9. 1889 (Oslov-samoty čp. 68) | odsouzen 25. 9. 1944 (Strakova akademie) | popraven 7. 11. 1944 v 16:00 na Pankráci (věk 55 let); delikt – politický delikt",
+        residence: "Rolník na oslovských samotách (Oslov čp. 68), tchán hostinského Čeňka Hracha",
+        story: "V březnu roku 1943 ho František Charvát seznámil s velitelem Josefem Rajskupem. Matěj Vlk u sebe Rajskupa tři dny nelegálně přechovával a stravoval, dál ho zásoboval potravinami, posílal maso přes svého zetě Hracha a přijímal zásilky od jiných lidí pro další ilegální pracovníky. Zatčen byl gestapem při vlně zatýkání na Písecku v únoru 1944. V červnu 1944 seděl v Terezíně na cele č. 20 společně se svým zetěm Čeňkem Hrachem a dalšími sousedy z Oslova. I v krutém vězení si udržoval nezdolný optimismus – radoval se ze zpráv o spojenecké invazi a při večerních debatách na cele všechny rozveseloval svým humorem: „Pak bude posvícení, Franta Charvát zabije prase, Hrach dá pivo, já vám k tomu budu hrát na harmoniku a zpívat o Adolfovi a pistolníku z Lísku.“ Dne 25. září 1944 byl ve Strakově akademii odsouzen k smrti a 7. listopadu 1944 na Pankráci popraven společně se svým zetěm."
+      },
+      {
+        id: 10,
+        name: "Němec Václav",
+        registry: "č. 771",
+        group: "praha",
+        shortTag: "Vlastec čp. 52 • † 7. 11. 1944 (28 let)",
+        photo: "img/hero-10-nemec-vaclav.jpg",
+        basic: "Nar. 14. 9. 1916 (Vlastec čp. 52) | odsouzen 25. 9. 1944 (Strakova akademie) | popraven 7. 11. 1944 v 16:00 na Pankráci (věk 28 let); delikt – politický delikt",
+        residence: "Vlastec čp. 52 (švagr Jana Branžovského a Jaroslava Jílka)",
+        story: "V knize „Mezi dvěma řekami“ je zmiňován mezi spolupracovníky odbojové skupiny Míly Říhy. Když v srpnu 1943 musel uprchnout úředník Josef Vlk ml., přinesl mu Václav Němec na prosbu Jana Branžovského šaty. Čtrnáct dní po Vlkově útěku pak Němce požádal Vlkův otec z Tuklek, aby syna navštívil v úkrytu v Příbrami a dovezl mu potraviny. Václav Němec se svým švagrem Jaroslavem Jílkem skrývajícího se Josefa Vlka v Příbrami dvakrát navštívil, přinesl mu jídlo a podpořil ho dary. Za pomoc pronásledovaným odbojářům byl vězněn na Pankráci a dne 25. září 1944 ve Strakově akademii odsouzen k trestu smrti. Zatímco jeho švagr Jaroslav Jílek dostal 7. listopadu 1944 ráno v cele smrti milost, Václav Němec byl tentýž den odveden na popraviště a po čtvrté hodině odpoledne sťat."
+      },
+      {
+        id: 11,
+        name: "Fencl Karel",
+        registry: "č. 614",
+        group: "pisek",
+        shortTag: "Zvíkovské Podhradí • † 17. 8. 1944 (62 let)",
+        photo: "img/hero-11-fencl-karel.jpg",
+        basic: "Nar. 26. 10. 1881 (bytem Zvíkovské Podhradí) | odsouzen 14. 7. 1944 (Písek, sokolovna) | popraven 17. 8. 1944 v 16:04 na Pankráci (věk 62 let – nejstarší z popravených); delikt – přechovávání osob říši nepřátelských a zbraně",
+        residence: "Dělník a penzionovaný úředník tabákové továrny v. v., Zvíkovské Podhradí (žil s družkou Barborou Votavovou ve vile dr. Hlacha)",
+        story: "Spolu s oslovským rolníkem Charvátem patřil od roku 1942 k vůdčím osobnostem skupiny a pomáhal pronásledovaným odbojářům (např. učiteli Cyrilu Kuželovi na podzim 1943). Na jaře 1944 se na něj zaměřil konfident gestapa Michal Ledney, který se domníval, že se v okolí skrývá Josef Rajskup, a začal proto vilu dr. Hlacha ve dne v noci obcházet a sledovat. Karel Fencl se právě v té době chystal k útěku, jenže Ledney mu svým slíděním útěk znemožňoval – Fencl byl jeho chováním tak rozrušen, že přemýšlel o tom, že zrádce Ledneye zabije, protože se bál, že brzy dojde i na jeho zatčení. Zatčen byl 10. dubna 1944 v pět hodin ráno. Dne 20. června 1944 byl převezen do Terezína, kde se na přímluvu ing. Očenáška dostal s Františkem Charvátem do zemědělského Feldkomanda a pomáhal pro vězně obstarávat zeleninu a brambory. Dne 14. července 1944 byl Volksgerichtem v písecké sokolovně odsouzen k trestu smrti a 17. srpna 1944 v 16:04 v Praze na Pankráci popraven jako první z této skupiny."
+      },
+      {
+        id: 12,
+        name: "Říha Václav",
+        registry: "č. 616",
+        group: "pisek",
+        shortTag: "Holič, Zvíkovské Podhradí • † 17. 8. 1944 (32 let)",
+        photo: "img/hero-12-riha-vaclav.jpg",
+        basic: "Nar. 16. 9. 1911 (Zvíkovské Podhradí) | odsouzen 14. 7. 1944 (Písek, sokolovna) | popraven 17. 8. 1944 v 16:06 na Pankráci (věk 32 let); delikt – přechovávání osob říši nepřátelských a zbraně",
+        residence: "Holič ze Zvíkovského Podhradí",
+        story: "Pocházel ze statečné rodiny čtyř bratrů Říhových (spolu s vorařem Josefem, odbojářem Miloslavem zvaným „Míla“ a lesním úředníkem Jaroslavem), kteří všichni položili život v boji proti nacismu. Václav Říha byl souzen v prvním procesu se skupinou Oslov dne 14. července 1944 v písecké sokolovně, kde si po pětiminutové poradě soudu vyslechl rozsudek smrti. Po převozu do pankrácké sekyrárny čekal měsíc na vykonání rozsudku, před smrtí směl napsat poslední statečný dopis svým blízkým a dne 17. srpna 1944 v 16:06 byl na Pankráci popraven – přesně jednu minutu po svém bratrovi Josefovi (s nímž měl navíc ve stejný den, 16. září, i narozeniny)."
+      },
+      {
+        id: 13,
+        name: "Říha Josef",
+        registry: "č. 615",
+        group: "pisek",
+        shortTag: "Vorař („Bakoun“) • † 17. 8. 1944 (44 let)",
+        photo: "img/hero-13-riha-josef.jpg",
+        basic: "Nar. 16. 9. 1899 (v knize uveden r. 1900, Zvíkovské Podhradí) | odsouzen 14. 7. 1944 (Písek, sokolovna) | popraven 17. 8. 1944 v 16:05 na Pankráci (věk 44 let); delikt – přechovávání osob říši nepřátelských a zbraně",
+        residence: "Vorař ze Zvíkovského Podhradí, kterému kamarádi přezdívali „Bakoun“",
+        story: "Společně se svými bratry Václavem, Miloslavem („Mílou“) a Jaroslavem tvořil oporu odbojového hnutí v kraji. Zatčen byl na jaře 1944 ve Zvíkovském Podhradí ve stejný den, kdy gestapo zatýkalo v Tuklekách rodinu Vlků a hajného Ondráčka. Všichni zatčení tehdy byli naloženi s četníky do autobusu a za slunečného dne odvezeni do věznice krajského soudu v Písku – cestou mlčeli a naposledy se oknem autobusu dívali na milovanou krajinu mezi dvěma řekami. Dne 14. července 1944 byl Josef Říha v písecké sokolovně odsouzen k trestu smrti a 17. srpna 1944 v 16:05 na Pankráci po boku svého bratra Václava popraven."
+      },
+      {
+        id: 14,
+        name: "Říha Miloslav („Míla“)",
+        registry: "Sušice",
+        group: "ostatni",
+        shortTag: "Organizátor odboje • † listopad 1943",
+        photo: "img/hero-14-riha-miloslav.jpg",
+        basic: "Působil ve Zvíkovském Podhradí, na Písecku a v Sušici | zemřel v listopadu 1943 v nemocnici v Sušici po těžkém postřelení gestapem při útěku",
+        residence: "Zvíkovské Podhradí / Písecko / Sušice",
+        story: "Jeden z hlavních organizátorů odboje a bratr popravených Josefa, Václava a Jaroslava Říhových. Po zátahu gestapa na oslovské bunkry 11. srpna 1943 přešel Míla Říha okamžitě do plné ilegality a v lesích a po samotách ho s nasazením života ukrývali a podporovali členové oslovské a písecké skupiny. Už v srpnu 1943 vyhledal v Písku Jaroslava Sládka, kterému svěřil do úschovy kufr, a udržoval rozsáhlou síť spolupracovníků (včetně obchodního příručího Vojtěcha Kociny či Jaroslava Jílka). Později vedl bojovou odbojovou skupinu v Sušici, které Josef Vlk vozil velké množství ilegálních tiskovin k dalšímu rozšiřování. V listopadu 1943 při zatýkání u Karla Fuchse na Sušicku vybíhal ze statku k lesu, byl těžce postřelen gestapákem Votavou a zemřel na operačním stole v sušické nemocnici, aniž by přes naléhání gestapa prozradil jediné jméno svých spolupracovníků."
+      },
+      {
+        id: 15,
+        name: "Dráb Josef",
+        registry: "č. 618",
+        group: "pisek",
+        shortTag: "Lesní hajný, hájovna Lísek • † 17. 8. 1944 (30 let)",
+        photo: "img/hero-15-drab-josef.jpg",
+        basic: "Nar. 16. 2. 1914 (hájovna Lísek u Oslova) | odsouzen 14. 7. 1944 (Písek, sokolovna) | popraven 17. 8. 1944 v 16:09 na Pankráci (věk 30 let); delikt – přechovávání osob říši nepřátelských a zbraně",
+        residence: "Lesní hajný z hájovny Lísek u Oslova, manžel Vlasty Drábové a bratr Bohumila („Míly“) Drába",
+        story: "Jeho hájovna Lísek se stala hlavním centrem odboje, útočištěm velitelů Josefa Lance, Josefa Rajskupa a Josefa Matějky a místem první ilegální schůze skupiny. V květnu 1943 ho bratr Bohumil („Míla“) Dráb seznámil s Rajskupem, který ho pověřil vytvořením sabotážní skupiny. Josef Dráb si přes strýce Rudolfa Stehlíka opatřil pistoli s 12 náboji (a další pistoli pro Stehlíka) a pro odboj získal voraře Františka Cinka, zemědělce Jaroslava Gottfrieda, převozníka Jana Krátkého i lesního Antonína Ondráčka, kterému už v dubnu 1943 ukázal lesní skrýš. Z klatovského vězení dokázal propašovat dva motáky své tetě Jindřišce Stehlíkové. V prvním varoval přátele a vzkazoval rodině Průšových, že Vlasta Bártíková i její rodiče jsou v Klatovech a on sám je na chodbě s oslovskými sousedy u cely č. 23. Ve druhém motáku napsal dojemnou prosbu: „Drahá tetičko. Předem pozdrav a zaplaťpánbůh za všechno. Prosím Vás o kousek nitě, hlavně černé, do punčoch nasoukat. Příští týden někdo odjedeme. Na shledanou brzo.“ Dne 14. července 1944 byl v písecké sokolovně odsouzen k smrti a 17. srpna 1944 v 16:09 na Pankráci popraven se slovy v posledním dopise: „Odcházím s pevnou a odhodlanou myslí, že jsem žádnému vědomě neublížil...“"
+      },
+      {
+        id: 16,
+        name: "Drábová Vlasta (roz. Bártíková)",
+        registry: "č. 626",
+        group: "pisek",
+        shortTag: "Hájovna Lísek • † 17. 8. 1944 (23 let)",
+        photo: "img/hero-16-drabova-vlasta.jpg",
+        basic: "Nar. 9. 3. 1921 (hájovna Lísek u Oslova) | odsouzena 14. 7. 1944 (Písek, sokolovna) | popravena 17. 8. 1944 v 16:10 na Pankráci (věk 23 let); delikt – přechovávání osob říši nepřátelských a zbraně",
+        residence: "Hájovna Lísek u Oslova (manželka hajného Josefa Drába, dcera hajného Josefa Bártíka st. a Anastázie Bártíkové z Petříkova)",
+        story: "Společně se svým manželem Josefem a švagrem Bohumilem („Mílou“) patřila v hájovně Lísek k nejaktivnějším členům odbojové skupiny. Při přepadení hájovny Lísek 11. srpna 1943 byla zatčena přímo v kuchyni a vězněna spolu se svými rodiči a manželem v Klatovech. Dne 14. července 1944 stanula v pouhých třiadvaceti letech před nacistickým soudem v písecké sokolovně, kde byla spolu s manželem, otcem, matkou a mladším bratrem odsouzena k trestu smrti. Popravena byla 17. srpna 1944 v 16:10 – přesně minutu po svém manželovi a minutu před svým otcem. Před popravou napsala společný dopis na rozloučenou se svou maminkou Anastázií Bártíkovou (která již sama psát nemohla) – v dopise, jehož některé řádky byly zamazány cenzurou, vzpomínaly na své děti, na které se tolik těšily, až se po válce vrátí domů, a prosily příbuzné, aby je neopouštěli."
+      },
+      {
+        id: 17,
+        name: "Dráb Miloslav (Bohumil „Míla“)",
+        registry: "č. 761",
+        group: "praha",
+        shortTag: "Písek-Drlíčov • † 7. 11. 1944 (25 let)",
+        photo: "img/hero-17-drab-miloslav.jpg",
+        basic: "Nar. 7. 11. 1919 (Topělec, bytem Písek-Drlíčov čp. 149) | odsouzen 25. 9. 1944 (Strakova akademie) | popraven 7. 11. 1944 v 16:00 na Pankráci (věk 25 let); delikt – zbraně",
+        residence: "Písek, Drlíčov čp. 149 (bratr hajného Josefa Drába z Lísku)",
+        story: "V soudních spisech a na ceduli u Lísku je uváděn jako Bohumil Dráb, v rodině a mezi kamarády mu však říkali „Míla“ Dráb (proto je na kříži zapsán jako Miloslav). Patřil k nejaktivnějším členům skupiny kolem hájovny Lísek a byl to právě on, kdo v květnu 1943 seznámil svého bratra Josefa s velitelem Josefem Rajskupem. V písecké a klatovské věznici seděl na cele s bratrancem Rudolfem Stehlíkem, a i po krutých výsleších si udržoval dobrou náladu a zpíval. Dne 25. září 1944 byl ve druhém procesu se skupinou Oslov ve Strakově akademii odsouzen k trestu smrti. V pankrácké sekyrárně čekal na smrt v cele č. 33 společně s Bedřichem Humpálem a Jaroslavem Gottfriedem a dne 7. listopadu 1944 – v den svých 25. narozenin – byl odpoledne sťat katovou sekyrou."
+      },
+      {
+        id: 18,
+        name: "Bártík Josef st.",
+        registry: "č. 619",
+        group: "pisek",
+        shortTag: "Hajný, hájovna Petříkov • † 17. 8. 1944 (56 let)",
+        photo: "img/hero-18-bartik-josef-st.jpg",
+        basic: "Nar. 20. 8. 1887 (hájovna Petříkov / U Petrů) | odsouzen 14. 7. 1944 (Písek, sokolovna) | popraven 17. 8. 1944 v 16:11 na Pankráci (věk 56 let); delikt – přechovávání osob říši nepřátelských a zbraně",
+        residence: "Hajný z hájovny Petříkov (hájnice U Petrů) u soutoku Otavy a Lomnice",
+        story: "Sloužil jako hajný v hájovně Petříkov v místech, která jsou dnes zatopena pod hladinou Orlické přehrady. V lesích na pravém břehu Lomnice nedaleko hájovny bylo vybudováno několik obývacích i zásobovacích krytů a přímo u hájovny Petříkov byl v srpnu 1943 při zátahu gestapa zastřelen velitel Josef Lanc a zatčen Josef Matějka. Za obětavou podporu partyzánů byla zatčena celá rodina hajného Bártíka a uvězněna v Klatovech. Dne 14. července 1944 byl Josef Bártík st. v písecké sokolovně odsouzen k trestu smrti a 17. srpna 1944 v 16:11 na Pankráci popraven. V posledním dopise rodině napsal: „Loučím se s Vámi s klidným srdcem, že jsem nic zlého neučinil.“"
+      },
+      {
+        id: 19,
+        name: "Bártíková Anastázie (roz. Vejrostová)",
+        registry: "č. 627",
+        group: "pisek",
+        shortTag: "Hájovna Petříkov • † 17. 8. 1944 (52 let)",
+        photo: "img/hero-19-bartikova-anastazie.jpg",
+        basic: "Nar. 13. 4. 1892 (Sobědraž, bytem hájovna Petříkov) | odsouzena 14. 7. 1944 (Písek, sokolovna) | popravena 17. 8. 1944 v 16:14 na Pankráci (věk 52 let); delikt – přechovávání osob říši nepřátelských a zbraně",
+        residence: "Hájovna Petříkov (manželka hajného Josefa Bártíka st., matka Vlasty Drábové a Josefa Bártíka ml.)",
+        story: "Jako manželka hajného v hájovně Petříkov u soutoku Otavy a Lomnice pomáhala spolu s manželem, dcerou Vlastou Drábovou a synem Josefem Bártíkem ml. skrývajícím se partyzánům. Po věznění v Klatovech byla dne 14. července 1944 v písecké sokolovně odsouzena s celou svou rodinou k trestu smrti. Před popravou dne 17. srpna 1944 na Pankráci již maminka Bártíková ze žalu sama nemohla udržet tužku, a proto napsala společný poslední dopis se svou dcerou Vlastou Drábovou, v němž vzpomínaly na děti a vnoučata. Pod gilotinou zemřela v 16:14 jako poslední ze své vyvražděné rodiny."
+      },
+      {
+        id: 20,
+        name: "Bártík Josef ml.",
+        registry: "č. 620",
+        group: "pisek",
+        shortTag: "Spojka, hájovna Petříkov • † 17. 8. 1944 (19 let)",
+        photo: "img/hero-20-bartik-josef-ml.jpg",
+        basic: "Nar. 21. 6. 1925 (v knize uveden r. 1924, hájovna Petříkov) | odsouzen 14. 7. 1944 (Písek, sokolovna) | popraven 17. 8. 1944 v 16:12 na Pankráci (věk 19 let); delikt – přechovávání osob říši nepřátelských a zbraně",
+        residence: "Hájovna Petříkov (syn hajného Josefa Bártíka st. a Anastázie Bártíkové)",
+        story: "Ačkoliv měl pro své mládí s ilegální prací málo zkušeností, plnil od května 1943 nebezpečný úkol spojky mezi veliteli Lancem, Rajskupem a Matějkou a ing. Jiřím Očenáškem ve varvažovských lesích. Jako poznávací znamení při tajných schůzkách v lese sloužil muž s kopretinou, který musel předložit zvláštním způsobem roztržený kus novinového papíru. Po zatčení a věznění v Klatovech byl dne 14. července 1944 odsouzen v písecké sokolovně k trestu smrti a 17. srpna 1944 v 16:12 na Pankráci popraven spolu s rodiči, sestrou Vlastou a švagrem Josefem Drábem. V posledním dopise napsal: „Nermuťte se, odcházím klidný a ve vzpomínkách na Vás všechny.“"
+      },
+      {
+        id: 21,
+        name: "Bartošová Anna (roz. Váňová)",
+        registry: "č. 762",
+        group: "praha",
+        shortTag: "Štědronín čp. 9 • † 7. 11. 1944 (49 let)",
+        photo: "img/hero-21-bartosova-anna.jpg",
+        basic: "Nar. 29. 6. 1895 (Štědronín čp. 9) | odsouzena 25. 9. 1944 (Strakova akademie) | popravena 7. 11. 1944 v 16:00 na Pankráci za zpěvu české hymny (věk 49 let); delikt – politický delikt",
+        residence: "Štědronín čp. 9",
+        story: "Na jaře roku 1943 se prostřednictvím oslovského rolníka Františka Charváta seznámila s veliteli Josefem Rajskupem a Josefem Lancem. Byla o jejich odbojové působnosti přesně informována, zprostředkovala oběma přístřeší u svého bratrance Václava Mošovského a při jejich pozdějších návštěvách jim poskytovala potraviny. Dne 25. září 1944 byla ve Strakově akademii v Praze odsouzena k trestu smrti. Její poprava dne 7. listopadu 1944 v pankrácké sekyrárně se zapsala do paměti všech přeživších: po šestnácté hodině, kdy vězňové v celách smrti stáli v pozoru a poslouchali kroky odsouzených, dunivé rány popravčí sekery a šplouchání vody smývající krev, slyšeli i českou hymnu – hrdinka Anna Bartošová ji nahlas zpívala celou cestu k popravišti až do okamžiku, kdy ji utnula katova sekyra."
+      }
+    ];
+
+    // =========================================================================
+    // STAV APLIKACE ('home', 1, 2, 3, 'kriz', 4, 5, 6)
+    // =========================================================================
+    const ROUTE_ORDER = ['home', 1, 2, 3, 'kriz', 4, 5, 6];
+    let currentView = 'home';
+    let selectedHeroId = null;
+    let currentHeroFilter = 'all';
+
+    const solvedWords = JSON.parse(localStorage.getItem('oslov_solved_words') || '{}');
+
+    function saveSolvedWord(stopId, word) {
+      solvedWords[stopId] = word;
+      localStorage.setItem('oslov_solved_words', JSON.stringify(solvedWords));
+    }
+
+    function normalizeText(str) {
+      return str
+        .trim()
+        .toUpperCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/\s+/g, " ");
+    }
+
+    // =========================================================================
+    // FOOTER NAVIGACE (Úkol 1..6 + Kříž (21) mezi Úkol 3 a Úkol 4)
+    // =========================================================================
+    function renderFooterNav() {
+      const tabsEl = document.getElementById('qr-tabs');
+      tabsEl.innerHTML = '';
+
+      const navItems = [
+        { key: 'home', label: 'O stezce', title: 'O partyzánské stezce (úvodní stránka)', cls: 'home-tab' },
+        { key: 1, label: 'Úkol 1', title: '1. zastavení – Kdo byli partyzáni', cls: '' },
+        { key: 2, label: 'Úkol 2', title: '2. zastavení – Hájovna Lísek', cls: '' },
+        { key: 3, label: 'Úkol 3', title: '3. zastavení – Partyzánský kryt', cls: '' },
+        { key: 'kriz', label: 'Kříž (21)', title: 'Zastavení u kříže – 21 popravených hrdinů', cls: 'memorial-tab' },
+        { key: 4, label: 'Úkol 4', title: '4. zastavení – Soutok Otavy a Lomnice', cls: '' },
+        { key: 5, label: 'Úkol 5', title: '5. zastavení – Samoty', cls: '' },
+        { key: 6, label: 'Úkol 6', title: '6. zastavení – Finále u Oslova', cls: '' }
+      ];
+
+      navItems.forEach(item => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'qr-tab' + (item.cls ? ' ' + item.cls : '') + (currentView === item.key ? ' active' : '');
+        btn.textContent = item.label;
+        btn.title = item.title;
+        btn.addEventListener('click', () => navigateTo(item.key));
+        tabsEl.appendChild(btn);
+      });
+
+      const counterEl = document.getElementById('footer-counter');
+      if (currentView === 'home') {
+        counterEl.textContent = 'Úvodní přehled stezky';
+      } else if (currentView === 'kriz') {
+        counterEl.textContent = 'Památník • 21 popravených';
+      } else {
+        counterEl.textContent = `Úkol ${currentView} / 6`;
+      }
+    }
+
+    // =========================================================================
+    // VYKRESLENÍ HOMEPAGE ("O PARTYZÁNSKÉ STEZCE")
+    // =========================================================================
+    function renderHomePage() {
+      const container = document.getElementById('page-container');
+      const solvedCount = [1, 2, 3, 4, 5].filter(id => Boolean(solvedWords[id])).length;
+
+      const directoryItems = [
+        { key: 1, kicker: '1. zastavení • Úkol 1', title: STOPS_DATA[0].title, isStop: true, id: 1 },
+        { key: 2, kicker: '2. zastavení • Úkol 2', title: STOPS_DATA[1].title, isStop: true, id: 2 },
+        { key: 3, kicker: '3. zastavení • Úkol 3', title: STOPS_DATA[2].title, isStop: true, id: 3 },
+        { key: 'kriz', kicker: 'Pietní zastavení • Seznam jmen', title: 'Zastavení u kříže – Položili své životy v boji proti fašismu (21 popravených)', isMemorial: true },
+        { key: 4, kicker: '4. zastavení • Úkol 4', title: STOPS_DATA[3].title, isStop: true, id: 4 },
+        { key: 5, kicker: '5. zastavení • Úkol 5', title: STOPS_DATA[4].title, isStop: true, id: 5 },
+        { key: 6, kicker: '6. zastavení • Úkol 6 (Finále)', title: STOPS_DATA[5].title, isStop: true, id: 6 }
+      ];
+
+      container.innerHTML = `
+        <div class="stop-meta">Naučná a zážitková trasa • Jižní Čechy</div>
+        <h1>O partyzánské stezce Oslov</h1>
+
+        <p style="font-weight:700; font-size:1.03rem; margin-bottom:14px;">
+          Vítejte v hlubokých lesích „Mezi dvěma řekami“ – mezi Otavou, Vltavou a Lomnicí. Tato interaktivní stezka vás provede autentickými místy, kde v letech 1942–1945 působila <strong>Ilegální odbojová skupina Oslov</strong> a kde obyčejní lidé zdejších vesnic, hájoven a samot s nasazením vlastních životů bojovali proti nacistické okupaci.
+        </p>
+
+        <div class="home-stats">
+          <div class="stat-card">
+            <div class="stat-value">6 úkolů</div>
+            <div class="stat-label">Autentická zastavení odboje v lese i v obci</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value">cca 9 km</div>
+            <div class="stat-label">Okružní trasa krajinou kolem Oslova a Lísku</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value">21 hrdinů</div>
+            <div class="stat-label">Jmen vyrytých na dřevěném kříži a pomníku</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value">${solvedCount} / 5 slov</div>
+            <div class="stat-label">Tvůj aktuální postup partyzánskou šifrou</div>
+          </div>
+        </div>
+
+        <div class="how-it-works">
+          <h3>Jak funguje průvodce a tajná partyzánská šifra?</h3>
+          <ul class="steps-list">
+            <li>
+              <span class="step-num">1</span>
+              <span><strong>Načti QR kód na ceduli v terénu:</strong> U každého zastavení najdeš dobové příběhy, fotografie a také otočnou kartičku s doslovným textem fyzické cedule i úkolem přímo do lesa.</span>
+            </li>
+            <li>
+              <span class="step-num">2</span>
+              <span><strong>Odpověz na kvíz (Úkol 1 – Úkol 5):</strong> Na prvních pěti zastaveních získáš za správnou odpověď jedno slovo do tajné šifry. Když se spleteš, nevadí – máš další pokusy.</span>
+            </li>
+            <li>
+              <span class="step-num">3</span>
+              <span><strong>Odemkni heslo u Oslova (Úkol 6):</strong> Na závěrečné ceduli zadáš všech pět slov a odhalíš skutečné poznávací znamení, kterým se odbojáři v oslovských lesích v roce 1943 prokazovali.</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="story-block">
+          <h3>Kdo tvořil odbojovou skupinu Oslov?</h3>
+          <p>
+            Na podzim roku 1942, v době nejtvrdšího teroru po heydrichiádě, vzniklo v okolí Oslova, Zvíkovského Podhradí a Tuklek podzemní hnutí. Jeho jádro tvořili tři muži žijící v ilegalitě – politický organizátor <strong>Josef Lanc („Černý Petr“)</strong>, zkušený odbojář <strong>Josef Raiskup („Velký Pepík“)</strong> a pražská spojka <strong>Josef Matějka („Emil“)</strong>.
+          </p>
+          <p>
+            V lesních krytech v Lísku, v lokalitě Krkavčina i u soutoku Otavy s Lomnicí by však bez podpory místních nepřežili ani týden. Pomáhala jim neviditelná síť hajných (rodiny Drábových a Bártíkových), sedláků (František Charvát, Matěj Vlk, Josef Procházka, Bedřich Humpál), hostinského Čeňka Hracha, vorařů, četníků, poštmistrů i devatenáctiletých mladíků. Po prozrazení sítě v letech 1943–1944 zaplatilo 21 občanů z Oslova a okolí za naši svobodu životem.
+          </p>
+        </div>
+
+        <div class="story-section-header">
+          <h2>Přehled zastavení na stezce</h2>
+        </div>
+
+        <div class="stops-directory">
+          ${directoryItems.map(item => {
+            if (item.isMemorial) {
+              return `
+                <button type="button" class="stop-dir-card memorial-dir" data-target="kriz">
+                  <div>
+                    <div class="stop-dir-num">${item.kicker}</div>
+                    <div class="stop-dir-title">${item.title}</div>
+                  </div>
+                  <span class="stop-dir-status">21 medailonků →</span>
+                </button>
+              `;
+            }
+            const isSolved = item.id < 6 && Boolean(solvedWords[item.id]);
+            const statusText = item.id === 6
+              ? 'Cíl a šifra →'
+              : (isSolved ? `✓ Slovo: ${solvedWords[item.id]}` : 'Otevřít →');
+            return `
+              <button type="button" class="stop-dir-card" data-target="${item.id}">
+                <div>
+                  <div class="stop-dir-num">${item.kicker}</div>
+                  <div class="stop-dir-title">${item.title}</div>
+                </div>
+                <span class="stop-dir-status ${isSolved ? 'done' : ''}">${statusText}</span>
+              </button>
+            `;
+          }).join('')}
+        </div>
+
+        <div style="display:flex; justify-content:center; margin-top:10px;">
+          <button type="button" class="btn-scroll-tasks" id="btn-start-trail" style="font-size:0.98rem; padding:12px 22px;">
+            Vyrazit na Úkol 1 →
+          </button>
+        </div>
+      `;
+
+      document.querySelectorAll('.stop-dir-card').forEach(card => {
+        card.addEventListener('click', () => {
+          const t = card.dataset.target;
+          navigateTo(t === 'kriz' ? 'kriz' : Number(t));
+        });
+      });
+
+      document.getElementById('btn-start-trail').addEventListener('click', () => {
+        navigateTo(1);
+      });
+
+      bindLightboxImages();
+    }
+
+    // =========================================================================
+    // VYKRESLENÍ INFORMATIVNÍ STRÁNKY "ZASTAVENÍ U KŘÍŽE – 21 POPRAVENÝCH"
+    // =========================================================================
+    function renderKrizPage() {
+      const container = document.getElementById('page-container');
+
+      container.innerHTML = `
+        <div class="top-action-bar">
+          <button type="button" class="btn-about-trail" id="btn-top-about">
+            ⌂ O partyzánské stezce
+          </button>
+          <button type="button" class="btn-scroll-tasks" id="btn-scroll-names">
+            ↓ Seznam 21 jmen
+          </button>
+        </div>
+
+        <div class="stop-meta memorial-badge">Zastavení u kříže • Mezi 3. a 4. úkolem</div>
+        <h1>Položili své životy v boji proti fašismu</h1>
+
+        <section class="story-block">
+          <p>
+            Na dřevěném kříži v oslovských lesích je vyryto <strong>21 jmen</strong>. Nejsou to jen řádky na pamětní desce – za každým z nich stojí konkrétní člověk, rodina, dům a neuvěřitelná odvaha. Byli mezi nimi samotní partyzáni a organizátoři ozbrojeného odboje, kteří od roku 1942 prováděli sabotáže, ale i jejich obětaví spolupracovníci z řad rolníků, vorařů, dělníků, lesních hajných, obchodních příručí, holič, hostinský, majitelka penzionu či mladí lidé sotva odrostlí škole.
+          </p>
+          <p>
+            Někteří se ukrývali v lesních krytech a vedli přímý boj s nacisty, jiní jim s obrovským rizikem obstarávali chléb, maso, šaty, zbraně nebo varování před gestapem. Osoby hledané gestapem ukrýval na svém statku v Oslově rolník František Charvát, ale skrývali se i u známých po okolních samotách, v Říčkách a v lesních hájovnách v Lísku a v Petříkově. Když gestapo v roce 1943 a 1944 oslovskou odbojovou síť rozbilo, zatklo v kraji přes <strong>200 osob</strong>: 21 mužů a žen z Oslova a blízkých vsí bylo popraveno a desítky dalších venkovanů zahynuly v koncentračních táborech.
+          </p>
+
+          <details class="history-details">
+            <summary>Jak gestapo stahovalo smyčku (1943–1944) a dvě vlny soudů</summary>
+            <div class="history-details-body">
+              <p>Zatýkání a likvidace oslovské skupiny neproběhly v jediný den, ale odehrály se v několika fázích podle toho, jak gestapo postupně pronikalo do struktury odboje:</p>
+
+              <h3>První oběti a přímé střety (srpen – prosinec 1943)</h3>
+              <p>Gestapo odhalilo lesní kryty už v létě 1943. Dne 11. srpna 1943 přepadlo hájovny Lísek a Petříkov – u Petříkova zastřelili velitele Josefa Lance, zatkli celé rodiny hajných Drábových a Bártíkových a velitel Josef Rajskup („Velký Pepík“) unikl jen díky dramatickému skoku z vysoké skály do řeky Otavy. Smyčka kolem zbylých spojek se tím prudce stáhla. V listopadu 1943 byl při zatýkání na Sušicku těžce postřelen organizátor Míla Říha, který zemřel v nemocnici, aniž cokoliv prozradil. Hned 6. prosince 1943 zatkli četníci na příkaz gestapa devatenáctiletého Josefa Průšu ze samot, který předtím v lese odzbrojil, zastřelil a zakopal slídícího gestapáka. Protože Průša u výslechů v Klatovech nepromluvil, byl po deseti dnech odvezen do Malé pevnosti Terezín a zastřelen.</p>
+
+              <h3>Noční zátah v Oslově a štáb v hospodě (duben 1944)</h3>
+              <p>Zatímco nejaktivnější spojky mizely v celách už na konci roku 1943, zbytek vesnice gestapo přes zimu sledovalo pomocí nasazených konfidentů (jako byl Michal Ledney) a skládalo mozaiku výslechů. Drtivý úder na obec přišel v dubnu 1944 (hlavní vlna na Velikonoční pondělí 10. 4. a 13. 4. 1944). Gestapáci si přivstali – ve tři hodiny ráno zastavili před okresním úřadem v Písku, svolali četníky a městské policisty, přijeli dvěma auty a autobusem a prohlíželi si ruční zbraně a granáty. Pod velením šéfa Winkelhofera nabrali v Záhoří další četníky a zamířili k Oslovu. V obci nejprve vzbudili starostu a jako prvního zatkli hostinského Čeňka Hracha. Přímo v jeho hostinci si gestapáci zřídili výslechový štáb a českým četníkům a policistům rozdali seznamy zatýkaných spolu s ručními granáty a mrazivou pohrůžkou: <em>„Uteče-li zatýkaný, budeš zastřelen.“</em></p>
+
+              <h3>Dvě vlny nacistické justice (proč byli odsouzeni v červenci a v září 1944?)</h3>
+              <p>O osudu zatčených rozhodovaly dva oddělené soudní procesy. Nacisté je rozdělili záměrně z propagandistických a byrokratických důvodů:</p>
+              <ul>
+                <li><strong>Výstražný proces v Písku (14. července 1944 → poprava 17. srpna 1944):</strong> Do první vlny zařadilo gestapo obyvatele lesních hájoven, kde se partyzánští velitelé přímo ukrývali (rodiny Drábových a Bártíkových), a hlavní organizátory (rolníka Františka Charváta, Karla Fencla a bratry Říhovy). Aby nacisté exemplárně vyděsili celý kraj, přijel soudní tribunál (Volksgericht) zasedat přímo do písecké sokolovny. Všech devět odsouzených z oslovského kříže z tohoto procesu bylo sťato gilotinou v pražské pankrácké „sekyrárně“ (oddělení II A) 17. srpna 1944 odpoledne v rozmezí pouhých deseti minut (mezi 16:04 a 16:14) pod pořadovými čísly 614–620 a 626–627 (všichni s úředním záznamem P+Z, tedy přechovávání osob říši nepřátelských a zbraně).</li>
+                <li><strong>Pražský proces ve Strakově akademii (25. září 1944 → poprava 7. listopadu 1944):</strong> Druhá, početnější skupina oslovských sousedů a zásobovačů (Brož, Cink, Gottfried, Hrach, Humpál, Procházka, Vlk, Němec, Míla Dráb a Anna Bartošová) čekala na uzavření rozsáhlého vyšetřovacího spisu déle; část z nich mezitím prošla nucenými pracemi v Terezíně. Jejich proces proběhl až 25. září 1944 bez regionálního divadla v sídle německých soudů ve Strakově akademii v Praze. Společně byli popraveni gilotinou na Pankráci 7. listopadu 1944 v 16:00, kde jsou v rejstříku pankrácké sekyrárny zapsáni v abecední řadě pod pořadovými čísly 761 až 769 a 771 (s označením Pol – politický delikt, u Míly Drába Z – zbraně).</li>
+              </ul>
+            </div>
+          </details>
+        </section>
+
+        <!-- SEZNAM 21 JMEN + DETAILNÍ KARTA PO KLIKNUTÍ -->
+        <section id="heroes-list-section" aria-label="Příběhy 21 hrdinů">
+          <div class="story-section-header">
+            <h2>Příběhy 21 hrdinů – kliknutím na jméno otevřeš kartu</h2>
+          </div>
+
+          <div class="filter-pills" id="hero-filters">
+            <button type="button" class="filter-pill active" data-filter="all">Všech 21 jmen</button>
+            <button type="button" class="filter-pill" data-filter="pisek">Proces Písek († 17. 8. 1944)</button>
+            <button type="button" class="filter-pill" data-filter="praha">Proces Praha († 7. 11. 1944)</button>
+            <button type="button" class="filter-pill" data-filter="ostatni">Ostatní oběti († 1943)</button>
+          </div>
+
+          <!-- Karta vybraného člověka (zobrazí se po kliknutí na jméno) -->
+          <div class="hero-detail-card" id="hero-detail-card" aria-live="polite"></div>
+
+          <!-- Seznam všech 21 jmen -->
+          <div class="names-grid" id="names-grid"></div>
+        </section>
+
+        <!-- VELITELÉ MIMO OSLOVSKÝ KŘÍŽ -->
+        <section class="commanders-box" aria-label="Velitelé mimo oslovský kříž">
+          <div class="task-kicker terracotta" style="margin-bottom:4px;">Historický kontext</div>
+          <h3>Velitelé mimo oslovský kříž</h3>
+          <p>
+            V příbězích oslovských rodin se neustále opakují tři jména mužů, kvůli kterým místní riskovali životy, ale jejichž jména na dřevěném kříži 21 místních obětí nenajdete – šlo totiž o přespolní ilegální funkcionáře a velitele, kteří v oslovských lesích přežívali v úkrytech:
+          </p>
+          <p>
+            <strong>Josef Rajskup (krycí jméno „Velký Pepík“):</strong> Hlavní velitel partyzánské a odbojové sítě v okolí Oslova, kterého místní rolníci, hajní a voraři nejdéle zásobovali a ukrývali. Vynikal obrovskou fyzickou silou a odvahou. Když 11. srpna 1943 gestapo lesní kryty obklíčilo, Rajskup prokázal neuvěřitelnou duchapřítomnost – aby nepadl do rukou nacistů živý, vrhnul se ze strmé vysoké skály přímo do hluboké řeky Otavy. Zátah díky tomu jako zázrakem přežil a v odboji pokračoval dál.
+          </p>
+          <p>
+            <strong>Josef Lanc (v místním podání „Lans“):</strong> Zkušený politický emisar vyslaný ústředním odbojem, který na Písecko přišel sjednotit odbojové buňky a organizovat sabotáže. Spolu s Rajskupem tvořil jádro lesního štábu v hájovnách Lísek a Petříkov. Jeho osud se naplnil hned při prvním velkém úderu gestapa 11. srpna 1943 – během obklíčení hájovny Petříkov u soutoku Otavy a Lomnice byl nacisty na místě zastřelen.
+          </p>
+          <p style="margin-bottom:0;">
+            <strong>Josef Matějka a ing. Jiří Očenášek:</strong> Další klíčoví organizátoři v ilegalitě. Josef Matějka pobýval s Lancem a Rajskupem v lesních bunkrech a v srpnu 1943 byl při přepadení hájovny Petříkov zatčen gestapem. Inženýr Jiří Očenášek se skrýval v sousedních varvažovských lesích (spojku mu dělal devatenáctiletý Josef Bártík ml. s kopretinou v ruce) a později po svém zatčení pomáhal oslovským sousedům přežít v terezínském vězení.
+          </p>
+        </section>
+
+        <!-- Spodní navigace: O stezce + Úkol 3 / Úkol 4 -->
+        <div class="bottom-nav-row">
+          <button type="button" class="btn-about-trail" id="btn-bottom-about">
+            ⌂ O partyzánské stezce
+          </button>
+
+          <div class="pager-group">
+            <button type="button" class="pager-btn" id="prev-btn">← Úkol 3</button>
+            <button type="button" class="pager-btn" id="next-btn">Úkol 4 →</button>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('btn-top-about').addEventListener('click', () => navigateTo('home'));
+      document.getElementById('btn-bottom-about').addEventListener('click', () => navigateTo('home'));
+      document.getElementById('btn-scroll-names').addEventListener('click', () => {
+        document.getElementById('heroes-list-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+
+      document.getElementById('prev-btn').addEventListener('click', () => navigateTo(3));
+      document.getElementById('next-btn').addEventListener('click', () => navigateTo(4));
+
+      // Filtry
+      document.querySelectorAll('#hero-filters .filter-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          currentHeroFilter = btn.dataset.filter;
+          document.querySelectorAll('#hero-filters .filter-pill').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          renderHeroesList();
+        });
+      });
+
+      renderHeroesList();
+      if (selectedHeroId) {
+        renderHeroDetailCard(selectedHeroId, false);
+      }
+      bindLightboxImages();
+    }
+
+    function renderHeroesList() {
+      const gridEl = document.getElementById('names-grid');
+      if (!gridEl) return;
+
+      const filtered = currentHeroFilter === 'all'
+        ? HEROES_21
+        : HEROES_21.filter(h => h.group === currentHeroFilter);
+
+      gridEl.innerHTML = filtered.map(hero => `
+        <button type="button" class="name-chip ${selectedHeroId === hero.id ? 'active' : ''}" data-hero-id="${hero.id}">
+          <img class="name-chip-avatar" src="${hero.photo}" alt="${hero.name}" loading="lazy" />
+          <div class="name-chip-info">
+            <div class="name-chip-title">${hero.id}. ${hero.name}</div>
+            <div class="name-chip-sub">${hero.shortTag}</div>
+          </div>
+        </button>
+      `).join('');
+
+      gridEl.querySelectorAll('.name-chip').forEach(chip => {
+        chip.addEventListener('click', () => {
+          const id = Number(chip.dataset.heroId);
+          selectedHeroId = id;
+          renderHeroesList();
+          renderHeroDetailCard(id, true);
+        });
+      });
+    }
+
+    function renderHeroDetailCard(heroId, shouldScroll) {
+      const cardEl = document.getElementById('hero-detail-card');
+      if (!cardEl) return;
+
+      const heroIdx = HEROES_21.findIndex(h => h.id === heroId);
+      if (heroIdx === -1) {
+        cardEl.classList.remove('visible');
+        cardEl.innerHTML = '';
+        return;
+      }
+
+      const hero = HEROES_21[heroIdx];
+      const prevHero = heroIdx > 0 ? HEROES_21[heroIdx - 1] : null;
+      const nextHero = heroIdx < HEROES_21.length - 1 ? HEROES_21[heroIdx + 1] : null;
+
+      cardEl.innerHTML = `
+        <div class="hero-card-top">
+          <div class="hero-card-photo archival-figure" style="margin:0; padding:4px;">
+            <img src="${hero.photo}" alt="${hero.name}" />
+            <figcaption style="display:none;">${hero.id}. ${hero.name} (${hero.registry})</figcaption>
+          </div>
+          <div class="hero-card-header-info">
+            <span class="hero-card-num">${hero.id} / 21 • ${hero.registry}</span>
+            <h3 class="hero-card-name">${hero.name}</h3>
+            <div class="hero-meta-box">
+              <div><strong>Základní údaje:</strong> ${hero.basic}</div>
+              <div><strong>Povolání a bydliště:</strong> ${hero.residence}</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-card-story">${hero.story}</div>
+
+        <div class="hero-card-actions">
+          <div class="pager-group">
+            <button type="button" class="pager-btn" id="hero-prev-btn" ${!prevHero ? 'disabled' : ''}>
+              ← ${prevHero ? prevHero.name : 'Předchozí'}
+            </button>
+            <button type="button" class="pager-btn" id="hero-next-btn" ${!nextHero ? 'disabled' : ''}>
+              ${nextHero ? nextHero.name : 'Další'} →
+            </button>
+          </div>
+          <button type="button" class="pager-btn" id="hero-close-btn">Zavřít kartu ✕</button>
+        </div>
+      `;
+
+      cardEl.classList.add('visible');
+
+      if (prevHero) {
+        document.getElementById('hero-prev-btn').addEventListener('click', () => {
+          selectedHeroId = prevHero.id;
+          renderHeroesList();
+          renderHeroDetailCard(prevHero.id, true);
+        });
+      }
+      if (nextHero) {
+        document.getElementById('hero-next-btn').addEventListener('click', () => {
+          selectedHeroId = nextHero.id;
+          renderHeroesList();
+          renderHeroDetailCard(nextHero.id, true);
+        });
+      }
+      document.getElementById('hero-close-btn').addEventListener('click', () => {
+        selectedHeroId = null;
+        cardEl.classList.remove('visible');
+        renderHeroesList();
+      });
+
+      bindLightboxImages();
+
+      if (shouldScroll) {
+        cardEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    }
+
+    // =========================================================================
+    // VYKRESLENÍ JEDNOTLIVÝCH ÚKOLŮ / ZASTAVENÍ (1 – 6)
+    // =========================================================================
+    function renderStopPage(stopId) {
+      const stop = STOPS_DATA.find(s => s.id === stopId) || STOPS_DATA[0];
+      const container = document.getElementById('page-container');
+
+      let interactiveSectionHtml = '';
+
+      if (!stop.isFinale) {
+        const alreadySolvedWord = solvedWords[stop.id] || '';
+        interactiveSectionHtml = `
+          <hr class="interactive-divider" id="interactive-section" />
+
+          <!-- 1) OTOČNÁ KARTIČKA PRO ÚKOL V TERÉNU -->
+          <div class="flip-wrapper">
+            <div class="flip-card" id="task-flip-card">
+              <div class="flip-face flip-front">
+                <div>
+                  <div class="task-kicker">Interaktivní zastávka • Terén</div>
+                  <div class="task-title">Úkol v terénu</div>
+                  <p style="font-weight:600; font-size:0.93rem; margin-top:6px; color:var(--ink-muted);">
+                    Stojíš u ${stop.id}. zastavení? Otoč kartičku a splň úkol přímo v lese.
+                  </p>
+                </div>
+                <button type="button" class="btn-flip" id="btn-task-flip-open">Otočit kartičku s úkolem ↻</button>
+              </div>
+
+              <div class="flip-face flip-back">
+                <div>
+                  <div class="task-kicker">Zadání úkolu v terénu</div>
+                  <p class="task-text" style="margin-top:8px;">${stop.fieldTask}</p>
+                </div>
+                <button type="button" class="btn-flip secondary" id="btn-task-flip-close">Otočit kartičku zpět ↺</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2) KVÍZ A, B, C -->
+          <div class="quiz-box">
+            <div class="task-kicker">Kvízová otázka (${stop.id}/5 do tajenky)</div>
+            <div class="quiz-question">${stop.quiz.question}</div>
+            <div class="quiz-options" id="quiz-options">
+              ${stop.quiz.options.map((opt, idx) => `
+                <button type="button" class="quiz-option ${alreadySolvedWord && opt.correct ? 'correct' : ''}"
+                        data-index="${idx}" ${alreadySolvedWord ? 'disabled' : ''}>
+                  <span class="opt-letter">${opt.letter})</span>
+                  <span>${opt.text}</span>
+                </button>
+              `).join('')}
+            </div>
+
+            <div class="quiz-feedback ${alreadySolvedWord ? 'is-correct' : ''}" id="quiz-feedback">
+              ${alreadySolvedWord ? 'Správně! Získal/a jsi slovo do tajné partyzánské šifry:' : ''}
+            </div>
+
+            <div class="cipher-reveal ${alreadySolvedWord ? 'visible' : ''}" id="cipher-reveal">
+              <div class="cipher-reveal-label">Slovo ze ${stop.id}. zastavení</div>
+              <div class="cipher-word" id="cipher-word">${alreadySolvedWord}</div>
+            </div>
+
+            <p class="memory-reminder">
+              Toto slovo si dobře zapamatuj (nebo zapiš) – na konci stezky u 6/6 cedule ho budeš vyplňovat do cílové partyzánské tajenky.
+            </p>
+          </div>
+        `;
+      } else {
+        // ÚKOL 6 (FINÁLNÍ VYPLNĚNÍ TAJENKY)
+        interactiveSectionHtml = `
+          <hr class="interactive-divider" id="interactive-section" />
+
+          <div class="finale-box">
+            <div class="task-kicker">Finále stezky • Úkol 6 (6 / 6)</div>
+            <div class="task-title">Odemkni cílovou partyzánskou šifru</div>
+            <p style="font-weight:600; font-size:0.94rem; margin-top:6px;">
+              Doplň pět slov, která jsi získal/a na předchozích zastaveních (Úkol 1 až 5):
+            </p>
+
+            <div class="cipher-inputs">
+              <div class="cipher-field">
+                <label for="w1">Úkol 1</label>
+                <input type="text" id="w1" placeholder="1. slovo" value="${solvedWords[1] || ''}" />
+              </div>
+              <div class="cipher-field">
+                <label for="w2">Úkol 2</label>
+                <input type="text" id="w2" placeholder="2. slovo" value="${solvedWords[2] || ''}" />
+              </div>
+              <div class="cipher-field">
+                <label for="w3">Úkol 3</label>
+                <input type="text" id="w3" placeholder="3. slovo" value="${solvedWords[3] || ''}" />
+              </div>
+              <div class="cipher-field">
+                <label for="w4">Úkol 4</label>
+                <input type="text" id="w4" placeholder="4. slovo" value="${solvedWords[4] || ''}" />
+              </div>
+              <div class="cipher-field">
+                <label for="w5">Úkol 5</label>
+                <input type="text" id="w5" placeholder="5. slovo" value="${solvedWords[5] || ''}" />
+              </div>
+            </div>
+
+            <div class="finale-actions">
+              <button type="button" class="btn-flip" id="btn-check-cipher">Ověřit tajenku</button>
+            </div>
+
+            <div class="quiz-feedback" id="finale-feedback"></div>
+
+            <div class="finale-unlocked" id="finale-unlocked">
+              <h3>Cílová tajenka: SPOJKA DRŽÍ KOPRETINU A ROZTRŽENÉ NOVINY</h3>
+              <p>
+                V roce 1943 používali odbojáři v lesích toto skutečné poznávací znamení. Když se v lese setkali lidé, kteří se nikdy dřív neviděli, přinesl spojka v ruce kopretinu a předložila druhou polovinu specificky roztrženého novinového papíru – obě strany tak měly jistotu, že jde o bezpečné spojení, a ne o zrádce.
+              </p>
+            </div>
+          </div>
+        `;
+      }
+
+      // Předchozí / Další v pořadí celé stezky (mezi Úkol 3 a Úkol 4 je Kříž (21))
+      const orderIdx = ROUTE_ORDER.indexOf(stop.id);
+      const prevKey = orderIdx > 0 ? ROUTE_ORDER[orderIdx - 1] : null;
+      const nextKey = orderIdx < ROUTE_ORDER.length - 1 ? ROUTE_ORDER[orderIdx + 1] : null;
+
+      const labelForKey = (k) => {
+        if (k === 'home') return 'O stezce';
+        if (k === 'kriz') return 'Kříž (21)';
+        return `Úkol ${k}`;
+      };
+
+      container.innerHTML = `
+        <!-- Horní akční tlačítka: O partyzánské stezce (3. barvou) + Scroll na úkoly -->
+        <div class="top-action-bar">
+          <button type="button" class="btn-about-trail" id="btn-top-about">
+            ⌂ O partyzánské stezce
+          </button>
+          <button type="button" class="btn-scroll-tasks" id="btn-scroll-down">
+            ↓ Na úkoly a otázky
+          </button>
+        </div>
+
+        <div class="stop-meta">${stop.badge}</div>
+        <h1>${stop.title}</h1>
+
+        <!-- Otočná kartička pro text na ceduli v terénu -->
+        <div class="flip-wrapper irl-card">
+          <div class="flip-card" id="irl-flip-card">
+            <div class="flip-face flip-front">
+              <div>
+                <div class="task-kicker terracotta">Fyzická cedule v terénu</div>
+                <div class="task-title">${stop.irlTitle}</div>
+                <p style="font-weight:600; font-size:0.92rem; margin-top:6px; color:var(--ink-muted);">
+                  Text přímo z informační tabule u cesty je schovaný zde – otoč kartičku, pokud si ho chceš přečíst.
+                </p>
+              </div>
+              <button type="button" class="btn-flip" id="btn-irl-flip-open">Otočit kartičku s textem cedule ↻</button>
+            </div>
+
+            <div class="flip-face flip-back">
+              <div>
+                <div class="task-kicker terracotta">Text na ceduli v terénu</div>
+                <div class="task-title" style="margin-bottom:8px;">${stop.irlTitle}</div>
+                <p class="task-text">${stop.irlText}</p>
+              </div>
+              <button type="button" class="btn-flip secondary" id="btn-irl-flip-close">Otočit kartičku zpět ↺</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hlavní obsah s tematickým nadpisem -->
+        <section class="story-block" aria-label="${stop.storyHeading}">
+          <div class="story-section-header">
+            <h2>${stop.storyHeading}</h2>
+          </div>
+          ${stop.storyHtml}
+        </section>
+
+        ${interactiveSectionHtml}
+
+        <!-- Spodní řádek: tlačítko "O partyzánské stezce" (3. barvou) + předchozí/další -->
+        <div class="bottom-nav-row">
+          <button type="button" class="btn-about-trail" id="btn-bottom-about">
+            ⌂ O partyzánské stezce
+          </button>
+
+          <div class="pager-group">
+            <button type="button" class="pager-btn" id="prev-btn" ${!prevKey || prevKey === 'home' ? 'disabled' : ''}>
+              ← ${prevKey && prevKey !== 'home' ? labelForKey(prevKey) : 'Předchozí'}
+            </button>
+            <button type="button" class="pager-btn" id="next-btn" ${!nextKey ? 'disabled' : ''}>
+              ${nextKey ? labelForKey(nextKey) : 'Další'} →
+            </button>
+          </div>
+        </div>
+      `;
+
+      bindStopEvents(stop, prevKey, nextKey);
+      bindLightboxImages();
+    }
+
+    function bindStopEvents(stop, prevKey, nextKey) {
+      document.getElementById('btn-top-about').addEventListener('click', () => navigateTo('home'));
+      document.getElementById('btn-bottom-about').addEventListener('click', () => navigateTo('home'));
+
+      document.getElementById('btn-scroll-down').addEventListener('click', () => {
+        const target = document.getElementById('interactive-section');
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+
+      const irlCard = document.getElementById('irl-flip-card');
+      document.getElementById('btn-irl-flip-open').addEventListener('click', () => {
+        irlCard.classList.add('is-flipped');
+      });
+      document.getElementById('btn-irl-flip-close').addEventListener('click', () => {
+        irlCard.classList.remove('is-flipped');
+      });
+
+      if (prevKey && prevKey !== 'home') {
+        document.getElementById('prev-btn').addEventListener('click', () => navigateTo(prevKey));
+      }
+      if (nextKey) {
+        document.getElementById('next-btn').addEventListener('click', () => navigateTo(nextKey));
+      }
+
+      if (!stop.isFinale) {
+        const taskCard = document.getElementById('task-flip-card');
+        document.getElementById('btn-task-flip-open').addEventListener('click', () => {
+          taskCard.classList.add('is-flipped');
+        });
+        document.getElementById('btn-task-flip-close').addEventListener('click', () => {
+          taskCard.classList.remove('is-flipped');
+        });
+
+        const optionBtns = document.querySelectorAll('.quiz-option');
+        const feedbackEl = document.getElementById('quiz-feedback');
+        const revealEl = document.getElementById('cipher-reveal');
+        const wordEl = document.getElementById('cipher-word');
+
+        optionBtns.forEach(btn => {
+          btn.addEventListener('click', () => {
+            const idx = Number(btn.dataset.index);
+            const chosen = stop.quiz.options[idx];
+
+            if (chosen.correct) {
+              btn.classList.add('correct');
+              optionBtns.forEach(b => b.disabled = true);
+              feedbackEl.className = 'quiz-feedback is-correct';
+              feedbackEl.textContent = 'Správně! Získal/a jsi slovo do tajné partyzánské šifry:';
+              wordEl.textContent = chosen.word;
+              revealEl.classList.add('visible');
+              saveSolvedWord(stop.id, chosen.word);
+            } else {
+              btn.classList.remove('wrong');
+              void btn.offsetWidth;
+              btn.classList.add('wrong');
+              btn.disabled = true;
+              feedbackEl.className = 'quiz-feedback is-wrong';
+              feedbackEl.textContent = `Špatná odpověď (${chosen.letter}) – zkus to znovu! Odpověď najdeš v textu nad kvízem.`;
+            }
+          });
+        });
+      } else {
+        document.getElementById('btn-check-cipher').addEventListener('click', () => {
+          const expected = [
+            "SPOJKA",
+            "DRZI",
+            "KOPRETINU",
+            "A ROZTRZENE",
+            "NOVINY"
+          ];
+          const userInputs = [1, 2, 3, 4, 5].map(i =>
+            normalizeText(document.getElementById(`w${i}`).value)
+          );
+
+          const fb = document.getElementById('finale-feedback');
+          const unlocked = document.getElementById('finale-unlocked');
+
+          const isMatch = expected.every((exp, idx) => userInputs[idx] === exp);
+
+          if (isMatch) {
+            fb.className = 'quiz-feedback is-correct';
+            fb.textContent = 'Šifra byla úspěšně odemčena!';
+            unlocked.classList.add('visible');
+          } else {
+            fb.className = 'quiz-feedback is-wrong';
+            fb.textContent = 'Některé ze slov zatím nesedí. Zkontroluj si své poznámky z Úkolu 1 až 5 a zkus to znovu.';
+            unlocked.classList.remove('visible');
+          }
+        });
+      }
+    }
+
+    // =========================================================================
+    // LIGHTBOX PRO ZVĚTŠENÍ FOTOGRAFIÍ
+    // =========================================================================
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+    const lightboxCap = document.getElementById('lightbox-caption');
+
+    function bindLightboxImages() {
+      document.querySelectorAll('.archival-figure img').forEach(img => {
+        if (img.dataset.lbBound) return;
+        img.dataset.lbBound = '1';
+        img.addEventListener('click', () => {
+          lightboxImg.src = img.src;
+          lightboxImg.alt = img.alt;
+          const cap = img.parentElement.querySelector('figcaption');
+          lightboxCap.textContent = cap ? cap.textContent : img.alt;
+          lightbox.classList.add('open');
+        });
+      });
+    }
+
+    document.getElementById('lightbox-close').addEventListener('click', () => {
+      lightbox.classList.remove('open');
+    });
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) lightbox.classList.remove('open');
+    });
+
+    // =========================================================================
+    // NAVIGACE MEZI HOMEPAGE (#home), KŘÍŽEM (#kriz) A ÚKOLY (#ukol1 – #ukol6)
+    // =========================================================================
+    function navigateTo(target) {
+      if (target === 'home') {
+        currentView = 'home';
+        window.history.replaceState(null, '', '#home');
+        renderFooterNav();
+        renderHomePage();
+      } else if (target === 'kriz') {
+        currentView = 'kriz';
+        window.history.replaceState(null, '', '#kriz');
+        renderFooterNav();
+        renderKrizPage();
+      } else {
+        const stopId = Number(target);
+        if (stopId < 1 || stopId > STOPS_DATA.length) return;
+        currentView = stopId;
+        window.history.replaceState(null, '', `#ukol${stopId}`);
+        renderFooterNav();
+        renderStopPage(stopId);
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function initFromHash() {
+      const hash = window.location.hash.toLowerCase();
+      if (hash.includes('kriz') || hash.includes('21')) {
+        currentView = 'kriz';
+        renderFooterNav();
+        renderKrizPage();
+        return;
+      }
+      const match = hash.match(/(?:ukol|qr)([1-6])/);
+      if (match) {
+        currentView = Number(match[1]);
+        renderFooterNav();
+        renderStopPage(currentView);
+      } else {
+        currentView = 'home';
+        renderFooterNav();
+        renderHomePage();
+      }
+    }
+
+    window.addEventListener('hashchange', initFromHash);
+    initFromHash();
+  </script>
+</body>
+</html>
