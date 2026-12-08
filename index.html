@@ -18,11 +18,11 @@
       --ink-black: #151412;
       --ink-muted: #4A463B;
       /* 1. akcent: lesní zelená (úkoly, kvíz, scroll na úkoly) */
-      --accent-forest: #243E2C;
-      --accent-forest-hover: #182B1E;
+      --accent-forest: #2A5A3A;
+      --accent-forest-hover: #1F452C;
       /* 2. akcent (třetí výrazná barva): teplá terakota pro tlačítko "O partyzánské stezce" a památník */
-      --accent-terracotta: #8F331E;
-      --accent-terracotta-hover: #702615;
+      --accent-terracotta: #B03E24;
+      --accent-terracotta-hover: #91301A;
       --shadow-plastic: 0 8px 0 #C4B896, 0 16px 32px rgba(21, 20, 18, 0.18);
     }
 
@@ -305,6 +305,13 @@
       color: var(--ink-black);
     }
 
+    .story-block h4 {
+      font-size: 1.02rem;
+      font-weight: 800;
+      margin: 16px 0 6px;
+      color: var(--ink-black);
+    }
+
     .story-block p {
       font-weight: 600;
       font-size: 0.98rem;
@@ -312,7 +319,8 @@
       color: var(--ink-black);
     }
 
-    .story-block ul {
+    .story-block ul,
+    .story-block ol {
       margin: 10px 0 16px 20px;
     }
 
@@ -358,6 +366,16 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+    }
+
+    .photo-grid-2 .archival-figure:not(.portrait):not(.contain-img) img {
+      height: 240px;
+      object-fit: cover;
+    }
+
+    .photo-grid-3 .archival-figure:not(.portrait):not(.contain-img) img {
+      height: 205px;
+      object-fit: cover;
     }
 
     .archival-figure img {
@@ -859,7 +877,7 @@
     .cipher-field input:focus {
       outline: none;
       background: #FFFDF7;
-      box-shadow: 0 0 0 3px rgba(36, 62, 44, 0.25);
+      box-shadow: 0 0 0 3px rgba(42, 90, 58, 0.28);
     }
 
     .finale-unlocked {
@@ -886,6 +904,204 @@
     .finale-unlocked p {
       font-weight: 600;
       font-size: 0.95rem;
+    }
+
+    /* =========================================
+       ŘEŠENÍ TERÉNNÍHO ÚKOLU (ODHALENÍ V APLIKACI)
+       ========================================= */
+    .task-solution-wrap {
+      margin-top: 12px;
+    }
+
+    .btn-reveal-solution {
+      appearance: none;
+      background: var(--accent-forest);
+      color: var(--plastic-light);
+      border: 2px solid var(--ink-black);
+      border-radius: 9px;
+      padding: 8px 14px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.12s ease, background-color 0.15s ease;
+    }
+
+    .btn-reveal-solution:hover {
+      background: var(--accent-forest-hover);
+      transform: translateY(-1px);
+    }
+
+    .task-solution-box {
+      display: none;
+      margin-top: 10px;
+      padding: 10px 14px;
+      background: var(--plastic-light);
+      border: 2px solid var(--accent-forest);
+      border-radius: 9px;
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--ink-black);
+    }
+
+    .task-solution-box.visible {
+      display: block;
+      animation: fadeSlideIn 0.2s ease;
+    }
+
+    /* =========================================
+       PŘEPÍNAČ MAPY (NOVÁ / STARÁ MAPKA)
+       ========================================= */
+    .map-switcher-box {
+      background: var(--plastic-light);
+      border: 2.5px solid var(--ink-black);
+      border-radius: 14px;
+      padding: 16px;
+      margin: 20px 0 24px;
+      box-shadow: 0 4px 0 var(--ink-black);
+    }
+
+    .map-switcher-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .map-switcher-title {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--ink-black);
+    }
+
+    .map-toggle-group {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .map-toggle-btn {
+      appearance: none;
+      background: var(--plastic-base);
+      color: var(--ink-black);
+      border: 2px solid var(--ink-black);
+      border-radius: 9px;
+      padding: 7px 13px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease, transform 0.1s ease;
+    }
+
+    .map-toggle-btn:hover {
+      background: #FFFDF7;
+      transform: translateY(-1px);
+    }
+
+    .map-toggle-btn.active[data-map="new"] {
+      background: var(--accent-forest);
+      color: var(--plastic-light);
+    }
+
+    .map-toggle-btn.active[data-map="old"] {
+      background: var(--accent-terracotta);
+      color: var(--plastic-light);
+    }
+
+    .map-switcher-box .archival-figure {
+      margin: 0;
+      background: var(--plastic-base);
+      box-shadow: none;
+    }
+
+    .map-switcher-box .archival-figure img {
+      max-height: 520px;
+      object-fit: contain;
+      background: #F4EBD3;
+    }
+
+    /* =========================================
+       ZPĚTNÁ VAZBA (FEEDBACK NA KONCI STEZKY)
+       ========================================= */
+    .feedback-box {
+      margin-top: 24px;
+      background: var(--plastic-light);
+      border: 2.5px solid var(--ink-black);
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: 0 5px 0 var(--ink-black);
+    }
+
+    .star-rating {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 14px 0 12px;
+    }
+
+    .star-btn {
+      appearance: none;
+      background: var(--plastic-base);
+      border: 2px solid var(--ink-black);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--ink-black);
+      cursor: pointer;
+      transition: background-color 0.15s ease, transform 0.1s ease, color 0.15s ease;
+    }
+
+    .star-btn:hover {
+      background: #FFFDF7;
+      transform: translateY(-1px);
+    }
+
+    .star-btn.selected {
+      background: var(--accent-terracotta);
+      color: var(--plastic-light);
+    }
+
+    .feedback-textarea {
+      width: 100%;
+      min-height: 92px;
+      resize: vertical;
+      background: var(--plastic-base);
+      border: 2px solid var(--ink-black);
+      border-radius: 10px;
+      padding: 11px 13px;
+      font-family: inherit;
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: var(--ink-black);
+      margin-bottom: 12px;
+    }
+
+    .feedback-textarea:focus {
+      outline: none;
+      background: #FFFDF7;
+      box-shadow: 0 0 0 3px rgba(42, 90, 58, 0.28);
+    }
+
+    .feedback-thanks {
+      display: none;
+      margin-top: 14px;
+      padding: 14px 16px;
+      background: #EFE7CC;
+      border: 2px solid var(--accent-forest);
+      border-radius: 10px;
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--ink-black);
+    }
+
+    .feedback-thanks.visible {
+      display: block;
+      animation: fadeSlideIn 0.2s ease;
     }
 
     /* =========================================
@@ -1216,6 +1432,11 @@
       .photo-grid-2 {
         grid-template-columns: 1fr;
       }
+      .photo-grid-2 .archival-figure:not(.portrait):not(.contain-img) img,
+      .photo-grid-3 .archival-figure:not(.portrait):not(.contain-img) img {
+        height: auto;
+        max-height: 280px;
+      }
       .hero-card-top {
         flex-direction: column;
         align-items: center;
@@ -1276,10 +1497,10 @@
         irlText: "Vstupujete do lesů, kde se v letech 1942–1945 psaly jedny z nejstatečnějších i nejtragičtějších kapitol protinacistického odboje v jižních Čechách. V době nejtvrdšího teroru po heydrichiádě zde vznikla Ilegální odbojová skupina Oslov. Tvořili ji muži skrývající se v podzemních bunkrech i desítky obyčejných místních rodin, které jim s nasazením vlastních životů pomáhaly.",
         storyHeading: "Příběh ilegální skupiny Oslov (1942–1945)",
         storyHtml: `
-          <p>Píše se podzim roku 1942. Československo je sevřeno nacistickou okupací, přídělovým systémem a terorem po heydrichiádě. Za poslech zahraničního rozhlasu, neodevzdání obilí či masa z domácí porážky nebo za podání kusu chleba hledané osobě hrozí zatčení a trest smrti. Přesto se v hlubokých lesích mezi řekami Otavou, Vltavou a Lomnicí – v okolí Oslova, Zvíkovského Podhradí a Tuklek – rodí silné podzemní hnutí: <strong>Ilegální odbojová skupina Oslov</strong>.</p>
+          <p>Píše se podzim roku 1942. Československo je sevřeno nacistickou okupací, přídělovým systémem a terorem po heydrichiádě. Za poslech zahraničního rozhlasu, neodevzdání obilí či masa z domácí porážky nebo za podání kusu chleba hledané osobě hrozí zatčení a trest smrti. Přesto se v hlubokých lesích mezi řekami Otavou, Vltavou a Lomnicí – v okolí Oslova, Zvíkovského Podhradí a Tuklek – rodí podzemní hnutí: <strong><em>ilegální odbojová skupina Oslov.</em></strong></p>
 
           <h3>Kdo byli tito „partyzáni“ a odbojáři?</h3>
-          <p>Nebyla to žádná cizí armáda. Jádro skupiny tvořili tři političtí emisaři a muži na útěku před gestapem – politický organizátor <strong>Josef Lanc</strong> (krycím jménem <em>Černý Petr</em>), zkušený odbojář <strong>Josef Raiskup</strong> (<em>Velký Pepík</em>) a pražská spojka <strong>Josef Matějka</strong> (<em>Emil</em>). Ti se nejprve ukrývali v několika domácnostech (např. na statku rolníka Františka Charváta) a později žili v naprostém utajení v podzemních lesních bunkrech. Kolem nich však vznikla obrovská neviditelná síť desítek „obyčejných“ místních lidí: lesních hajných, rolníků, vorařů, řezníků, holičů, českých četníků, poštmistrů i mladých chlapců a žen. Přes den normálně pracovali na polích a v lesích, v noci nasazovali životy.</p>
+          <p>Jádro ilegálních pracovníků tvořili muži na útěku před gestapem – politický organizátor <strong>Josef Lanc</strong> (krycím jménem <em>Černý Petr</em>) a zkušený odbojář <strong>Josef Raiskup</strong> (<em>Velký Pepík</em>), ke kterým se 9. května 1943 připojila pražská spojka <strong>Josef Matějka</strong> (<em>Emil</em>). Nejprve se ukrývali v několika domácnostech (například na statku rolníka Františka Charváta) a později žili v lesních bunkrech v Krkavčině a u řeky Skalice. Kolem nich vznikla neviditelná síť desítek místních lidí: lesních hajných, rolníků, vorařů, řezníků, holičů, českých četníků, úředníků, řemeslníků, hradního kastelána i mladých chlapců a žen. Přes den normálně pracovali na polích, v lesích a dílnách, v noci nasazovali životy.</p>
 
           <div class="photo-grid-2">
             <figure class="archival-figure portrait">
@@ -1293,15 +1514,15 @@
           </div>
 
           <h3>Jaká byla jejich náplň práce a proč existovali?</h3>
-          <p>Jejich cílem bylo oslabit nacistickou válečnou mašinérii, udržet v lidech naději a připravit region na ozbrojené povstání.</p>
+          <p>Jejich cílem bylo oslabit nacistickou válečnou mašinérii, udržet v lidech naději a připravit region na konec války:</p>
           <ul>
-            <li><strong>Informační boj:</strong> V podzemním bunkru na rozmnožovacím stroji tiskli tisíce protinacistických letáků a ilegální časopis Rudé právo. Šířili pravdivé zprávy z fronty zachycené na tajně sestrojených krátkovlnných vysílačkách.</li>
-            <li><strong>Záchrana životů:</strong> V lesních krytech (v Lísku, Petříkově, Říčkách) a na samotách ukrývali ruské a západní válečné zajatce, uprchlíky z nacistických táborů i lidi hledané gestapem.</li>
-            <li><strong>Sabotáže a zbraně:</strong> Shromažďovali zbraně, trhaviny (které horníci pašovali z příbramských dolů a dělníci po součástkách vynášeli ze strakonické zbrojovky), vyhazovali do povětří železniční tratě a dávali zápalné „hubky“ do železničních vagónů.</li>
-            <li><strong>Příprava na svobodu:</strong> Zakládali tajné tříčlenné buňky (tzv. trojky) a revoluční národní výbory, které měly na konci války převzít moc v obcích.</li>
+            <li><strong>Informační boj:</strong> V podzemním bunkru na rozmnožovacím stroji tiskli protinacistické letáky a ilegální časopis <em>Rudé právo</em>. Šířili pravdivé zprávy z fronty zachycené na tajně sestrojených krátkovlnných přijímačích.</li>
+            <li><strong>Záchrana životů:</strong> V lesních krytech (v Krkavčině a u řeky Skalice), v hájovnách (na Lísku a v Petříkově) i na samotách ukrývali uprchlé sovětské válečné zajatce, uprchlíky z nacistických táborů (například z tábora v Letech) i lidi hledané gestapem.</li>
+            <li><strong>Sabotáže a zbraně:</strong> Shromažďovali a ukrývali zbraně, střelivo i výbušniny – spolupracovníci vynášeli součástky zbraní ze strakonické zbrojovky a v širší síti napojené na Příbramsko pašovali horníci dynamit a vyráběli zápalné „hubky“ do železničních vagónů.</li>
+            <li><strong>Příprava na svobodu:</strong> Zakládali tajné tříčlenné buňky (tzv. trojky) a revoluční národní výbory (místní výbor nesl krycí název <em>Lípa</em>), které měly na konci války převzít správu v obcích.</li>
           </ul>
         `,
-        fieldTask: "Na této stezce vás čeká 6 zastavení. Na prvních pěti získáte vždy jedno slovo do tajné partyzánské šifry, kterou na konci stezky u Oslova odemknete!",
+        fieldTask: "Na této stezce vás čeká 6 zastavení – na prvních pěti získáte vždy jedno slovo do tajné partyzánské šifry, kterou na konci stezky u Oslova odemknete. Odbojáři se v lese i u hájoven poznávali podle smluvených hesel, nenápadných předmětů nebo domluveného zaklepání na okno.<br><br><strong>Úkol:</strong> Než vstoupíte hlouběji do lesa, vymyslete si ve skupině vlastní tajné heslo nebo rytmus zaklepání a vyzkoušejte si ho na nejbližším kmeni stromu.",
         quiz: {
           question: "Jaké krycí jméno používal hlavní velitel oslovské skupiny Josef Lanc?",
           options: [
@@ -1325,16 +1546,17 @@
           </figure>
 
           <h3>Zázemí u Drábových</h3>
-          <p>Zdejší hájovna nebyla jen obyčejným domem lesníka, ale hlavním štábem a křižovatkou odbojářů. Když v květnu 1943 dorazila vlakem do Vlastce pražská spojka Josef Matějka, vedla jeho první cesta právě sem – do kuchyně hájovny Lísek. U stolu tu sedával velitel Lanc s Raiskupem, zatímco sedlák František Charvát z Oslova a Matěj Vlk ze samot sem v noci nosili potraviny. Odtud se nově příchozí odváděli do lesních bunkrů.</p>
+          <p>Zdejší hájovna Lísek nebyla jen obyčejným domem lesníka, ale důležitým zázemím a křižovatkou odbojářů. Když 9. května 1943 dorazila vlakem do Vlastce pražská spojka Josef Matějka (krycím jménem „Emil“), vedla jeho první cesta právě sem – do hájovny hajného Josefa Drába. Uvnitř už seděl Josef Raiskup a brzy dorazil i Josef Lanc, zatímco rolník František Charvát z Oslova a Matěj Vlk ze samot Pazderen sem přinesli potraviny. Druhý den odtud odvedli Matějku do lesního bunkru v Krkavčinách.</p>
 
           <h3>Srpnová past (11. srpna 1943)</h3>
-          <p>Skupina byla nejprve zpozorována lesními dělníky, kteří poslali udavačský dopis gestapu. Statečný poštmistr v Záhoří dopis sice zadržel a spolu s vrchním četnickým strážmistrem ho zničili, dělníci si však brzy vynutili zakročení přímo na četnické stanici. Zároveň gestapo v Praze zatklo bratra velitele skupiny, Oldřicha Lance. Po krutém mučení gumovými hadicemi (kdy trpěl vředem na dvanácterníku) ho pod pohrůžkou vyvraždění rodiny donutili dělat „volavku“.</p>
-          <p>Ráno 11. srpna 1943 přijela k oslovskému lesu čtyři auta klatovského gestapa v čele s obávaným šéfem Winkelhoferem a gestapákem Ruprechtem. Devět gestapáků se převléklo do mysliveckých a lesnických uniforem s kulovnicemi přes rameno, aby v lese nebudili pozornost! Zmučený Oldřich Lanc musel dojít do hájovny Lísek a požádat hajného Josefa Drába, aby předal lživý dopis bratrovi v bunkru. Dráb netušil, že jde o past – předal dopis do bunkru a domluvil schůzku na 15. hodinu v hájovně Petříkov u soutoku. Když se zamyšlený hajný Dráb vracel k Lísku, vyskočil z houštin gestapák, s namířenou pistolí a výkřikem „Halt!“ ho zatkl. V hájovně Lísek už mezitím devět gestapáků drželo v koutě kuchyně čelem ke zdi jeho dvaadvacetiletou ženu Vlastu. Když pak velitel Josef Lanc dorazil na schůzku do hájenky Petříkov a otevřel dveře, střetl se s pohledem gestapáka Ruprechta. Lanc bleskově sáhl po zbrani, ale Ruprecht vystřelil první a na místě ho zastřelil.</p>
+          <p>Na stopu hájovně Lísek přivedli gestapo místní udavači – zejména Drábův čeledín Karel Zborník, který hájovnu tajně pozoroval. Zároveň gestapo v červenci 1943 zatklo v Písku bratra velitele skupiny, Oldřicha Lance. Po čtyřdenním krutém mučení gumovými hadicemi v Klatovech (kdy trpěl vředem na dvanácterníku) ho pod pohrůžkou zastřelení matky a celé rodiny donutili dělat „volavku“.</p>
+          <p>Ráno 11. srpna 1943 přijela k oslovskému lesu čtyři auta klatovského gestapa v čele se šéfem Winkelhoferem a gestapákem Ruprechtem. Devět gestapáků se převléklo do mysliveckých a lesnických uniforem, aby v lese nebudili pozornost. Zmučený Oldřich Lanc musel dojít do hájovny Lísek, napsat krátký dopis bratrovi a požádat hajného Josefa Drába, aby ho předal. Dráb netušil, že jde o past – dopis donesl do bunkru a domluvil setkání na 15. hodinu v hájence Petříkov. Tam se bratři krátce setkali; Oldřich předal Josefovi košili od sestry, stihl ho varovat, aby byl opatrný, a odešel na vlak. Když se zamyšlený hajný Dráb vracel zpět k Lísku, vyskočil z houštin gestapák Pfaff a s namířenou pistolí a výkřikem „Halt!“ ho zatkl. V hájovně Lísek už mezitím devět gestapáků drželo v koutě kuchyně čelem ke zdi jeho dvaadvacetiletou ženu Vlastu a jeho němého bratra. Josef Lanc mezitím čekal v hájence Petříkov na schůzku s Matějkou. Když gestapák Ruprecht pomalu otevřel dveře s namířenou pistolí, Lanc se ohlédl a rychle sáhl po zbrani, ale Ruprecht vystřelil první a na místě ho zastřelil.</p>
 
           <h3>Moták s prosbou o černou nit</h3>
           <p>Zatčený hajný Josef Dráb dokázal ještě na jaře 1944 z klatovského vězení propašovat dva tajné motáky své tetě Jindřišce Stehlíkové. V prvním varoval přátele a rodinu Průšových, ve druhém stála dojemná prosba: <em>„Drahá tetičko. Předem pozdrav a zaplaťpánbůh za všechno. Prosím Vás o kousek nitě, hlavně černé, do punčoch nasoukat. Příští týden někdo odjedeme. Na shledanou brzo.“</em></p>
         `,
-        fieldTask: "Rozhlédni se kolem hájovny do lesa a představ si, že mezi stromy přicházejí cizí muži. Za koho se převlékli gestapáci z Klatov, aby v oslovských lesích splynuli s okolím? (Za myslivce a lesníky!)",
+        fieldTask: "Rozhlédni se kolem hájovny do lesa a představ si srpnové ráno roku 1943, kdy se mezi stromy tiše blížili muži s kulovnicemi přes rameno.<br><br><strong>Úkol:</strong> Zkus uhodnout, za koho se převlékli gestapáci z Klatov, aby v oslovských lesích splynuli s okolím a nikdo je nepoznal – a představ si, jak těžké bylo pro hajného Drába i jeho rodinu rozlišit v lese skutečného kolegu lesníka od nepřítele.",
+        fieldTaskSolution: "Za myslivce a lesníky.",
         quiz: {
           question: "O jakou obyčejnou věc prosil hajný Josef Dráb svou tetu v tajném motáku z vězení?",
           options: [
@@ -1350,32 +1572,32 @@
         title: "Partyzánský kryt – Tehdy pod zemí, dnes na dosah",
         irlTitle: "PARTYZÁNSKÝ KRYT: Tehdy pod zemí, dnes na dosah",
         irlText: "Stojíte v lesní lokalitě Krkavčina, v místech, kde se za války skutečně ukrývali členové oslovské odbojové skupiny. O kousek dál po stezce dolů můžete navštívit repliku partyzánského krytu. Zatímco dnešní dřevěný kryt uvidíte mezi stromy už z dálky, v roce 1943 byste přes původní bunkry přešli, aniž byste cokoliv tušili – tehdejší úkryty byly kompletně zakopané pod zemí. Po odhalení odbojové sítě gestapem v srpnu 1943 musely být tehdejší bunkry rozkopány a srovnány se zemí.",
-        storyHeading: "Život pod zemí a maskování lesních bunkrů",
+        storyHeading: "Život pod zemí a ukrytí lesních bunkrů",
         storyHtml: `
           <h3>Fotogalerie: Proměna místa v čase – obnova krytu</h3>
           <div class="photo-grid-2">
-            <figure class="archival-figure contain-img">
-              <img src="img/04-dilna-stehlik.jpg" alt="Dílna truhláře Rudolfa Stehlíka v Písku" loading="lazy" />
-              <figcaption>Foto 1: Dílna truhláře Rudolfa Stehlíka v Písku, kde byla v roce 1942 tajně zhotovena dřevěná kostra původního bunkru.</figcaption>
+            <figure class="archival-figure">
+              <img src="img/04-dilna-stehlik.jpg" alt="Dílna Rudolfa Stehlíka v Písku" loading="lazy" />
+              <figcaption>Foto 1: Dílna Rudolfa Stehlíka v Písku, ve které byla zhotovena dřevěná kostra původních bunkrů.</figcaption>
             </figure>
             <figure class="archival-figure">
               <img src="img/05-kryt-pred-obnovou-2014.jpg" alt="Stav krytu před obnovou v říjnu 2014" loading="lazy" />
-              <figcaption>Foto 2: Stav před obnovou (říjen 2014) – po rozkopání gestapem v roce 1943 zbyla v lese jen zarostlá prohlubeň plná mechu a listí.</figcaption>
+              <figcaption>Foto 2: Stav před obnovou (říjen 2014) – po rozkopání gestapem v srpnu 1943 zbyla v lese jen zarostlá prohlubeň plná mechu a listí.</figcaption>
             </figure>
           </div>
 
-          <h3>Jak vypadal původní kryt v roce 1943 a proč musel být zničen?</h3>
-          <p>První kryt poblíž hájovny Lísek byl příliš malý a nebezpečný. Proto hajný Josef Dráb požádal svého strýce z Písku, penzionovaného legionáře a zručného truhláře Rudolfa Stehlíka, aby pomohl vybudovat dokonalý podzemní úkryt v odlehlém houští zvaném Krkavčina (a později druhý kryt v houštinách asi 20 metrů od řeky Skalice):</p>
+          <h3>Jak vznikly původní kryty v roce 1943 a jak byly odhaleny?</h3>
+          <p>Odbojáři potřebovali v okolních lesích bezpečné zázemí, které by nešlo snadno objevit při běžných pochůzkách:</p>
           <ul>
-            <li><strong>Dokonalé maskování:</strong> Byla to prostorná podzemní jáma o ploše 7–8 m², dostatečně hluboká, jejíž stěny byly obložené prkny. Dřevěný strop pokrývala vrstva hlíny a mechu a shora byl zamaskován umělým polomem (popadanými stromy). Vchod tvořil dřevěný poklop s mechem. Aby partyzány neprozradil kouř z kamínek a větrací trubky, vyvedli komíny a větrák ven skrz tři malé vydlabané pařezy! Vyšlapanou pěšinku ke vchodu po každém průchodu zamaskovali tak, že do země zapíchali čerstvé stromky.</li>
-            <li><strong>Rozkopání gestapem:</strong> Po srpnovém zátahu roku 1943 donutilo gestapo spoutaného Josefa Matějku a devatenáctiletého Josefa Bártíka ml., aby jim lesní úkryty ukázali. Kryt nejprve vyfotografovala kriminální policie z Písku, ale protože se snímky nepovedly, přijel 15. srpna gestapák Straube, bunkry znovu vyfotil a následně musely být v jeho přítomnosti kompletně rozkopány a zničeny.</li>
+            <li><strong>Stavba a umístění krytů:</strong> Dřevěnou kostru bunkrů zhotovil ve své dílně v Písku strýc hajného Josefa Drába, Rudolf Stehlík, a s úpravami v lese pomáhali oba hajní – Josef Dráb z Lísku a Josef Bártík z Petříkova. Hlavní podzemní kryt vznikl v odlehlém porostu v Jablancích – Krkavčině a druhý kryt byl vybudován v neprostupných houštinách asi 20 metrů od řeky Skalice.</li>
+            <li><strong>Zátah a rozkopání gestapem:</strong> Po srpnovém zatýkání v roce 1943 přivedlo gestapo nejprve 12. srpna nad ránem v poutech osmnáctiletého Josefa Bártíka ml., který jim musel ukázat první kryt v Krkavčině (gestapo v něm pak zanechalo hlídku v záloze). Dne 14. srpna ve 4 hodiny ráno přijelo do Oslova pět aut s gestapáky (včetně pražských gestapáků Jantury a Getschkeho a odborníka na kryty z východní fronty) se spoutaným Josefem Matějkou, aby jim ukázal druhý kryt u řeky Skalice. Kryty nejprve vyfotografovala kriminální policie z Písku, a protože se snímky nepovedly, přijel 15. srpna znovu gestapák Straube, bunkry ještě jednou vyfotografoval a nechal je ve své přítomnosti rozkopat.</li>
           </ul>
 
-          <h3>Co našlo gestapo uvnitř původního bunkru?</h3>
-          <p>Pod zemí se na několika metrech čtverečních skrývala kompletní domácnost, tajná tiskárna i zbrojnice:</p>
+          <h3>Co se skrývalo uvnitř podzemních krytů?</h3>
+          <p>Kryt v Jablancích – Krkavčině byl přeměněn na hlavní stan organizace a v obou úkrytech se soustřeďovalo vybavení nutné pro ilegalitu:</p>
           <ul>
-            <li><strong>Domácí potřeby a jídlo:</strong> Šlo o základní vybavení pro přežití v lese, které jim věnovali místní občané – prkna na vyztužení stěn (šalování), slamníky, přikrývky, teplé šaty, kamínka a zásoby základních trvanlivých potravin (mouka, sádlo, uzené maso, brambory, chléb).</li>
-            <li><strong>Odbojový materiál:</strong> V krytech shromažďovali zbraně, střelivo, ilegální letáky a výtisky Rudého práva a snažili se zachytávat zprávy z fronty.</li>
+            <li><strong>Vybavení a zásoby:</strong> Ve druhém krytu u Skalice byla jedna jednoduchá a jedna dvoudílná pryčna s přikrývkami a polštáři, police na potraviny a dvoje kamínka (obyčejná a petrolejová). Zásoby a výbavu opatřili místní lidé (většina věcí pocházela z penzionu Anny Bartošové ve Štědroníně): mouka, brambory, cukr, tuk, med, sůl, petrolej, cigarety, 9 obleků, pánský kožich, prádlo, boty, pily, rýče, lopaty, 2 petrolejové lampy, kuchyňské nářadí i lékařský materiál.</li>
+            <li><strong>Zbraně, tiskoviny a vysílačka:</strong> V krytech se rozmnožovalo ilegální <em>Rudé právo</em> a letáky (gestapo při prohlídce našlo rozmnožovací stroj, 4 000 listů čistého papíru a 800 letáků <em>„Smrt německým okupantům“</em>), ukrývaly se zde lovecké pušky, karabiny, pistole, náboje v původním balení <em>Semtín</em>, množství <em>Rodokapsů</em> se jmény spolupracovníků (ty varvažovští četníci před odevzdáním gestapu tajně zničili) i malý kufřík (60×40×20 cm) s vysílačkou. Úkryty zároveň sloužily pro uprchlé ruské důstojníky (např. nadporučíka M. Vasilenka) a další uprchlíky ze zajetí a koncentračních táborů.</li>
           </ul>
 
           <h3>Historická zajímavost: Falešný socialistický bunkr</h3>
@@ -1428,20 +1650,21 @@
             </figure>
           </div>
 
-          <h3>Muž, který chtěl vyhodit do povětří Hitlera</h3>
-          <p>Josef Raiskup („Velký Pepík“) byl mimořádně odvážný a zkušený odbojář. Už v březnu 1939 při okupaci Prahy pronikl s bojovou skupinou podzemní stokou pod Pražský hrad, kde chtěli spáchat atentát na Adolfa Hitlera. Akce však ztroskotala na tom, že podzemní chodby byly v klíčových místech zamřížované a Hitler Hrad opustil dříve, než se k němu skupinka dokázala dostat. Později Raiskup dokázal utéct pražskému gestapu přímo z ordinace lékaře.</p>
+          <h3>Josef Raiskup („Velký Pepík“): Odvážný odbojář s tragickým osudem</h3>
+          <p>Josef Raiskup patřil vedle Josefa Lance a Josefa Matějky k hlavním organizátorům oslovské odbojové skupiny. Podle vzpomínek spolupracovníka Cyrila Kužela to byl velmi čilý, zhruba třicetiletý muž vyšší štíhlé postavy s modrýma očima a vysokým čelem. Na Oslovsku se ukrýval mimo jiné u rolníka Františka Charváta i v lesních krytech, zapojoval do práce další místní obyvatele a zajišťoval pomoc pro uprchlé sovětské zajatce.</p>
 
-          <h3>Skok ze 40metrového srázu!</h3>
-          <p>Když 11. srpna 1943 ležela v hájence Petříkov mrtvola zastřeleného velitele Lance a šest gestapáků uvnitř čekalo v záloze, Raiskup (oblečený v manšestrovém kabátě) přišel na stráň nad soutokem Otavy a Lomnice, odkud bylo na hájenku dobře vidět. Když poznal, že se u hájenky něco stalo, stáhl se do lesa. Vtom k němu zezadu přistoupil velitel varvažovské četnické stanice Punčochář a zeptal se, co tam hledá. Raiskup se bleskurychle otočil, bez míření třikrát vypálil z pistole od boku (kulky zahvízdaly členům soudní komise těsně kolem uší) a vrhl se ze čtyřicetimetrového, hustě zarostlého srázu přímo k řece Otavě. Při dopadu se zranil, ale dokázal rychle přebrodit řeku a zmizet. Obyvatelé pracující na polích poblíž usedlosti u Průšů tento neuvěřitelný skok za střelby viděli na vlastní oči. Raiskup se pak schoval v jeskyňce blízko převozníka Jana Krátkého, jehož dcerka mu tam přinesla jídlo a obvazy.</p>
+          <h3>Přestřelka u Petříkova a skok ze 40metrového srázu (12. srpna 1943)</h3>
+          <p>Večer 11. srpna 1943 se Raiskup vracel ze schůzky v lese u Varvažova a donesl k hájence Petříkov batoh s prádlem. Když se později po bouřce vrátil k hájence na výzvědy a na jeho smluvené trojí zaťukání na okno nikdo neodpověděl (uvnitř už totiž čekalo gestapo, které předtím zastřelilo Josefa Lance a zatklo Matějku i manžele Bártíkovy), pojal podezření, batoh nechal přede dveřmi a zmizel do lesa.</p>
+          <p>Ráno 12. srpna 1943 si velitel varvažovské četnické stanice Punčochář vyžádal soudní komisi z Mirovic v čele s dr. Ježkem. Když komisi vedl k hájence Petříkov, spatřil na stráni nad soutokem Otavy a Lomnice muže v manšestrovém kabátě. Byl to Josef Raiskup, který z povzdálí sledoval hájenku a marně čekal na své kamarády. Když poznal, že se u hájenky něco stalo, a vtom k němu zezadu přistoupil Punčochář s otázkou, co tam hledá, Raiskup se rychle otočil, bez míření třikrát vypálil z pistole od boku (kulky zahvízdaly členům komise kolem uší, ale nikoho nezasáhly) a vrhl se ze čtyřicetimetrového, hustě zarostlého srázu k řece Otavě. Při dopadu se zranil, přesto dokázal rychle přebrodit řeku a zmizet. Podle místního podání se poté ukryl v jeskyňce poblíž převozníka Krátkého, jehož dcerka mu tam přinesla jídlo a obvazy, a následně se objevil u spolupracovníků v Písku.</p>
 
           <h3>Tragické finále: Hrdina, nebo zrádce?</h3>
-          <p>Raiskup se přesunul na Příbramsko a později na Sedlecko, kde dál žil v podzemních bunkrech. Jenže gestapo mu bylo neustále v patách a nasadilo na něj konfidenty – Alexandru Guthovou (která byla doslova Raiskupovým zlým stínem) a agenta Josefa Fibicha („Malého Frantu“). Všude, kde se Raiskup objevil, začalo gestapo brzy zatýkat. Navíc měl neuvěřitelné štěstí – když 22. prosince 1944 gestapo s jednotkami SS obklíčilo bunkr na Sedlecku a hodilo dovnitř granát, Raiskup byl zrovna mimo bunkr a opět vyvázl! Mezi odbojáři začalo růst silné podezření, že „Pepík“ spolupracuje s gestapem. Sedlecká partyzánská skupina ho v nepřítomnosti odsoudila k smrti. Vylákali ho do Sedlce, zavedli směrem k Zadním Budám kolem lesíka proti Porostlému, kde ho vlastní spolubojovníci (Jaroslav Šika a Zdeněk Zákora) zastřelili a zahrabali v blízkém lesíku.</p>
+          <p>Raiskup se přesunul na Příbramsko a později na Sedlecko, kde dál žil v podzemních bunkrech a organizoval odboj. Gestapo mu však bylo neustále v patách a nasadilo na něj konfidenty – Alexandru Guthovou a agenta Josefa Fibicha („Malého Frantu“). Všude, kde se Raiskup objevil, začalo gestapo brzy zatýkat. Když 22. prosince 1944 gestapo s jednotkami SS obklíčilo bunkr na Sedlecku a hodilo dovnitř granát, Raiskup byl zrovna mimo bunkr a opět vyvázl. Mezi odbojáři proto začalo růst podezření, že spolupracuje s gestapem. Sedlecká partyzánská skupina ho v nepřítomnosti odsoudila k smrti. Vylákali ho do Sedlce a zavedli směrem k Zadním Budám kolem lesíka proti Porostlému, kde ho vlastní spolubojovníci (Jaroslav Šika a Zdeněk Zákora) zastřelili a zahrabali v blízkém lesíku.</p>
 
           <h3>Co odhalily archivy po válce?</h3>
-          <p>Když po válce vyšetřovatelé vyslýchali dopadené šéfy gestapa (Winkelhofera, Jantura i tlumočníka Dolejšího), všichni nezávisle na sobě vypověděli: <em>„Raiskup nikdy nepracoval pro gestapo. Je pravdou, že byl propuštěn s posláním konfidenta, avšak zavázal se k tomu jen proto, aby se dostal z vězení... Měl velké štěstí, že nebyl zatčen.“</em> Neohrožený odbojář tak na konci války pravděpodobně doplatil životem na krutou paranoiu a strach, který gestapo mezi lidmi zaselo.</p>
+          <p>Když po válce vyšetřovatelé vyslýchali dopadené šéfy gestapa (Winkelhofera, Jantura i tlumočníka Dolejšího), všichni nezávisle na sobě vypověděli: <em>„Raiskup nikdy nepracoval pro gestapo. Je pravdou, že byl propuštěn s posláním konfidenta, avšak zavázal se k tomu jen proto, aby se dostal z vězení... Měl velké štěstí, že nebyl zatčen.“</em> Neohrožený odbojář tak na konci války doplatil životem na paranoiu a strach, který gestapo mezi lidmi zaselo.</p>
 
           <h3>Zajímavost z okolí: Utajený hrdina ze Zvíkova</h3>
-          <p>S ilegální skupinou Oslov úzce spolupracoval také Josef Hruška, tehdejší kastelán na nedalekém hradě Zvíkov. Hrad za protektorátu lákal k výletům i nacistické mocipány – například poslední květnovou neděli roku 1943 musel kastelán Hruška obsloužit nezvané hosty z řad německých důstojníků písecké posádky a místních Němců (celkem asi 65 osob). Nacisté přitom netušili, že kastelán udržuje přímé kontakty s oslovskými partyzány. Hruška zároveň věděl o stycích některých místních kolaborantů s Němci. Několikrát na vlastní oči spatřil, jak jeden z těchto renegátů hází udavačský dopis do poštovní schránky přímo na hradě. Protože měl kastelán od hradní schránky klíče, schránku tajně odemkl, odesílanou poštu prohlédl a podezřelý dopis zničil, čímž odbojářům prodloužil svobodu.</p>
+          <p>S ilegální skupinou Oslov úzce spolupracoval také Josef Hruška, tehdejší kastelán na nedalekém hradě Zvíkov. Hrad za protektorátu lákal k výletům i nacistické mocipány – například poslední květnovou neděli roku 1943 musel kastelán Hruška obsloužit nezvané hosty z řad německých důstojníků písecké posádky a místních Němců (celkem 65 osob, kvůli nimž si musel vypůjčit další příbory). Nacisté přitom netušili, že kastelán udržuje přímé kontakty s oslovským odbojem. Hruška zároveň věděl o stycích místního udavače Michala Ledneye s Němci. Když na vlastní oči spatřil, jak Ledney hází udavačský pohled adresovaný NSDAP v Písku do poštovní schránky přímo na hradě, schránku svým klíčem tajně odemkl, poštu prohlédl a udání spálil, čímž ohroženým lidem zachránil svobodu.</p>
         `,
         fieldTask: "Podívej se směrem k vodě a strmým stráním kolem řeky. Troufl by sis v těchto místech skočit ze 40metrového srázu dolů, kdyby ti šlo o život jako Josefovi?",
         quiz: {
@@ -1462,22 +1685,23 @@
         storyHeading: "Neviditelná síť samot, zrádci a oběti nejmladších",
         storyHtml: `
           <h3>Co jedli muži v ilegalitě?</h3>
-          <p>Partyzán v lese nepřežije bez pomoci lidí z vesnice. Za protektorátu platil přísný přídělový systém – každé vejce, mléko, sádlo z domácí porážky i bochník chleba byly kontrolovány. Přesto sedláci z Oslova a okolních samot dokázali zhruba dva a půl roku živit muže v bunkrech i uprchlé zajatce. Hlavní zásobovací síť v Oslově vedl rolník František Charvát, který načerno porážel dobytek a maso předával oslovskému řezníkovi a hostinskému Čeňku Hrachovi (zeťovi Matěje Vlka ze samot), jenž z něj tajně připravoval zásoby do bunkru. Sousedé jako Bedřich Humpál nosili do lesa maso a čtyřkilové bochníky chleba.</p>
+          <p>Partyzán v lese nepřežije bez pomoci lidí z vesnice. Za protektorátu platil přísný přídělový systém – každé vejce, mléko, sádlo z domácí porážky i bochník chleba byly kontrolovány. Přesto sedláci z Oslova a okolních samot dokázali od podzimu 1942 zásobovat muže v lesních bunkrech a až do jara 1944 podporovat uprchlé zajatce i rodiny zatčených. Hlavní zásobovací síť v Oslově vedl rolník František Charvát, který načerno porážel dobytek a maso předával oslovskému řezníkovi a hostinskému Čeňku Hrachovi (zeťovi Matěje Vlka ze samot a majiteli domku, kde se konaly tajné schůzky), jenž z něj tajně připravoval zásoby do bunkrů. Sousedé jako Bedřich Humpál nosili do lesa maso a čtyřkilové bochníky chleba.</p>
 
           <h3>Záchrana rodiny z tábora v Letech a zrádce pod okny</h3>
-          <p>V prosinci 1942 přijela do Oslova žena s malými dětmi Tomáše Ištvána – Roma internovaného v nedalekém táboře v Letech, který chodil pracovat do oslovských lesů. Charvátovi je tajně ubytovali u sebe. Toho si ale všiml Michal Ledney, muž známý svým protičeským smýšlením, který kšeftoval se dřevem. Když se ocitl ve vazbě za podvody a předražování dříví, spojil se s nacisty a stal se nebezpečným konfidentem. V noci slídil kolem Charvátova statku i vily u Karla Fencla, vyzvídal na dělnících a z kapsy odloženého kabátu na dvoře Charvátovi dokonce ukradl dopis pro Raiskupa. Když v dubnu 1943 nacisté likvidovali tábor v Letech a odváželi Romy na smrt do Osvětimi, četnický strážmistr Beneš z Horního Záhoří Ištvána varoval. František Charvát pak Ištvána 14 dní ukrýval na statku, a nakonec ho hajný Dráb převedl za řeku Lužnici a dal mu na cestu 500 korun, čímž mu zachránil život!</p>
+          <p>V prosinci 1942 přijela do Oslova žena s malými dětmi Tomáše Ištvána – Roma z Prahy-Michle internovaného v nedalekém táboře v Letech, který chodil pracovat do oslovských lesů. Charvátovi je tajně ubytovali ve výměnku, aniž by je policejně přihlásili. Toho si ale všiml Michal Ledney, muž známý svým protičeským smýšlením, který obchodoval se dřevem a na klopě nosil hákový kříž. Ledney rodinu udal na četnické stanici v Záhoří, odkud hlášení putovalo na okresní úřad v Písku – tam ho ale na Charvátovu žádost nechal zmizet člen odboje a úředník okresního úřadu Josef Vlk.</p>
+          <p>Když byl později Ledney potrestán pokutou 200 000 korun za předražování dříví, spojil se v Písku s příslušníkem SA Bohumilem Forejtem (který mu sepsal odvolání, po němž byla pokuta snížena na 3 000 korun) a stal se nebezpečným konfidentem. V noci slídil kolem Charvátova statku, vyzvídal na dělnících a z kapsy odloženého kabátu na dvoře u Charvátových dokonce ukradl varovný dopis pro Raiskupa, který pak předal píseckému udavači Reinholdu Strizikovi. Když v polovině dubna 1943 nacisté likvidovali tábor v Letech a odváželi Romy na smrt do Osvětimi, četnický strážmistr Beneš z Horního Záhoří (napojený na oslovský odboj) Ištvána varoval. František Charvát pak Ištvána 14 dní ukrýval na statku, a nakonec ho hajný Josef Dráb převedl za řeku Lužnici a dal mu na cestu 500 korun, čímž mu zachránil život.</p>
 
           <h3>Varování před zatčením: Proč hospodáři neutekli?</h3>
           <p>Podle rodinných vzpomínek na oslovského hospodáře Josefa Procházku přišlo do Oslova na jaře 1944 předem avízo, že se chystá další vlna zatýkání. Dva dny před razií navštívil Procházku jeden z učitelů oslovské obecní školy a dlouze spolu venku vážně mluvili. Ti, kteří měli být zatčeni, tak předem věděli, co je čeká – utéct ale nemohli, protože by to určitě odnesly jejich rodiny. Josef Procházka si proto druhý den došel vypůjčit koně a zasel vše, co bylo v plánu zasít na jaře, přestože se manželka divila, že je na setí ještě brzy. Hned další den přijelo do Oslova gestapo s českými četníky a Procházku zatkli.</p>
 
-          <h3>Mládí pod gilotinou: Byli stejně staří jako dnešní studenti</h3>
-          <p>Právě ze samot u Oslova pocházeli dva z nejmladších hrdinů celé skupiny:</p>
+          <h3>Nejmladší ze samot</h3>
+          <p>Právě ze samot u Oslova pocházeli dva z nejmladších obětí celé skupiny:</p>
           <ul>
-            <li><strong>Josef Průša:</strong> Mladík ze samot, který pomáhal odboji – roznášel mouku rodinám zatčených a obstarával vojenské mapy či kompasy. Zatčen byl 6. prosince 1943. Při krutých výsleších nepromluvil ani slovo, a proto byl po věznění odvezen do Terezína, kde byl popraven.</li>
-            <li><strong>Jaroslav Gottfried:</strong> Mladý zemědělec ze samot do odboje vstoupil v necelých 20 letech, sbíral po samotách potraviny a peníze pro lesní bunkry. Zatčen byl 10. dubna 1944 ráno a popraven gilotinou na Pankráci 7. listopadu 1944 ve věku 21 let.</li>
+            <li><strong>Josef Průša:</strong> Mladík z Oslova zaměstnaný u píseckého obchodníka J. K. Hofmana v Tyršově ulici, který pomáhal odboji – roznášel mouku rodinám zatčených, obstarával mapy či kompasy a dokázal na kole ujet sledovačce gestapa. Zatčen byl 6. prosince 1943, při výsleších nepromluvil ani slovo a po věznění byl popraven v Terezíně.</li>
+            <li><strong>Jaroslav Gottfried:</strong> Mladý zemědělec ze samot (narozen 15. května 1923 v Oslově) do odboje vstoupil v necelých 20 letech, sbíral po samotách potraviny a peníze pro lesní bunkry. Zatčen byl 10. dubna 1944 ráno a popraven gilotinou na Pankráci 7. listopadu 1944 ve věku 21 let.</li>
           </ul>
         `,
-        fieldTask: "Představ si, že jsi tajný kurýr a musíš donést jídlo lidem ukrytým v lese. V obchodech je ale všechno na přídělové lístky a všude lidé sledují jeden druhého. Co bys schoval/a do batohu, abys je zachránil/a před hladem, a přitom si ničeho nevšiml zvědavý soused? Zkus to namalovat nebo vypsat!",
+        fieldTask: "Představ si, že jsi tajný kurýr zdejších samot a za tmy neseš jídlo lidem ukrytým v lese. V obchodech je všechno na přídělové lístky a po okolí slídí udavači jako Michal Ledney.<br><br><strong>Úkol:</strong> Co bys schoval/a do batohu nebo nůše (podobně jako místní hospodáři nosili čtyřkilové bochníky chleba, sádlo, mouku či uzené maso) a pod jakou záminkou bys vysvětlil/a svou cestu k lesu, kdyby tě na pěšině potkal zvědavý soused?",
         quiz: {
           question: "Jak zachránili odbojáři v čele s Františkem Charvátem a hajným Drábem život Tomáši Ištvánovi z tábora v Letech, když mělo dojít k transportu do Osvětimi?",
           options: [
@@ -1496,61 +1720,61 @@
         storyHeading: "Poslední dopisy z Pankráce a osvobození Oslova",
         storyHtml: `
           <h3>Zpěv pod gilotinou a poslední dopisy z Pankráce</h3>
-          <p>Ve dnech 17. srpna 1944 a 7. listopadu 1944 dopadala v pražské věznici na Pankráci v tzv. „sekyrárně“ katova gilotina. Před smrtí směli odsouzení napsat poslední dopisy svým drahým – nejsou v nich výčitky ani strach, ale neuvěřitelný klid a láska k domovu:</p>
+          <p>Ve dnech 17. srpna 1944 a 7. listopadu 1944 dopadala v pražské věznici na Pankráci v tzv. „sekyrárně“ (oddělení II A) katova gilotina. Před smrtí směli odsouzení napsat poslední dopisy svým drahým – nejsou v nich výčitky ani strach, ale klid a láska k domovu:</p>
 
-          <div class="letter-card"><strong>Rolník František Charvát z Oslova (53 let):</strong> „Odcházím s úsměvem a klidem v přesvědčení, že jsem vědomě nikomu neublížil. Maminko a děti. Poslední sbohem. Odcházím, maje v rukou alespoň Vaše fotografie. Vzpomínejte jako já na vše v dobrém...“</div>
-          <div class="letter-card"><strong>Hajný Josef Dráb z Lísku (30 let):</strong> „Odcházím s pevnou a odhodlanou myslí, že jsem žádnému vědomě neublížil.“</div>
-          <div class="letter-card"><strong>Hajný Josef Bártík starší z Petříkova (56 let):</strong> „Loučím se s Vámi s klidným srdcem, že jsem nic zlého neučinil.“</div>
-          <div class="letter-card"><strong>Josef Bártík mladší (19 let):</strong> „Nermuťte se, odcházím klidný a ve vzpomínkách na Vás všechny.“</div>
-          <div class="letter-card"><strong>Anna Bartošová ze Štědronína (49 let):</strong> Popravena byla 7. listopadu 1944 v 16:00. Spoluvězni na celách smrti slyšeli, jak celou cestu k popravišti až do posledního okamžiku, než dopadla katova sekyra, nahlas zpívala českou hymnu <em>Kde domov můj</em>.</div>
-          <div class="letter-card"><strong>Bohumil „Míla“ Dráb (25 let):</strong> Popraven 7. listopadu 1944 přesně v den svých 25. narozenin. Krátce před popravou napsal rodině: „Dnes právě je to 25 roků, co jsem spatřil světlo světa, a dnes zas z toho světa odcházím... Vaše žádost o moji milost byla zamítnuta. Rozsudek bude vykonán dnes ve 4 hodiny. Přese všechno odcházím silný a statečný a budu se na Vás všechny dívat se shora a budu Vás alespoň v duchu posilovat. Škoda, že nemohu být pohřben tam u Vás, tak hrozně se mi líbil nový hřbitov. Byl bych alespoň tam, odkud jsem vyrostl.“</div>
-          <div class="letter-card"><strong>Čeněk Hrach z Oslova (29 let):</strong> Den před pražským soudem, 24. září 1944, psal z Pankráce rodičům a manželce Julče: „Zejtra mám soud tak nevím co mě očekává, ale doufám a prosím Boha, aby mě to dobře dopadlo a vrátil jse mezi Vás všechny domů. Pozdravujte ženu a ať mě také odpustí v čem jsem jí ublížil. Prádlo a pantofle ať mě pošle ale prádlo teplé... Já budu mít 1. října narozeniny a ty budu mít také smutné a ve vzpomínkách na Vás všechny doma. Budu končit, Julču a Vás všechny líbám...“</div>
+          <div class="letter-card"><strong>Rolník František Charvát z Oslova (53 let):</strong> <em>„Odcházím s úsměvem a klidem v přesvědčení, že jsem vědomě nikomu neublížil. Maminko a děti. Poslední sbohem. Odcházím, maje v rukou alespoň Vaše fotografie. Vzpomínejte jako já na vše v dobrém...“</em></div>
+          <div class="letter-card"><strong>Hajný Josef Dráb z Lísku (30 let):</strong> <em>„Odcházím s pevnou a odhodlanou myslí, že jsem žádnému vědomě neublížil.“</em></div>
+          <div class="letter-card"><strong>Hajný Josef Bártík starší z Petříkova (56 let):</strong> <em>„Loučím se s Vámi s klidným srdcem, že jsem nic zlého neučinil.“</em></div>
+          <div class="letter-card"><strong>Josef Bártík mladší (19 let):</strong> <em>„Nermuťte se, odcházím klidný a ve vzpomínkách na Vás všechny.“</em></div>
+          <div class="letter-card"><strong>Anna Bartošová ze Štědronína (49 let):</strong> Majitelka štědronínského penzionu byla popravena 7. listopadu 1944 v 16:00. Spoluvězni na celách smrti slyšeli, jak celou cestu k popravišti až do posledního okamžiku, než dopadla katova sekyra, nahlas zpívala českou hymnu <em>Kde domov můj</em>.</div>
+          <div class="letter-card"><strong>Bohumil „Míla“ Dráb (25 let):</strong> Bratr hajného Josefa Drába byl popraven 7. listopadu 1944 přesně v den svých 25. narozenin. Krátce před popravou napsal rodině: <em>„Dnes právě je to 25 roků, co jsem spatřil světlo světa, a dnes zas z toho světa odcházím... Vaše žádost o moji milost byla zamítnuta. Rozsudek bude vykonán dnes ve 4 hodiny. Přese všechno odcházím silný a statečný a budu se na Vás všechny dívat se shora a budu Vás alespoň v duchu posilovat. Škoda, že nemohu být pohřben tam u Vás, tak hrozně se mi líbil nový hřbitov. Byl bych alespoň tam, odkud jsem vyrostl.“</em></div>
+          <div class="letter-card"><strong>Čeněk Hrach z Oslova (29 let):</strong> Den před pražským soudem, 24. září 1944, psal z Pankráce rodičům a manželce Julče: <em>„Zejtra mám soud tak nevím co mě očekává, ale doufám a prosím Boha, aby mě to dobře dopadlo a vrátil jse mezi Vás všechny domů. Pozdravujte ženu a ať mě také odpustí v čem jsem jí ublížil. Prádlo a pantofle ať mě pošle ale prádlo teplé... Já budu mít 1. října narozeniny a ty budu mít také smutné a ve vzpomínkách na Vás všechny doma. Budu končit, Julču a Vás všechny líbám...“</em></div>
           <div class="letter-card"><strong>Josef Procházka z Oslova (43 let):</strong> Ve svém posledním dopise před popravou prosil manželku, aby se postarala o jeho maminku, která s nimi přišla ze Stehlovic – manželka jeho přání splnila a starala se o ni až do její smrti v roce 1949.</div>
 
           <div class="photo-grid-2">
             <figure class="archival-figure contain-img">
               <img src="img/13-pankrac-gilotina.jpg" alt="Gilotina v pankrácké sekyrárně" loading="lazy" />
-              <figcaption>Gilotina v oddělení II A pražské věznice na Pankráci</figcaption>
+              <figcaption><strong>Gilotina v pankrácké sekyrárně</strong> – Gilotina v oddělení II A pražské věznice na Pankráci</figcaption>
             </figure>
             <figure class="archival-figure contain-img">
               <img src="img/14-pankrac-mistnost.jpg" alt="Popravčí místnost na Pankráci" loading="lazy" />
-              <figcaption>Pohled do popravčí místnosti v pankrácké „sekyrárně“</figcaption>
+              <figcaption><strong>Popravčí místnost na Pankráci</strong> – Pohled do popravčí místnosti v pankrácké „sekyrárně“</figcaption>
             </figure>
             <figure class="archival-figure contain-img">
               <img src="img/12-pankrac-rakve.jpg" alt="Rakve v pankrácké sekyrárně" loading="lazy" />
-              <figcaption>Dřevěné rakve připravené v prostoru sekyrárny</figcaption>
+              <figcaption><strong>Rakve v pankrácké sekyrárně</strong> – Dřevěné rakve připravené v prostoru sekyrárny</figcaption>
             </figure>
             <figure class="archival-figure contain-img">
               <img src="img/15-pankrac-pudorys.jpg" alt="Půdorys pankrácké sekyrárny" loading="lazy" />
-              <figcaption>Dobový půdorys popravčího oddělení II A na Pankráci</figcaption>
+              <figcaption><strong>Půdorys pankrácké sekyrárny</strong> – Dobový půdorys popravčího oddělení II A na Pankráci</figcaption>
             </figure>
           </div>
 
-          <h3>Dramatický konec války v Oslově (duben 1945)</h3>
-          <p>Ani po popravách utrpení místních rodin neskončilo. Dne 22. dubna 1945 se v Oslově (v domě čp. 1 popraveného Františka Charváta, v čp. 5 pana Kazimoura, čp. 7 pana Kříže a na faře) ubytovalo říšské německé vojsko. Dne 29. dubna 1945 na tyto vojáky zaútočil anglický letoun kulomety a malými zápalnými pumami. Německým vojákům se střely vyhnuly, ale těžce zasáhly místní usedlosti: u stavení čp. 3 Bedřicha Humpála a čp. 52 Čeňka Hracha shořely stodoly a kůlny se zásobami a stroji, usedlost pana Hejla čp. 6 přes veškerou snahu hasičů a občanů shořela celá a budovy čp. 1, 4 a 7 měly od kulometu rozstřílené obvodové zdi a střechy. Letoun poté pokračoval směrem na Zvíkov a u hájovny Dejmov postřílel kolonu německých vozatajů se zásobami.</p>
+          <h3>Dramatický konec války v Oslově (duben–květen 1945)</h3>
+          <p>Ani po popravách utrpení místních rodin neskončilo. Dne 22. dubna 1945 se v Oslově (v domě čp. 1 popraveného Františka Charváta, v čp. 5 pana Kazimoura, čp. 7 pana Kříže a na faře) ubytovalo německé vojsko. Dne 29. dubna 1945 na tyto vojáky zaútočil spojenecký letoun kulomety a malými zápalnými pumami. Německým vojákům se střely vyhnuly, ale těžce zasáhly místní usedlosti: u stavení čp. 3 Bedřicha Humpála a čp. 52 Čeňka Hracha shořely stodoly a kůlny se zásobami a stroji, usedlost pana Hejla čp. 6 přes veškerou snahu hasičů a občanů shořela celá a budovy čp. 1, 4 a 7 měly od kulometu rozstřílené obvodové zdi a střechy. Letoun poté pokračoval směrem na Zvíkov a u hájovny Dejmov postřílel kolonu německých vozatajů se zásobami.</p>
           <p>Svobody se obec dočkala 9. května 1945, kdy do Oslova dorazili na motorkách vojáci Rudé armády a spolu s dobrovolnými hlídkami místních občanů vyčistili okolí od potulujících se Němců. Na zdejším hřbitově je dodnes pochován mladý kapitán Rudé armády, který padl na sklonku války v nedaleké obci Louka. V roce 1947 pak stanulo před soudem 8 udavačů, kteří nesli vinu na prozrazení oslovské skupiny – dva z nich byli popraveni a zbylí odsouzeni k těžkému žaláři.</p>
 
           <h3>Památka obětí na dobových tablech (kliknutím zvětšíte)</h3>
           <div class="photo-grid-3">
             <figure class="archival-figure portrait">
-              <img src="img/17-tablo-popravenych-2.jpg" alt="Tablo popravených – Solperová, Sekera, Fencl, Říha, Charvát, Dráb, Bártík" loading="lazy" />
-              <figcaption>Solperová, Sekera, K. Fencl, J. a V. Říhovi, F. Charvát, J. Dráb, J. Bártík sen. a jun.</figcaption>
+              <img src="img/17-tablo-popravenych-2.jpg" alt="Tablo popravených – Karel Fencl, Josef Říha, Václav Říha, František Charvát, Josef Dráb, Josef Bártík st., Josef Bártík ml." loading="lazy" />
+              <figcaption>Karel Fencl, Josef Říha, Václav Říha, František Charvát, Josef Dráb, Josef Bártík st., Josef Bártík ml.</figcaption>
             </figure>
             <figure class="archival-figure portrait">
-              <img src="img/18-tablo-popravenych-3.jpg" alt="Tablo popravených – Bartošová, Brož, Cink, Gottfried, Hrach, Humpál, Procházka, Vlk" loading="lazy" />
-              <figcaption>A. Bartošová, V. Brož, F. Cink, J. Gottfried, Č. Hrach, B. Humpál, J. Procházka, M. Vlk, J. Cvrk</figcaption>
+              <img src="img/18-tablo-popravenych-3.jpg" alt="Tablo popravených – Anna Bartošová, Václav Brož, František Cink, Jaroslav Gottfried, Čeněk Hrach, Bedřich Humpál, Josef Procházka, Matěj Vlk" loading="lazy" />
+              <figcaption>Anna Bartošová, Václav Brož, František Cink, Jaroslav Gottfried, Čeněk Hrach, Bedřich Humpál, Josef Procházka, Matěj Vlk</figcaption>
             </figure>
             <figure class="archival-figure portrait">
-              <img src="img/19-tablo-popravenych-4.jpg" alt="Tablo popravených – Drábová Vlasta, Bártíková Anastázie a další" loading="lazy" />
-              <figcaption>Vlasta Drábová, Anastázie Bártíková a další oběti z regionu</figcaption>
+              <img src="img/19-tablo-popravenych-4.jpg" alt="Tablo popravených – Vlasta Drábová, Anastázie Bártíková" loading="lazy" />
+              <figcaption>Vlasta Drábová, Anastázie Bártíková</figcaption>
             </figure>
             <figure class="archival-figure portrait">
-              <img src="img/16-tablo-popravenych-1.jpg" alt="Tablo popravených – Bohumil Dráb a další" loading="lazy" />
-              <figcaption>Bohumil Dráb a další účastníci protinacistického odboje</figcaption>
+              <img src="img/16-tablo-popravenych-1.jpg" alt="Tablo popravených – Bohumil Míla Dráb" loading="lazy" />
+              <figcaption>Bohumil „Míla“ Dráb</figcaption>
             </figure>
             <figure class="archival-figure portrait">
-              <img src="img/20-tablo-popravenych-5.jpg" alt="Tablo popravených – Václav Němec a další" loading="lazy" />
-              <figcaption>Václav Němec a další spolupracovníci odboje</figcaption>
+              <img src="img/20-tablo-popravenych-5.jpg" alt="Tablo popravených – Václav Němec" loading="lazy" />
+              <figcaption>Václav Němec</figcaption>
             </figure>
           </div>
         `,
@@ -1879,54 +2103,87 @@
         <h1>O partyzánské stezce Oslov</h1>
 
         <p style="font-weight:700; font-size:1.03rem; margin-bottom:14px;">
-          Vítejte v hlubokých lesích „Mezi dvěma řekami“ – mezi Otavou, Vltavou a Lomnicí. Tato interaktivní stezka vás provede autentickými místy, kde v letech 1942–1945 působila <strong>Ilegální odbojová skupina Oslov</strong> a kde obyčejní lidé zdejších vesnic, hájoven a samot s nasazením vlastních životů bojovali proti nacistické okupaci.
+          Vítejte v hlubokých lesích mezi dvěma řekami – Vltavou a Otavou, v kraji, o kterém vypráví stejnojmenná kniha Jindry Černohorského. Tato interaktivní naučná stezka vás provede autentickými místy v okolí Oslova a soutoku Otavy s Lomnicí, kde v letech 1942–1945 působila <strong>ilegální odbojová skupina Oslov</strong> a kde obyčejní lidé zdejších vesnic, hájoven a samot s nasazením vlastních životů čelili nacistické okupaci.
         </p>
 
         <div class="home-stats">
           <div class="stat-card">
-            <div class="stat-value">6 úkolů</div>
-            <div class="stat-label">Autentická zastavení odboje v lese i v obci</div>
+            <div class="stat-value">6 zastavení</div>
+            <div class="stat-label">Autentická místa odboje v lese i v obci</div>
           </div>
           <div class="stat-card">
-            <div class="stat-value">cca 9 km</div>
-            <div class="stat-label">Okružní trasa krajinou kolem Oslova a Lísku</div>
+            <div class="stat-value">5 úkolů</div>
+            <div class="stat-label">Kvízové otázky na pěti zastaveních pro získání slov do šifry${solvedCount > 0 ? ` (${solvedCount}/5 splněno)` : ''}</div>
           </div>
           <div class="stat-card">
-            <div class="stat-value">21 hrdinů</div>
-            <div class="stat-label">Jmen vyrytých na dřevěném kříži a pomníku</div>
+            <div class="stat-value">cca 6,4 km</div>
+            <div class="stat-label">Okružní trasa krajinou kolem Oslova, Lísku a soutoku Otavy s Lomnicí</div>
           </div>
           <div class="stat-card">
-            <div class="stat-value">${solvedCount} / 5 slov</div>
-            <div class="stat-label">Tvůj aktuální postup partyzánskou šifrou</div>
+            <div class="stat-value">21 obětí</div>
+            <div class="stat-label">Místních občanů připomenutých na dřevěném kříži a pomníku v Oslově</div>
           </div>
         </div>
+
+        <div class="story-block">
+          <h3>Kudy stezka vede a jak vznikla</h3>
+          <p>
+            Okružní trasa dlouhá přibližně 6,4 km začíná i končí v obci Oslov a provede vás členitou lesní krajinou v okolí řek Otavy a Lomnice. Na trase vás čeká 6 zastavení s informačními cedulemi a QR kódy:
+          </p>
+          <ol>
+            <li><strong>Úvodní zastavení po cestě z Oslova:</strong> Kdo byli partyzáni a jak odbojová skupina fungovala.</li>
+            <li><strong>Hájovna Lísek:</strong> Lesní samota, která sloužila jako důležité zázemí a křižovatka odbojářů.</li>
+            <li><strong>Přírodní rezervace Krkavčina:</strong> Hluboké lesy nad říčním údolím, kde se nacházel hlavní podzemní bunkr a dnes zde stojí jeho dřevěná replika.</li>
+            <li><strong>Soutok Otavy a Lomnice:</strong> Strmé lesní stráně nad řekou v místech, pod kterými dnes pod hladinou Orlické přehrady leží někdejší hájovna Petříkov.</li>
+            <li><strong>Samoty (Pazderny, Jednota a okolí):</strong> Zemědělské usedlosti, jejichž obyvatelé odbojáře zásobovali a ukrývali.</li>
+            <li><strong>Závěr v Oslově:</strong> Pamětní kříž a pomník obětem 2. světové války v obci.</li>
+          </ol>
+
+          <h4>Z historie samotné stezky:</h4>
+          <p>
+            Partyzánská stezka u Oslova navazuje na dlouholetou tradici – její původní verze vznikla už za minulého režimu (zmiňuje ji například turistický průvodce <em>Střední Povltaví</em> z roku 1984, tehdy měla 10 zastavení a zahrnovala i dva novodobě vybudované „bunkry“). Při obnově trasy byly tyto historicky nepřesné části vypuštěny. Současná podoba se 6 zastaveními vede výhradně po autentických místech a opírá se o ověřená dobová svědectví a regionální prameny.
+          </p>
+        </div>
+
+        <!-- Přepínač mapy: Nová vs. Stará mapa stezky -->
+        <section class="map-switcher-box" aria-label="Mapa partyzánské stezky">
+          <div class="map-switcher-header">
+            <div class="map-switcher-title">Mapa partyzánské stezky</div>
+            <div class="map-toggle-group" role="group" aria-label="Přepínání nové a staré mapy">
+              <button type="button" class="map-toggle-btn active" data-map="new" aria-pressed="true">Nová mapa (6 zastavení)</button>
+              <button type="button" class="map-toggle-btn" data-map="old" aria-pressed="false">Stará mapa (1974, 10 zastavení)</button>
+            </div>
+          </div>
+          <figure class="archival-figure">
+            <img id="trail-map-img" src="img/mapa-nova.jpg" alt="Současná mapa Partyzánské stezky Oslov se 6 zastaveními" />
+            <figcaption id="trail-map-caption">Současná okružní trasa Partyzánské stezky se 6 autentickými zastaveními (kliknutím mapu zvětšíte).</figcaption>
+          </figure>
+        </section>
 
         <div class="how-it-works">
           <h3>Jak funguje průvodce a tajná partyzánská šifra?</h3>
           <ul class="steps-list">
             <li>
               <span class="step-num">1</span>
-              <span><strong>Načti QR kód na ceduli v terénu:</strong> U každého zastavení najdeš dobové příběhy, fotografie a také otočnou kartičku s doslovným textem fyzické cedule i úkolem přímo do lesa.</span>
+              <span><strong>Načtěte QR kód na ceduli v terénu:</strong> U každého ze 6 zastavení najdete podrobné dobové příběhy, fotografie a také otočnou kartičku s doslovným textem fyzické cedule i terénním úkolem přímo do lesa.</span>
             </li>
             <li>
               <span class="step-num">2</span>
-              <span><strong>Odpověz na kvíz (Úkol 1 – Úkol 5):</strong> Na prvních pěti zastaveních získáš za správnou odpověď jedno slovo do tajné šifry. Když se spleteš, nevadí – máš další pokusy.</span>
+              <span><strong>Splňte 5 kvízových úkolů:</strong> Na pěti zastaveních odpovíte vždy na jednu kvízovou otázku. Za správnou odpověď získáte slovo do tajné šifry – když se spletete, nevadí, máte další pokusy.</span>
             </li>
             <li>
               <span class="step-num">3</span>
-              <span><strong>Odemkni heslo u Oslova (Úkol 6):</strong> Na závěrečné ceduli zadáš všech pět slov a odhalíš skutečné poznávací znamení, kterým se odbojáři v oslovských lesích v roce 1943 prokazovali.</span>
+              <span><strong>Odemkněte heslo u Oslova:</strong> Na závěrečné ceduli zadáte všech pět nasbíraných slov a odhalíte skutečné poznávací znamení, kterým se odbojáři v oslovských lesích v roce 1943 prokazovali.</span>
             </li>
           </ul>
         </div>
 
         <div class="story-block">
-          <h3>Kdo tvořil odbojovou skupinu Oslov?</h3>
-          <p>
-            Na podzim roku 1942, v době nejtvrdšího teroru po heydrichiádě, vzniklo v okolí Oslova, Zvíkovského Podhradí a Tuklek podzemní hnutí. Jeho jádro tvořili tři muži žijící v ilegalitě – politický organizátor <strong>Josef Lanc („Černý Petr“)</strong>, zkušený odbojář <strong>Josef Raiskup („Velký Pepík“)</strong> a pražská spojka <strong>Josef Matějka („Emil“)</strong>.
-          </p>
-          <p>
-            V lesních krytech v Lísku, v lokalitě Krkavčina i u soutoku Otavy s Lomnicí by však bez podpory místních nepřežili ani týden. Pomáhala jim neviditelná síť hajných (rodiny Drábových a Bártíkových), sedláků (František Charvát, Matěj Vlk, Josef Procházka, Bedřich Humpál), hostinského Čeňka Hracha, vorařů, četníků, poštmistrů i devatenáctiletých mladíků. Po prozrazení sítě v letech 1943–1944 zaplatilo 21 občanů z Oslova a okolí za naši svobodu životem.
-          </p>
+          <h3>Zdroje a praktické tipy na cestu</h3>
+          <ul>
+            <li><strong>Odkud čerpáme:</strong> Obsah stezky a webu vychází z regionální literatury (zejména z knihy <em>Mezi dvěma řekami</em> od Jindry Černohorského), dobových archivních dokladů a místních pamětních záznamů v Oslově.</li>
+            <li><strong>Na co se připravit:</strong> Trasa vede po lesních i polních cestách a kolem strmých strání nad řekou, proto doporučujeme pevnou obuv. V hlubším údolí může být slabší mobilní signál – aplikaci se proto vyplatí otevřít už před vstupem do lesa.</li>
+          </ul>
         </div>
 
         <div class="story-section-header">
@@ -1969,6 +2226,37 @@
         </div>
       `;
 
+      // Přepínání nové a staré mapy stezky
+      const mapVariants = {
+        new: {
+          src: 'img/mapa-nova.jpg',
+          alt: 'Současná mapa Partyzánské stezky Oslov se 6 zastaveními',
+          caption: 'Současná okružní trasa Partyzánské stezky se 6 autentickými zastaveními (kliknutím mapu zvětšíte).'
+        },
+        old: {
+          src: 'img/mapa-stara.jpg',
+          alt: 'Historická mapa Partyzánské stezky Oslov z roku 1974 s 10 zastaveními',
+          caption: 'Původní okružní turistická cesta „Partyzánská stezka“ z roku 1974 s 10 zastaveními (kliknutím mapu zvětšíte).'
+        }
+      };
+
+      const mapImgEl = document.getElementById('trail-map-img');
+      const mapCapEl = document.getElementById('trail-map-caption');
+      document.querySelectorAll('.map-toggle-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const variant = mapVariants[btn.dataset.map];
+          if (!variant) return;
+          document.querySelectorAll('.map-toggle-btn').forEach(b => {
+            const isActive = b === btn;
+            b.classList.toggle('active', isActive);
+            b.setAttribute('aria-pressed', String(isActive));
+          });
+          mapImgEl.src = variant.src;
+          mapImgEl.alt = variant.alt;
+          mapCapEl.textContent = variant.caption;
+        });
+      });
+
       document.querySelectorAll('.stop-dir-card').forEach(card => {
         card.addEventListener('click', () => {
           const t = card.dataset.target;
@@ -2004,10 +2292,10 @@
 
         <section class="story-block">
           <p>
-            Na dřevěném kříži v oslovských lesích je vyryto <strong>21 jmen</strong>. Nejsou to jen řádky na pamětní desce – za každým z nich stojí konkrétní člověk, rodina, dům a neuvěřitelná odvaha. Byli mezi nimi samotní partyzáni a organizátoři ozbrojeného odboje, kteří od roku 1942 prováděli sabotáže, ale i jejich obětaví spolupracovníci z řad rolníků, vorařů, dělníků, lesních hajných, obchodních příručí, holič, hostinský, majitelka penzionu či mladí lidé sotva odrostlí škole.
+            Na dřevěném kříži v oslovských lesích je vyryto <strong>21 jmen</strong>. Nejsou to jen řádky na pamětní desce – za každým z nich stojí konkrétní člověk, rodina, dům a osobní statečnost. Byli mezi nimi samotní ilegální pracovníci a organizátoři odboje, kteří od roku 1942 působili v okolí Oslova, ale i jejich obětaví spolupracovníci z řad rolníků, vorařů, dělníků, lesních hajných, obchodních příručí, holič, hostinský, majitelka penzionu či mladí lidé sotva odrostlí škole.
           </p>
           <p>
-            Někteří se ukrývali v lesních krytech a vedli přímý boj s nacisty, jiní jim s obrovským rizikem obstarávali chléb, maso, šaty, zbraně nebo varování před gestapem. Osoby hledané gestapem ukrýval na svém statku v Oslově rolník František Charvát, ale skrývali se i u známých po okolních samotách, v Říčkách a v lesních hájovnách v Lísku a v Petříkově. Když gestapo v roce 1943 a 1944 oslovskou odbojovou síť rozbilo, zatklo v kraji přes <strong>200 osob</strong>: 21 mužů a žen z Oslova a blízkých vsí bylo popraveno a desítky dalších venkovanů zahynuly v koncentračních táborech.
+            Někteří se ukrývali v lesních krytech, jiní jim s obrovským rizikem obstarávali chléb, maso, šaty, zbraně nebo varování před gestapem. Osoby hledané gestapem ukrýval na svém statku v Oslově rolník František Charvát, ale skrývali se i u známých po okolních samotách a v lesních hájovnách v Lísku a v Petříkově. Když gestapo v letech 1943 a 1944 oslovskou odbojovou síť rozbilo, zatklo v kraji desítky dalších spolupracovníků: 21 mužů a žen z Oslova a blízkých vsí bylo popraveno a mnozí další zahynuli v koncentračních táborech.
           </p>
 
           <details class="history-details">
@@ -2016,16 +2304,16 @@
               <p>Zatýkání a likvidace oslovské skupiny neproběhly v jediný den, ale odehrály se v několika fázích podle toho, jak gestapo postupně pronikalo do struktury odboje:</p>
 
               <h3>První oběti a přímé střety (srpen – prosinec 1943)</h3>
-              <p>Gestapo odhalilo lesní kryty už v létě 1943. Dne 11. srpna 1943 přepadlo hájovny Lísek a Petříkov – u Petříkova zastřelili velitele Josefa Lance, zatkli celé rodiny hajných Drábových a Bártíkových a velitel Josef Rajskup („Velký Pepík“) unikl jen díky dramatickému skoku z vysoké skály do řeky Otavy. Smyčka kolem zbylých spojek se tím prudce stáhla. V listopadu 1943 byl při zatýkání na Sušicku těžce postřelen organizátor Míla Říha, který zemřel v nemocnici, aniž cokoliv prozradil. Hned 6. prosince 1943 zatkli četníci na příkaz gestapa devatenáctiletého Josefa Průšu ze samot, který předtím v lese odzbrojil, zastřelil a zakopal slídícího gestapáka. Protože Průša u výslechů v Klatovech nepromluvil, byl po deseti dnech odvezen do Malé pevnosti Terezín a zastřelen.</p>
+              <p>Gestapo odhalilo lesní kryty už v létě 1943. Dne 11. srpna 1943 přepadlo hájovny Lísek a Petříkov – u Petříkova zastřelili velitele skupiny Josefa Lance a zatkli Josefa Matějku i celé rodiny hajných Drábových a Bártíkových. Následujícího rána 12. srpna 1943 unikl Josef Raiskup („Velký Pepík“) zatčení u Petříkova jen díky přestřelce a skoku ze strmého čtyřicetimetrového srázu k řece Otavě, kterou přebrodil. Smyčka kolem zbylých spojek se tím prudce stáhla. Dne 15. listopadu 1943 byl při přestřelce s gestapem při zatýkání v Sušici těžce postřelen organizátor Miloslav („Míla“) Říha, který krátce nato zemřel v sušické nemocnici, aniž by kohokoliv prozradil. Dne 6. prosince 1943 byl zatčen devatenáctiletý Josef Průša ze samot u Oslova, který pomáhal odboji a dokázal dříve na kole ujet sledovačce gestapa. Protože u výslechů v Klatovech nepromluvil, byl převezen do Terezína a zastřelen.</p>
 
               <h3>Noční zátah v Oslově a štáb v hospodě (duben 1944)</h3>
-              <p>Zatímco nejaktivnější spojky mizely v celách už na konci roku 1943, zbytek vesnice gestapo přes zimu sledovalo pomocí nasazených konfidentů (jako byl Michal Ledney) a skládalo mozaiku výslechů. Drtivý úder na obec přišel v dubnu 1944 (hlavní vlna na Velikonoční pondělí 10. 4. a 13. 4. 1944). Gestapáci si přivstali – ve tři hodiny ráno zastavili před okresním úřadem v Písku, svolali četníky a městské policisty, přijeli dvěma auty a autobusem a prohlíželi si ruční zbraně a granáty. Pod velením šéfa Winkelhofera nabrali v Záhoří další četníky a zamířili k Oslovu. V obci nejprve vzbudili starostu a jako prvního zatkli hostinského Čeňka Hracha. Přímo v jeho hostinci si gestapáci zřídili výslechový štáb a českým četníkům a policistům rozdali seznamy zatýkaných spolu s ručními granáty a mrazivou pohrůžkou: <em>„Uteče-li zatýkaný, budeš zastřelen.“</em></p>
+              <p>Zatímco nejaktivnější spojky mizely v celách už na konci roku 1943, zbytek vesnice gestapo přes zimu sledovalo pomocí nasazených konfidentů (jako byl Michal Ledney) a skládalo mozaiku výslechů. Hlavní úder na obec přišel v dubnu 1944 (hlavní vlna na Velikonoční pondělí 10. dubna a 13. dubna 1944). Gestapáci si přivstali – ve tři hodiny ráno zastavili před okresním úřadem v Písku, svolali četníky a městské policisty, přijeli dvěma auty a autobusem a prohlíželi si ruční zbraně a granáty. Pod velením šéfa Winkelhofera nabrali v Záhoří další četníky a zamířili k Oslovu. V obci nejprve vzbudili starostu a jako prvního zatkli hostinského Čeňka Hracha. Přímo v jeho hostinci si gestapáci zřídili výslechový štáb a českým četníkům a policistům rozdali seznamy zatýkaných spolu s ručními granáty a pohrůžkou: <em>„Uteče-li zatýkaný, budeš zastřelen.“</em></p>
 
               <h3>Dvě vlny nacistické justice (proč byli odsouzeni v červenci a v září 1944?)</h3>
-              <p>O osudu zatčených rozhodovaly dva oddělené soudní procesy. Nacisté je rozdělili záměrně z propagandistických a byrokratických důvodů:</p>
+              <p>O osudu zatčených rozhodovaly dva oddělené soudní procesy:</p>
               <ul>
-                <li><strong>Výstražný proces v Písku (14. července 1944 → poprava 17. srpna 1944):</strong> Do první vlny zařadilo gestapo obyvatele lesních hájoven, kde se partyzánští velitelé přímo ukrývali (rodiny Drábových a Bártíkových), a hlavní organizátory (rolníka Františka Charváta, Karla Fencla a bratry Říhovy). Aby nacisté exemplárně vyděsili celý kraj, přijel soudní tribunál (Volksgericht) zasedat přímo do písecké sokolovny. Všech devět odsouzených z oslovského kříže z tohoto procesu bylo sťato gilotinou v pražské pankrácké „sekyrárně“ (oddělení II A) 17. srpna 1944 odpoledne v rozmezí pouhých deseti minut (mezi 16:04 a 16:14) pod pořadovými čísly 614–620 a 626–627 (všichni s úředním záznamem P+Z, tedy přechovávání osob říši nepřátelských a zbraně).</li>
-                <li><strong>Pražský proces ve Strakově akademii (25. září 1944 → poprava 7. listopadu 1944):</strong> Druhá, početnější skupina oslovských sousedů a zásobovačů (Brož, Cink, Gottfried, Hrach, Humpál, Procházka, Vlk, Němec, Míla Dráb a Anna Bartošová) čekala na uzavření rozsáhlého vyšetřovacího spisu déle; část z nich mezitím prošla nucenými pracemi v Terezíně. Jejich proces proběhl až 25. září 1944 bez regionálního divadla v sídle německých soudů ve Strakově akademii v Praze. Společně byli popraveni gilotinou na Pankráci 7. listopadu 1944 v 16:00, kde jsou v rejstříku pankrácké sekyrárny zapsáni v abecední řadě pod pořadovými čísly 761 až 769 a 771 (s označením Pol – politický delikt, u Míly Drába Z – zbraně).</li>
+                <li><strong>Výstražný proces v Písku (14. července 1944 → poprava 17. srpna 1944):</strong> Do první vlny zařadilo gestapo obyvatele lesních hájoven, kde se odbojáři ukrývali (rodiny Drábových a Bártíkových), a hlavní organizátory (rolníka Františka Charváta, Karla Fencla a bratry Říhovy). Aby nacisté exemplárně vyděsili celý kraj, přijel soudní tribunál (Volksgericht) zasedat přímo do písecké sokolovny. Všech devět odsouzených z oslovského kříže z tohoto procesu bylo sťato gilotinou v pražské pankrácké „sekyrárně“ (oddělení II A) 17. srpna 1944 odpoledne v rozmezí deseti minut (mezi 16:04 a 16:14) pod pořadovými čísly 614–620 a 626–627 (všichni s úředním záznamem P+Z, tedy přechovávání osob říši nepřátelských a zbraně).</li>
+                <li><strong>Pražský proces ve Strakově akademii (25. září 1944 → poprava 7. listopadu 1944):</strong> Druhá, početnější skupina oslovských sousedů a zásobovačů (Brož, Cink, Gottfried, Hrach, Humpál, Procházka, Vlk, Němec, Bohumil „Míla“ Dráb a Anna Bartošová) čekala na uzavření rozsáhlého vyšetřovacího spisu déle; část z nich mezitím prošla nucenými pracemi v Terezíně. Jejich proces proběhl 25. září 1944 v sídle německých soudů ve Strakově akademii v Praze. Společně byli popraveni gilotinou na Pankráci 7. listopadu 1944 v 16:00, kde jsou v rejstříku pankrácké sekyrárny zapsáni v abecední řadě pod pořadovými čísly 761 až 769 a 771 (s označením Pol – politický delikt, u Bohumila Drába Z – zbraně).</li>
               </ul>
             </div>
           </details>
@@ -2056,16 +2344,16 @@
           <div class="task-kicker terracotta" style="margin-bottom:4px;">Historický kontext</div>
           <h3>Velitelé mimo oslovský kříž</h3>
           <p>
-            V příbězích oslovských rodin se neustále opakují tři jména mužů, kvůli kterým místní riskovali životy, ale jejichž jména na dřevěném kříži 21 místních obětí nenajdete – šlo totiž o přespolní ilegální funkcionáře a velitele, kteří v oslovských lesích přežívali v úkrytech:
+            V příbězích oslovských rodin se neustále opakují jména mužů, kvůli kterým místní riskovali životy, ale jejichž jména na dřevěném kříži 21 místních obětí nenajdete – šlo totiž o přespolní ilegální pracovníky a organizátory, kteří se v oslovských lesích ukrývali:
           </p>
           <p>
-            <strong>Josef Rajskup (krycí jméno „Velký Pepík“):</strong> Hlavní velitel partyzánské a odbojové sítě v okolí Oslova, kterého místní rolníci, hajní a voraři nejdéle zásobovali a ukrývali. Vynikal obrovskou fyzickou silou a odvahou. Když 11. srpna 1943 gestapo lesní kryty obklíčilo, Rajskup prokázal neuvěřitelnou duchapřítomnost – aby nepadl do rukou nacistů živý, vrhnul se ze strmé vysoké skály přímo do hluboké řeky Otavy. Zátah díky tomu jako zázrakem přežil a v odboji pokračoval dál.
+            <strong>Josef Raiskup (krycí jméno „Velký Pepík“):</strong> Jeden z hlavních organizátorů odbojové sítě v okolí Oslova, kterého místní rolníci, hajní a voraři ukrývali a zásobovali. Když 12. srpna 1943 ráno přišel k hájence Petříkov na výzvědy a narazil na četníka Punčocháře se soudní komisí, třikrát vystřelil z pistole od boku a vrhl se ze strmého čtyřicetimetrového zarostlého srázu k řece Otavě, kterou přebrodil a unikl. V odboji pak pokračoval na Příbramsku a Sedlecku.
           </p>
           <p>
-            <strong>Josef Lanc (v místním podání „Lans“):</strong> Zkušený politický emisar vyslaný ústředním odbojem, který na Písecko přišel sjednotit odbojové buňky a organizovat sabotáže. Spolu s Rajskupem tvořil jádro lesního štábu v hájovnách Lísek a Petříkov. Jeho osud se naplnil hned při prvním velkém úderu gestapa 11. srpna 1943 – během obklíčení hájovny Petříkov u soutoku Otavy a Lomnice byl nacisty na místě zastřelen.
+            <strong>Josef Lanc (krycí jméno „Černý Petr“, v místním podání „Lans“):</strong> Zkušený politický organizátor, který na Písecko přišel budovat a propojovat odbojové buňky. Spolu s Raiskupem tvořil jádro skupiny v lesních krytech v Krkavčině a u řeky Skalice. Zahynul při prvním velkém úderu gestapa 11. srpna 1943 – při obklíčení hájenky Petříkov u soutoku Otavy a Lomnice byl gestapákem Ruprechtem na místě zastřelen.
           </p>
           <p style="margin-bottom:0;">
-            <strong>Josef Matějka a ing. Jiří Očenášek:</strong> Další klíčoví organizátoři v ilegalitě. Josef Matějka pobýval s Lancem a Rajskupem v lesních bunkrech a v srpnu 1943 byl při přepadení hájovny Petříkov zatčen gestapem. Inženýr Jiří Očenášek se skrýval v sousedních varvažovských lesích (spojku mu dělal devatenáctiletý Josef Bártík ml. s kopretinou v ruce) a později po svém zatčení pomáhal oslovským sousedům přežít v terezínském vězení.
+            <strong>Josef Matějka („Emil“) a Jiří Očenášek:</strong> Další klíčoví spolupracovníci v ilegalitě. Pražská spojka Josef Matějka pobýval s Lancem a Raiskupem v lesních bunkrech a večer 11. srpna 1943 byl při návratu ze schůzky do hájenky Petříkov zatčen gestapem. Jiří Očenášek spolupracoval s odbojem na Rožmitálsku, zajišťoval spojení a scházel se s oslovskými odbojáři v lesích u Varvažova (spojku k lesním úkrytům dělal mladý Josef Bártík ml.).
           </p>
         </section>
 
@@ -2243,6 +2531,14 @@
                 <div>
                   <div class="task-kicker">Zadání úkolu v terénu</div>
                   <p class="task-text" style="margin-top:8px;">${stop.fieldTask}</p>
+                  ${stop.fieldTaskSolution ? `
+                    <div class="task-solution-wrap">
+                      <button type="button" class="btn-reveal-solution" id="btn-reveal-solution">Odhalit řešení</button>
+                      <div class="task-solution-box" id="task-solution-box">
+                        <strong>Řešení:</strong> ${stop.fieldTaskSolution}
+                      </div>
+                    </div>
+                  ` : ''}
                 </div>
                 <button type="button" class="btn-flip secondary" id="btn-task-flip-close">Otočit kartičku zpět ↺</button>
               </div>
@@ -2325,6 +2621,32 @@
               </p>
             </div>
           </div>
+
+          <!-- ZPĚTNÁ VAZBA NA KONCI STEZKY -->
+          <section class="feedback-box" id="feedback-section" aria-label="Zpětná vazba ke stezce">
+            <div class="task-kicker terracotta">Zpětná vazba • Konec stezky</div>
+            <div class="task-title">Jak se vám Partyzánská stezka líbila?</div>
+            <p style="font-weight:600; font-size:0.94rem; margin-top:6px; color:var(--ink-muted);">
+              Budeme rádi za krátké hodnocení i případný postřeh z cesty – pomůžete nám stezku a průvodce dál zlepšovat.
+            </p>
+
+            <div class="star-rating" id="feedback-stars" role="radiogroup" aria-label="Hodnocení stezky od 1 do 5 hvězdiček">
+              <button type="button" class="star-btn" data-rating="1">★ 1</button>
+              <button type="button" class="star-btn" data-rating="2">★★ 2</button>
+              <button type="button" class="star-btn" data-rating="3">★★★ 3</button>
+              <button type="button" class="star-btn" data-rating="4">★★★★ 4</button>
+              <button type="button" class="star-btn" data-rating="5">★★★★★ 5</button>
+            </div>
+
+            <textarea class="feedback-textarea" id="feedback-comment" placeholder="Napište nám svůj dojem ze stezky, tip na vylepšení nebo zprávu o stavu cedulí v terénu (nepovinné)..."></textarea>
+
+            <div style="display:flex; flex-wrap:wrap; align-items:center; gap:10px;">
+              <button type="button" class="btn-flip" id="btn-send-feedback">Odeslat zpětnou vazbu</button>
+              <span class="quiz-feedback" id="feedback-status" style="margin-top:0; min-height:auto;"></span>
+            </div>
+
+            <div class="feedback-thanks" id="feedback-thanks"></div>
+          </section>
         `;
       }
 
@@ -2444,6 +2766,15 @@
           taskCard.classList.remove('is-flipped');
         });
 
+        const revealSolutionBtn = document.getElementById('btn-reveal-solution');
+        const solutionBox = document.getElementById('task-solution-box');
+        if (revealSolutionBtn && solutionBox) {
+          revealSolutionBtn.addEventListener('click', () => {
+            const isOpen = solutionBox.classList.toggle('visible');
+            revealSolutionBtn.textContent = isOpen ? 'Skrýt řešení' : 'Odhalit řešení';
+          });
+        }
+
         const optionBtns = document.querySelectorAll('.quiz-option');
         const feedbackEl = document.getElementById('quiz-feedback');
         const revealEl = document.getElementById('cipher-reveal');
@@ -2498,6 +2829,79 @@
             fb.className = 'quiz-feedback is-wrong';
             fb.textContent = 'Některé ze slov zatím nesedí. Zkontroluj si své poznámky z Úkolu 1 až 5 a zkus to znovu.';
             unlocked.classList.remove('visible');
+          }
+        });
+
+        // Zpětná vazba na konci stezky (odeslání do Google Tabulky přes Apps Script + uložení v prohlížeči)
+        const FEEDBACK_ENDPOINT = 'https://script.google.com/macros/s/AKfycbxll53IyTFuONMot7J_UgSWBd4FkSJrBCoweLjZru1psW7SDa_uIlwJYon_w6PndieKyg/exec';
+        const savedFeedback = JSON.parse(localStorage.getItem('oslov_trail_feedback') || 'null');
+        let selectedRating = savedFeedback ? savedFeedback.rating : 0;
+        const starBtns = document.querySelectorAll('#feedback-stars .star-btn');
+        const commentEl = document.getElementById('feedback-comment');
+        const statusEl = document.getElementById('feedback-status');
+        const thanksEl = document.getElementById('feedback-thanks');
+        const sendBtn = document.getElementById('btn-send-feedback');
+
+        function updateStarUI() {
+          starBtns.forEach(btn => {
+            btn.classList.toggle('selected', Number(btn.dataset.rating) === selectedRating);
+          });
+        }
+
+        if (savedFeedback) {
+          commentEl.value = savedFeedback.comment || '';
+          updateStarUI();
+          thanksEl.textContent = `Děkujeme za vaše hodnocení (${savedFeedback.rating}/5 ★)! Vaše zpětná vazba byla odeslána.`;
+          thanksEl.classList.add('visible');
+        }
+
+        starBtns.forEach(btn => {
+          btn.addEventListener('click', () => {
+            selectedRating = Number(btn.dataset.rating);
+            updateStarUI();
+            statusEl.textContent = '';
+          });
+        });
+
+        sendBtn.addEventListener('click', async () => {
+          const comment = commentEl.value.trim();
+          if (!selectedRating && !comment) {
+            statusEl.className = 'quiz-feedback is-wrong';
+            statusEl.textContent = 'Vyberte prosím hodnocení hvězdičkami nebo napište krátký komentář.';
+            return;
+          }
+          const payload = {
+            rating: selectedRating || 5,
+            comment,
+            timestamp: new Date().toISOString()
+          };
+
+          sendBtn.disabled = true;
+          sendBtn.textContent = 'Odesílám...';
+          statusEl.className = 'quiz-feedback';
+          statusEl.textContent = '';
+
+          try {
+            await fetch(FEEDBACK_ENDPOINT, {
+              method: 'POST',
+              mode: 'no-cors',
+              headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+              body: JSON.stringify(payload)
+            });
+
+            localStorage.setItem('oslov_trail_feedback', JSON.stringify(payload));
+            selectedRating = payload.rating;
+            updateStarUI();
+            statusEl.className = 'quiz-feedback is-correct';
+            statusEl.textContent = '';
+            thanksEl.textContent = `Děkujeme za vaši zpětnou vazbu (${payload.rating}/5 ★)! Hodnocení bylo uloženo.`;
+            thanksEl.classList.add('visible');
+          } catch (err) {
+            statusEl.className = 'quiz-feedback is-wrong';
+            statusEl.textContent = 'Nepodařilo se odeslat – zkontrolujte prosím připojení k internetu a zkuste to znovu.';
+          } finally {
+            sendBtn.disabled = false;
+            sendBtn.textContent = 'Odeslat zpětnou vazbu';
           }
         });
       }
