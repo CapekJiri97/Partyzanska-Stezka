@@ -1104,6 +1104,95 @@
       animation: fadeSlideIn 0.2s ease;
     }
 
+    .fb-question {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1.5px dashed var(--plastic-border);
+    }
+
+    .fb-question-label {
+      display: block;
+      font-size: 0.94rem;
+      font-weight: 800;
+      color: var(--ink-black);
+      margin-bottom: 9px;
+    }
+
+    .fb-question-hint {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      margin-left: 4px;
+    }
+
+    .fb-options {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .fb-options.inline {
+      flex-direction: row;
+      flex-wrap: wrap;
+    }
+
+    .fb-choice {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      background: var(--plastic-base);
+      border: 2px solid var(--ink-black);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--ink-black);
+      cursor: pointer;
+      transition: background-color 0.14s ease, border-color 0.14s ease;
+    }
+
+    .fb-choice:hover {
+      background: #FFFDF7;
+    }
+
+    .fb-choice input[type="radio"],
+    .fb-choice input[type="checkbox"] {
+      margin-top: 3px;
+      accent-color: var(--accent-forest);
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .fb-choice.is-checked {
+      background: #EFE7CC;
+      border-color: var(--accent-forest);
+    }
+
+    .fb-other-input {
+      display: none;
+      width: 100%;
+      margin-top: 7px;
+      background: #FFFDF7;
+      border: 2px solid var(--ink-black);
+      border-radius: 8px;
+      padding: 8px 11px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--ink-black);
+    }
+
+    .fb-other-input.visible {
+      display: block;
+    }
+
+    .fb-other-input:focus {
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(42, 90, 58, 0.25);
+    }
+
     /* =========================================
        HOMEPAGE ("O PARTYZÁNSKÉ STEZCE")
        ========================================= */
@@ -2623,24 +2712,108 @@
           </div>
 
           <!-- ZPĚTNÁ VAZBA NA KONCI STEZKY -->
-          <section class="feedback-box" id="feedback-section" aria-label="Zpětná vazba ke stezce">
+          <section class="feedback-box" id="feedback-section" aria-label="Zpětná vazba – Partyzánská stezka Oslov">
             <div class="task-kicker terracotta">Zpětná vazba • Konec stezky</div>
-            <div class="task-title">Jak se vám Partyzánská stezka líbila?</div>
+            <div class="task-title">Zpětná vazba – Partyzánská stezka Oslov</div>
             <p style="font-weight:600; font-size:0.94rem; margin-top:6px; color:var(--ink-muted);">
-              Budeme rádi za krátké hodnocení i případný postřeh z cesty – pomůžete nám stezku a průvodce dál zlepšovat.
+              Pomozte nám stezku dál rozvíjet. Vyplnění zabere jen 45 vteřin.
             </p>
 
-            <div class="star-rating" id="feedback-stars" role="radiogroup" aria-label="Hodnocení stezky od 1 do 5 hvězdiček">
-              <button type="button" class="star-btn" data-rating="1">★ 1</button>
-              <button type="button" class="star-btn" data-rating="2">★★ 2</button>
-              <button type="button" class="star-btn" data-rating="3">★★★ 3</button>
-              <button type="button" class="star-btn" data-rating="4">★★★★ 4</button>
-              <button type="button" class="star-btn" data-rating="5">★★★★★ 5</button>
+            <!-- 1. Celkové hodnocení -->
+            <div class="fb-question" style="border-top:none; padding-top:4px; margin-top:12px;">
+              <span class="fb-question-label">1. Jak se vám stezka a webový průvodce celkově líbili?</span>
+              <div class="star-rating" id="feedback-stars" role="radiogroup" aria-label="Hodnocení stezky od 1 do 5">
+                <button type="button" class="star-btn" data-rating="1">★ 1</button>
+                <button type="button" class="star-btn" data-rating="2">★★ 2</button>
+                <button type="button" class="star-btn" data-rating="3">★★★ 3</button>
+                <button type="button" class="star-btn" data-rating="4">★★★★ 4</button>
+                <button type="button" class="star-btn" data-rating="5">★★★★★ 5</button>
+              </div>
             </div>
 
-            <textarea class="feedback-textarea" id="feedback-comment" placeholder="Napište nám svůj dojem ze stezky, tip na vylepšení nebo zprávu o stavu cedulí v terénu (nepovinné)..."></textarea>
+            <!-- 2. S kým -->
+            <div class="fb-question">
+              <span class="fb-question-label">2. S kým jste dnes stezku prošli?</span>
+              <div class="fb-options" data-group="withWhom">
+                <label class="fb-choice"><input type="radio" name="fb_withWhom" value="Sám/sama" /><span>Sám/sama</span></label>
+                <label class="fb-choice"><input type="radio" name="fb_withWhom" value="V páru" /><span>V páru</span></label>
+                <label class="fb-choice"><input type="radio" name="fb_withWhom" value="Rodina s dětmi" /><span>Rodina s dětmi</span></label>
+                <label class="fb-choice"><input type="radio" name="fb_withWhom" value="Skupina přátel" /><span>Skupina přátel</span></label>
+                <label class="fb-choice"><input type="radio" name="fb_withWhom" value="Školní skupina/organizovaný výlet" /><span>Školní skupina/organizovaný výlet</span></label>
+                <label class="fb-choice"><input type="radio" name="fb_withWhom" value="__other__" data-other-target="fb-other-withWhom" /><span>Jiné</span></label>
+              </div>
+              <input type="text" class="fb-other-input" id="fb-other-withWhom" placeholder="Upřesněte (jiné)..." />
+            </div>
 
-            <div style="display:flex; flex-wrap:wrap; align-items:center; gap:10px;">
+            <!-- 3. Odkud -->
+            <div class="fb-question">
+              <span class="fb-question-label">3. Odkud jste na stezku vyrazili?</span>
+              <div class="fb-options" data-group="origin">
+                <label class="fb-choice"><input type="radio" name="fb_origin" value="Přímo z Oslova nebo okolních obcí" /><span>Přímo z Oslova nebo okolních obcí</span></label>
+                <label class="fb-choice"><input type="radio" name="fb_origin" value="Z Písku a blízkého okolí" /><span>Z Písku a blízkého okolí</span></label>
+                <label class="fb-choice"><input type="radio" name="fb_origin" value="Z jiného kraje jako turisté/rekreanti" /><span>Z jiného kraje jako turisté/rekreanti</span></label>
+                <label class="fb-choice"><input type="radio" name="fb_origin" value="__other__" data-other-target="fb-other-origin" /><span>Jiné</span></label>
+              </div>
+              <input type="text" class="fb-other-input" id="fb-other-origin" placeholder="Upřesněte odkud..." />
+            </div>
+
+            <!-- 4. Co zaujalo nejvíce (možno více odpovědí) -->
+            <div class="fb-question">
+              <span class="fb-question-label">4. Co vás na stezce zaujalo nejvíce?<span class="fb-question-hint">(můžete vybrat i více)</span></span>
+              <div class="fb-options" data-group="highlights">
+                <label class="fb-choice"><input type="checkbox" name="fb_highlights" value="Autentické příběhy a dopisy z Pankráce" /><span>Autentické příběhy a dopisy z Pankráce</span></label>
+                <label class="fb-choice"><input type="checkbox" name="fb_highlights" value="Replika lesního bunkru v Krkavčině" /><span>Replika lesního bunkru v Krkavčině</span></label>
+                <label class="fb-choice"><input type="checkbox" name="fb_highlights" value="Terénní úkoly v lese a luštění šifry" /><span>Terénní úkoly v lese a luštění šifry</span></label>
+                <label class="fb-choice"><input type="checkbox" name="fb_highlights" value="Medailonky 21 místních obětí" /><span>Medailonky 21 místních obětí</span></label>
+                <label class="fb-choice"><input type="checkbox" name="fb_highlights" value="Příroda a výhledy kolem Otavy a Lomnice" /><span>Příroda a výhledy kolem Otavy a Lomnice</span></label>
+                <label class="fb-choice"><input type="checkbox" name="fb_highlights" value="__other__" data-other-target="fb-other-highlights" /><span>Jiné</span></label>
+              </div>
+              <input type="text" class="fb-other-input" id="fb-other-highlights" placeholder="Co dalšího vás zaujalo..." />
+            </div>
+
+            <!-- 5. Orientace a web -->
+            <div class="fb-question">
+              <span class="fb-question-label">5. Jak se vám orientovalo v terénu a fungoval web na mobilu?</span>
+              <div class="fb-options" data-group="orientation">
+                <label class="fb-choice"><input type="radio" name="fb_orientation" value="Vše bylo přehledné a fungovalo bez potíží" /><span>Vše bylo přehledné a fungovalo bez potíží</span></label>
+                <label class="fb-choice"><input type="radio" name="fb_orientation" value="Menší potíže se signálem nebo značením, ale trasu jsme bez problému dokončili" /><span>Menší potíže se signálem nebo značením, ale trasu jsme bez problému dokončili</span></label>
+                <label class="fb-choice"><input type="radio" name="fb_orientation" value="Narazili jsme na technický problém nebo jsme bloudili" /><span>Narazili jsme na technický problém nebo jsme bloudili (napište do poznámky na konci dotazníku)</span></label>
+                <label class="fb-choice"><input type="radio" name="fb_orientation" value="__other__" data-other-target="fb-other-orientation" /><span>Jiné</span></label>
+              </div>
+              <input type="text" class="fb-other-input" id="fb-other-orientation" placeholder="Upřesněte..." />
+            </div>
+
+            <!-- 6. Místní služby -->
+            <div class="fb-question">
+              <span class="fb-question-label">6. Využili jste při návštěvě Oslova místní obchůdek, pohostinství nebo jiné služby v obci/okolí?</span>
+              <div class="fb-options" data-group="localServices">
+                <label class="fb-choice"><input type="radio" name="fb_localServices" value="Ano, využili jsme místní pohostinství / ubytování" /><span>Ano, využili jsme místní pohostinství / ubytování</span></label>
+                <label class="fb-choice"><input type="radio" name="fb_localServices" value="Zatím ne, ale plánujeme to" /><span>Zatím ne, ale plánujeme to</span></label>
+                <label class="fb-choice"><input type="radio" name="fb_localServices" value="Ne, pokračujeme rovnou domů/na další výlet" /><span>Ne, pokračujeme rovnou domů/na další výlet</span></label>
+                <label class="fb-choice"><input type="radio" name="fb_localServices" value="__other__" data-other-target="fb-other-localServices" /><span>Jiné</span></label>
+              </div>
+              <input type="text" class="fb-other-input" id="fb-other-localServices" placeholder="Upřesněte..." />
+            </div>
+
+            <!-- 7. Doporučení -->
+            <div class="fb-question">
+              <span class="fb-question-label">7. Doporučili byste stezku dál?</span>
+              <div class="fb-options inline" data-group="recommend">
+                <label class="fb-choice"><input type="radio" name="fb_recommend" value="Ano" /><span>Ano</span></label>
+                <label class="fb-choice"><input type="radio" name="fb_recommend" value="Spíše ano" /><span>Spíše ano</span></label>
+                <label class="fb-choice"><input type="radio" name="fb_recommend" value="Nevím" /><span>Nevím</span></label>
+                <label class="fb-choice"><input type="radio" name="fb_recommend" value="Spíše ne" /><span>Spíše ne</span></label>
+                <label class="fb-choice"><input type="radio" name="fb_recommend" value="Ne" /><span>Ne</span></label>
+              </div>
+            </div>
+
+            <!-- 8. Tip na zlepšení -->
+            <div class="fb-question">
+              <label class="fb-question-label" for="feedback-comment">8. Máte tip na zlepšení?</label>
+              <textarea class="feedback-textarea" id="feedback-comment" placeholder="Napište nám svůj tip, postřeh z cesty nebo zprávu o stavu cedulí v terénu (nepovinné)..."></textarea>
+            </div>
+
+            <div style="display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin-top:4px;">
               <button type="button" class="btn-flip" id="btn-send-feedback">Odeslat zpětnou vazbu</button>
               <span class="quiz-feedback" id="feedback-status" style="margin-top:0; min-height:auto;"></span>
             </div>
@@ -2833,7 +3006,7 @@
         });
 
         // Zpětná vazba na konci stezky (odeslání do Google Tabulky přes Apps Script + uložení v prohlížeči)
-        const FEEDBACK_ENDPOINT = 'https://script.google.com/macros/s/AKfycbxll53IyTFuONMot7J_UgSWBd4FkSJrBCoweLjZru1psW7SDa_uIlwJYon_w6PndieKyg/exec';
+        const FEEDBACK_ENDPOINT = 'https://script.google.com/macros/s/AKfycbz-HzdN5-8aRlnG_njezgLDTGe280b5RqGtJXoRVL1FjT1BifnbMJBHfMeGg11Ye9V-lA/exec';
         const savedFeedback = JSON.parse(localStorage.getItem('oslov_trail_feedback') || 'null');
         let selectedRating = savedFeedback ? savedFeedback.rating : 0;
         const starBtns = document.querySelectorAll('#feedback-stars .star-btn');
@@ -2841,6 +3014,7 @@
         const statusEl = document.getElementById('feedback-status');
         const thanksEl = document.getElementById('feedback-thanks');
         const sendBtn = document.getElementById('btn-send-feedback');
+        const feedbackSection = document.getElementById('feedback-section');
 
         function updateStarUI() {
           starBtns.forEach(btn => {
@@ -2848,10 +3022,55 @@
           });
         }
 
+        function syncChoiceStyles() {
+          feedbackSection.querySelectorAll('.fb-choice').forEach(label => {
+            const inp = label.querySelector('input');
+            label.classList.toggle('is-checked', Boolean(inp && inp.checked));
+          });
+          feedbackSection.querySelectorAll('input[data-other-target]').forEach(otherInp => {
+            const target = document.getElementById(otherInp.dataset.otherTarget);
+            if (target) {
+              target.classList.toggle('visible', otherInp.checked);
+            }
+          });
+        }
+
+        feedbackSection.querySelectorAll('.fb-choice input').forEach(inp => {
+          inp.addEventListener('change', () => {
+            syncChoiceStyles();
+            if (inp.dataset.otherTarget && inp.checked) {
+              const target = document.getElementById(inp.dataset.otherTarget);
+              if (target) target.focus();
+            }
+            statusEl.textContent = '';
+          });
+        });
+
+        function readRadioValue(name, otherInputId) {
+          const checked = feedbackSection.querySelector(`input[name="${name}"]:checked`);
+          if (!checked) return '';
+          if (checked.value === '__other__') {
+            const txt = otherInputId ? document.getElementById(otherInputId).value.trim() : '';
+            return txt ? `Jiné: ${txt}` : 'Jiné';
+          }
+          return checked.value;
+        }
+
+        function readCheckboxValues(name, otherInputId) {
+          const checkedEls = [...feedbackSection.querySelectorAll(`input[name="${name}"]:checked`)];
+          return checkedEls.map(el => {
+            if (el.value === '__other__') {
+              const txt = otherInputId ? document.getElementById(otherInputId).value.trim() : '';
+              return txt ? `Jiné: ${txt}` : 'Jiné';
+            }
+            return el.value;
+          }).join(', ');
+        }
+
         if (savedFeedback) {
           commentEl.value = savedFeedback.comment || '';
           updateStarUI();
-          thanksEl.textContent = `Děkujeme za vaše hodnocení (${savedFeedback.rating}/5 ★)! Vaše zpětná vazba byla odeslána.`;
+          thanksEl.textContent = `Děkujeme za vaše hodnocení (${savedFeedback.rating}/5 ★)! Vaše zpětná vazba již byla odeslána.`;
           thanksEl.classList.add('visible');
         }
 
@@ -2865,13 +3084,27 @@
 
         sendBtn.addEventListener('click', async () => {
           const comment = commentEl.value.trim();
-          if (!selectedRating && !comment) {
+          const withWhom = readRadioValue('fb_withWhom', 'fb-other-withWhom');
+          const origin = readRadioValue('fb_origin', 'fb-other-origin');
+          const highlights = readCheckboxValues('fb_highlights', 'fb-other-highlights');
+          const orientation = readRadioValue('fb_orientation', 'fb-other-orientation');
+          const localServices = readRadioValue('fb_localServices', 'fb-other-localServices');
+          const recommend = readRadioValue('fb_recommend', null);
+
+          if (!selectedRating && !withWhom && !origin && !highlights && !orientation && !localServices && !recommend && !comment) {
             statusEl.className = 'quiz-feedback is-wrong';
-            statusEl.textContent = 'Vyberte prosím hodnocení hvězdičkami nebo napište krátký komentář.';
+            statusEl.textContent = 'Vyplňte prosím alespoň jednu otázku před odesláním.';
             return;
           }
+
           const payload = {
-            rating: selectedRating || 5,
+            rating: selectedRating || '',
+            withWhom,
+            origin,
+            highlights,
+            orientation,
+            localServices,
+            recommend,
             comment,
             timestamp: new Date().toISOString()
           };
@@ -2890,11 +3123,12 @@
             });
 
             localStorage.setItem('oslov_trail_feedback', JSON.stringify(payload));
-            selectedRating = payload.rating;
             updateStarUI();
             statusEl.className = 'quiz-feedback is-correct';
             statusEl.textContent = '';
-            thanksEl.textContent = `Děkujeme za vaši zpětnou vazbu (${payload.rating}/5 ★)! Hodnocení bylo uloženo.`;
+            thanksEl.textContent = payload.rating
+              ? `Děkujeme za vyplnění dotazníku (${payload.rating}/5 ★)! Vaše zpětná vazba byla uložena.`
+              : 'Děkujeme za vyplnění dotazníku! Vaše zpětná vazba byla uložena.';
             thanksEl.classList.add('visible');
           } catch (err) {
             statusEl.className = 'quiz-feedback is-wrong';
