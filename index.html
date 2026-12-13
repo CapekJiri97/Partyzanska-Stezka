@@ -1494,6 +1494,136 @@
     }
 
     /* =========================================
+       STRÁNKA ZDROJE & GLOBÁLNÍ FOOTER OBCE OSLOV
+       ========================================= */
+    .btn-sources-link {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 4px;
+      background: var(--plastic-light);
+      color: var(--accent-terracotta);
+      border: 2px solid var(--accent-terracotta);
+      border-radius: 9px;
+      padding: 8px 14px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 800;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease, transform 0.12s ease;
+    }
+
+    .btn-sources-link:hover {
+      background: var(--accent-terracotta);
+      color: var(--plastic-light);
+      transform: translateY(-1px);
+    }
+
+    .sources-group {
+      background: rgba(252, 249, 238, 0.85);
+      border: 2px solid var(--ink-black);
+      border-radius: 14px;
+      padding: 16px 18px;
+      margin-bottom: 16px;
+    }
+
+    .sources-group h3 {
+      font-size: 1.06rem;
+      font-weight: 800;
+      color: var(--accent-forest);
+      margin-bottom: 10px;
+      padding-bottom: 6px;
+      border-bottom: 1.5px dashed var(--plastic-border);
+    }
+
+    .sources-list {
+      margin: 0 0 0 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .sources-list li {
+      font-size: 0.92rem;
+      font-weight: 600;
+      line-height: 1.55;
+      color: var(--ink-black);
+      overflow-wrap: anywhere;
+    }
+
+    .sources-list a {
+      color: var(--accent-terracotta);
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .sources-list a:hover {
+      color: var(--accent-terracotta-hover);
+    }
+
+    .site-footer {
+      margin-top: 16px;
+      background: rgba(252, 249, 238, 0.72);
+      border: 2px solid var(--plastic-border);
+      border-radius: 14px;
+      padding: 16px 18px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      line-height: 1.55;
+      color: var(--ink-muted);
+    }
+
+    .site-footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-bottom: 12px;
+    }
+
+    .site-footer h4 {
+      font-size: 0.8rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-black);
+      margin-bottom: 5px;
+    }
+
+    .site-footer a {
+      color: var(--accent-terracotta);
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .site-footer-link-btn {
+      appearance: none;
+      background: none;
+      border: 0;
+      padding: 0;
+      font: inherit;
+      color: var(--accent-terracotta);
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      cursor: pointer;
+    }
+
+    .site-footer-bottom {
+      padding-top: 10px;
+      border-top: 1.5px dashed var(--plastic-border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+    }
+
+    /* =========================================
        LIGHTBOX PRO ZVĚTŠENÍ FOTOGRAFIÍ
        ========================================= */
     .lightbox {
@@ -1605,6 +1735,36 @@
         <span id="footer-counter">Úvodní stránka</span>
       </div>
       <div class="qr-tabs" id="qr-tabs"></div>
+    </footer>
+
+    <!-- Společná informační patička na všech stránkách -->
+    <footer class="site-footer" aria-label="Kontakt na Obec Oslov a informace o webu">
+      <div class="site-footer-grid">
+        <div>
+          <h4>Provozovatel a kontakt</h4>
+          <div><strong>Obec Oslov</strong> • Obecní úřad Oslov</div>
+          <div>Oslov 86, 398 35 Oslov • IČO: 00249955</div>
+          <div>Datová schránka: k9jb439</div>
+        </div>
+        <div>
+          <h4>Úřední spojení</h4>
+          <div>Tel.: <a href="tel:+420382285632">382 285 632</a> / <a href="tel:+420776285632">776 285 632</a></div>
+          <div>E-mail: <a href="mailto:obec@oslov.cz">obec@oslov.cz</a></div>
+          <div>Web: <a href="https://www.oslov.cz" target="_blank" rel="noopener noreferrer">www.oslov.cz</a></div>
+        </div>
+        <div>
+          <h4>O průvodci a soukromí</h4>
+          <div>Pietní a naučný projekt věnovaný památce odbojové skupiny Oslov.</div>
+          <div>Web nepoužívá reklamy ani sledovací cookies; postup v šifře se ukládá pouze lokálně ve vašem prohlížeči.</div>
+        </div>
+      </div>
+      <div class="site-footer-bottom">
+        <span>© 2026 Obec Oslov • Partyzánská stezka Oslov (Vydáno 2026)</span>
+        <span>
+          <button type="button" class="site-footer-link-btn" id="footer-sources-link">Použité zdroje a literatura</button>
+          • Veškeré historické texty a reprodukce slouží ke vzdělávacím a pietním účelům.
+        </span>
+      </div>
     </footer>
   </div>
 
@@ -2226,6 +2386,8 @@
         counterEl.textContent = 'Úvodní přehled stezky';
       } else if (currentView === 'kriz') {
         counterEl.textContent = 'Památník • 21 popravených';
+      } else if (currentView === 'zdroje') {
+        counterEl.textContent = 'Zdroje a literatura';
       } else {
         counterEl.textContent = `Úkol ${currentView} / 6`;
       }
@@ -2334,6 +2496,7 @@
             <li><strong>Odkud čerpáme:</strong> Obsah stezky a webu vychází z regionální literatury (zejména z knihy <em>Mezi dvěma řekami</em> od Jindry Černohorského), dobových archivních dokladů a místních pamětních záznamů v Oslově.</li>
             <li><strong>Na co se připravit:</strong> Trasa vede po lesních i polních cestách a kolem strmých strání nad řekou, proto doporučujeme pevnou obuv. V hlubším údolí může být slabší mobilní signál – aplikaci se proto vyplatí otevřít už před vstupem do lesa.</li>
           </ul>
+          <a href="#zdroje" class="btn-sources-link" id="btn-more-sources">Více o zdrojích →</a>
         </div>
 
         <div class="story-section-header">
@@ -2418,7 +2581,90 @@
         navigateTo(1);
       });
 
+      document.getElementById('btn-more-sources').addEventListener('click', (e) => {
+        e.preventDefault();
+        navigateTo('zdroje');
+      });
+
       bindLightboxImages();
+    }
+
+    // =========================================================================
+    // VYKRESLENÍ STRÁNKY SE ZDROJI (#zdroje)
+    // =========================================================================
+    function renderZdrojePage() {
+      const container = document.getElementById('page-container');
+
+      container.innerHTML = `
+        <div class="top-action-bar">
+          <button type="button" class="btn-about-trail" id="btn-sources-top-home">
+            ← Zpět na hlavní stránku
+          </button>
+          <button type="button" class="btn-scroll-tasks" id="btn-sources-top-trail">
+            Vyrazit na Úkol 1 →
+          </button>
+        </div>
+
+        <div class="stop-meta">Bibliografie a prameny • Partyzánská stezka Oslov</div>
+        <h1>Použité zdroje a literatura</h1>
+
+        <p style="font-weight:600; font-size:0.97rem; margin-bottom:18px;">
+          Historické texty na informačních cedulích i v tomto webovém průvodci vycházejí z archivních dokumentů, obecních pamětních knih, odborné i regionální literatury a ověřených elektronických pramenů.
+        </p>
+
+        <section class="sources-group" aria-label="Archivní a nepublikované prameny">
+          <h3>1. Archivní a nepublikované prameny</h3>
+          <ul class="sources-list">
+            <li>DRÁB, Bohumil. <em>Dopis adresovaný rodině</em>. Praha-Pankrác (pankrácká sekyrárna), 7. 11. 1944. Uloženo v: soukromý archiv pamětnice Jaroslavy Smolové.</li>
+            <li>HRACH, Čeněk. <em>Dopis adresovaný rodině</em>. Praha-Pankrác (pankrácká sekyrárna), 24. 9. 1944. Uloženo v: soukromý archiv pamětnice Evy Chocholové.</li>
+            <li><em>Pamětní kniha obce Oslov (1941–1943)</em>. Uloženo v: Obecní úřad Oslov.</li>
+            <li><em>Pamětní kniha obce Oslov (1944–1945)</em>. Uloženo v: Obecní úřad Oslov.</li>
+            <li><em>Pamětní kniha obce Tukleky (1941–1945)</em>. Uloženo v: Obecní úřad Oslov.</li>
+          </ul>
+        </section>
+
+        <section class="sources-group" aria-label="Tištěná literatura">
+          <h3>2. Tištěná literatura</h3>
+          <ul class="sources-list">
+            <li>BLAŽEK, Miloš. <em>Přežil jsem v Moravcově pekle</em>. Písek: <a href="https://www.databazeknih.cz/nakladatelstvi/prachenske-nakladatelstvi-pisek-6127" target="_blank" rel="noopener noreferrer">Prácheňské nakladatelství (Písek)</a>, 2003. ISBN 80-86566-21-8.</li>
+            <li>BOŘÁNEK, František. <em>Oslov slaví 850 let</em>. Oslov: Obec Oslov, 2017.</li>
+            <li>ČERNOHORSKÝ, Jindra. <em>Mezi dvěma řekami: reportáž o práci a osudech ilegální skupiny Oslov za okupace</em>. Písek: Redakce novin Zítřek, 1966.</li>
+            <li>PIXOVÁ, Jaroslava. <em>Střípky vzpomínek na starý Písek 3</em>. Blanice, 2026. ISBN 978-80-907560-8-3.</li>
+            <li>PIXOVÁ, Jaroslava. <em>Zpívající řeka od Smetiprachu po Zvíkov</em>. Blanice, 2019. ISBN 978-80-907560-0-7.</li>
+            <li>RAMEŠ, Karel a Vladimír THIELE. <em>Žaluji: pankrácká kalvárie. 1. svazek</em>. Praha: Orbis, 1946.</li>
+            <li>RAMEŠ, Karel a Vladimír THIELE. <em>Žaluji: pankrácká kalvárie. 2. svazek</em>. Praha: Orbis, 1946.</li>
+            <li>SLABA, R. <em>Partyzánská stezka Oslov</em>. Písek: Jitex, 1974.</li>
+            <li>ŠMÍD, Stanislav. <em>Proti fašismu: předpoklady a vývoj hnutí odporu proti fašistické okupaci na Písecku</em>. České Budějovice: Jihočeské nakladatelství, 1983.</li>
+            <li>ŠMÍD, Zdeněk. <em>Otava: putování po řece</em>. Praha: Paseka, 2005. Putování po řekách, 1. díl. ISBN 80-7185-742-4.</li>
+          </ul>
+        </section>
+
+        <section class="sources-group" aria-label="Elektronické zdroje">
+          <h3>3. Elektronické zdroje</h3>
+          <ul class="sources-list">
+            <li>JIRÁK, Petr. <em>O zapomenutém místním rodákovi a odbojáři Josefu Raiskupovi</em> [online]. Městské kulturní středisko Kojetín, 11. 4. 2016 [cit. 2026-11-15]. Dostupné z: <a href="https://mekskojetin.cz/zajimavosti-z-historie/234/o-zapomenutem-mistnim-rodakovi-a-odbojari-josefu-raiskupovi" target="_blank" rel="noopener noreferrer">https://mekskojetin.cz/zajimavosti-z-historie/234/o-zapomenutem-mistnim-rodakovi-a-odbojari-josefu-raiskupovi</a></li>
+            <li>JUŘÍČKŮV MLÝN. <em>Seznam popravených odbojářů v Pankrácké věznici v Praze</em> [online]. [cit. 2026-11-15]. Dostupné z: <a href="https://www.jurickuvmlyn.cz/pankrac/" target="_blank" rel="noopener noreferrer">https://www.jurickuvmlyn.cz/pankrac/</a></li>
+            <li>PRÁCHEŇSKÉ MUZEUM V PÍSKU. <em>Prácheňské muzeum v Písku v roce 2011: zpráva o činnosti za rok 2011</em> [online]. Písek: Prácheňské muzeum v Písku, 2012 [cit. 2026-11-15]. ISBN 978-80-86193-35-9. Dostupné z: <a href="https://www.prachenskemuzeum.cz/files/vyrocni-zprava-2011.pdf" target="_blank" rel="noopener noreferrer">https://www.prachenskemuzeum.cz/files/vyrocni-zprava-2011.pdf</a></li>
+            <li>PROCHÁZKA, Aleš. <em>Poslední týdny druhé světové války na Písecku</em> [online]. České Budějovice, 2013 [cit. 2026-11-15]. Bakalářská práce. Jihočeská univerzita v Českých Budějovicích, Pedagogická fakulta. Vedoucí práce Marek Šmíd. Dostupné z: <a href="https://www.alesovo.cz/wp-content/uploads/2026/09/PROCHAZKA_Ales-Posledni_tydny_druhe_svetove_valky_na_Pisecku_2013.pdf" target="_blank" rel="noopener noreferrer">https://www.alesovo.cz/wp-content/uploads/2026/09/PROCHAZKA_Ales-Posledni_tydny_druhe_svetove_valky_na_Pisecku_2013.pdf</a></li>
+            <li>ÚSTAV PRO STUDIUM TOTALITNÍCH REŽIMŮ. <em>Pankrácká „sekyrárna“ – oddělení II A v policejní věznici gestapa v Praze na Pankráci</em> [online]. [cit. 2026-11-15]. Dostupné z: <a href="https://www.ustrcr.cz/uvod/pankracka-sekyrarna/#rejstrik" target="_blank" rel="noopener noreferrer">https://www.ustrcr.cz/uvod/pankracka-sekyrarna/#rejstrik</a></li>
+            <li>ÚSTAV PRO STUDIUM TOTALITNÍCH REŽIMŮ. <em>Rejstřík odsouzených k smrti na oddělení II A pankrácké věznice (5. 4. 1943 – 21. 4. 1945)</em> [online]. [cit. 2026-11-15]. Dostupné z: <a href="https://www.ustrcr.cz/data/pdf/projekty/vezenstvi/rejstrik.pdf" target="_blank" rel="noopener noreferrer">https://www.ustrcr.cz/data/pdf/projekty/vezenstvi/rejstrik.pdf</a></li>
+          </ul>
+        </section>
+
+        <div class="bottom-nav-row">
+          <button type="button" class="btn-about-trail" id="btn-sources-bottom-home">
+            ← Zpět na hlavní stránku
+          </button>
+          <button type="button" class="btn-scroll-tasks" id="btn-sources-bottom-trail">
+            Vyrazit na Úkol 1 →
+          </button>
+        </div>
+      `;
+
+      document.getElementById('btn-sources-top-home').addEventListener('click', () => navigateTo('home'));
+      document.getElementById('btn-sources-bottom-home').addEventListener('click', () => navigateTo('home'));
+      document.getElementById('btn-sources-top-trail').addEventListener('click', () => navigateTo(1));
+      document.getElementById('btn-sources-bottom-trail').addEventListener('click', () => navigateTo(1));
     }
 
     // =========================================================================
@@ -3240,7 +3486,7 @@
     });
 
     // =========================================================================
-    // NAVIGACE MEZI HOMEPAGE (#home), KŘÍŽEM (#kriz) A ÚKOLY (#ukol1 – #ukol6)
+    // NAVIGACE MEZI HOMEPAGE (#home), KŘÍŽEM (#kriz), ZDROJI (#zdroje) A ÚKOLY (#ukol1 – #ukol6)
     // =========================================================================
     function navigateTo(target) {
       if (target === 'home') {
@@ -3253,6 +3499,11 @@
         window.history.replaceState(null, '', '#kriz');
         renderFooterNav();
         renderKrizPage();
+      } else if (target === 'zdroje') {
+        currentView = 'zdroje';
+        window.history.replaceState(null, '', '#zdroje');
+        renderFooterNav();
+        renderZdrojePage();
       } else {
         const stopId = Number(target);
         if (stopId < 1 || stopId > STOPS_DATA.length) return;
@@ -3272,6 +3523,12 @@
         renderKrizPage();
         return;
       }
+      if (hash.includes('zdroje')) {
+        currentView = 'zdroje';
+        renderFooterNav();
+        renderZdrojePage();
+        return;
+      }
       const match = hash.match(/(?:ukol|qr)([1-6])/);
       if (match) {
         currentView = Number(match[1]);
@@ -3283,6 +3540,8 @@
         renderHomePage();
       }
     }
+
+    document.getElementById('footer-sources-link').addEventListener('click', () => navigateTo('zdroje'));
 
     window.addEventListener('hashchange', initFromHash);
     initFromHash();
