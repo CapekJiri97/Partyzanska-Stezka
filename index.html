@@ -253,6 +253,48 @@
       line-height: 1.6;
     }
 
+    .field-task-intro {
+      font-size: 0.95rem;
+      font-weight: 600;
+      line-height: 1.6;
+      color: var(--ink-black);
+      margin-top: 8px;
+      padding-bottom: 10px;
+      border-bottom: 1.5px dashed var(--plastic-border);
+    }
+
+    .field-task-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .field-task-item {
+      background: rgba(252, 249, 238, 0.72);
+      border: 1.5px solid var(--plastic-border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.94rem;
+      font-weight: 600;
+      line-height: 1.55;
+      color: var(--ink-black);
+    }
+
+    .field-task-label {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      background: var(--accent-forest);
+      color: var(--plastic-light);
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-right: 7px;
+      vertical-align: 1px;
+    }
+
     .btn-flip {
       align-self: flex-start;
       appearance: none;
@@ -1611,7 +1653,11 @@
             <li><strong>Příprava na svobodu:</strong> Zakládali tajné tříčlenné buňky (tzv. trojky) a revoluční národní výbory (místní výbor nesl krycí název <em>Lípa</em>), které měly na konci války převzít správu v obcích.</li>
           </ul>
         `,
-        fieldTask: "Na této stezce vás čeká 6 zastavení – na prvních pěti získáte vždy jedno slovo do tajné partyzánské šifry, kterou na konci stezky u Oslova odemknete. Odbojáři se v lese i u hájoven poznávali podle smluvených hesel, nenápadných předmětů nebo domluveného zaklepání na okno.<br><br><strong>Úkol:</strong> Než vstoupíte hlouběji do lesa, vymyslete si ve skupině vlastní tajné heslo nebo rytmus zaklepání a vyzkoušejte si ho na nejbližším kmeni stromu.",
+        fieldIntro: "Na této stezce vás čeká 6 zastavení – na prvních pěti získáte vždy jedno slovo do tajné partyzánské šifry, kterou na konci stezky u Oslova odemknete. Odbojáři se v lese i u hájoven poznávali podle smluvených hesel, nenápadných předmětů nebo domluveného zaklepání na okno.",
+        fieldTasks: [
+          { label: "Úkol A", text: "Než vstoupíte hlouběji do lesa, vymyslete si ve skupině vlastní tajné heslo nebo rytmus zaklepání." },
+          { label: "Úkol B", text: "Vyzkoušejte si smluvené znamení na nejbližším kmeni stromu." }
+        ],
         quiz: {
           question: "Jaké krycí jméno používal hlavní velitel oslovské skupiny Josef Lanc?",
           options: [
@@ -1644,7 +1690,11 @@
           <h3>Moták s prosbou o černou nit</h3>
           <p>Zatčený hajný Josef Dráb dokázal ještě na jaře 1944 z klatovského vězení propašovat dva tajné motáky své tetě Jindřišce Stehlíkové. V prvním varoval přátele a rodinu Průšových, ve druhém stála dojemná prosba: <em>„Drahá tetičko. Předem pozdrav a zaplaťpánbůh za všechno. Prosím Vás o kousek nitě, hlavně černé, do punčoch nasoukat. Příští týden někdo odjedeme. Na shledanou brzo.“</em></p>
         `,
-        fieldTask: "Rozhlédni se kolem hájovny do lesa a představ si srpnové ráno roku 1943, kdy se mezi stromy tiše blížili muži s kulovnicemi přes rameno.<br><br><strong>Úkol:</strong> Zkus uhodnout, za koho se převlékli gestapáci z Klatov, aby v oslovských lesích splynuli s okolím a nikdo je nepoznal – a představ si, jak těžké bylo pro hajného Drába i jeho rodinu rozlišit v lese skutečného kolegu lesníka od nepřítele.",
+        fieldIntro: "Rozhlédni se kolem hájovny do lesa a představ si srpnové ráno roku 1943, kdy se mezi stromy tiše blížili muži s kulovnicemi přes rameno.",
+        fieldTasks: [
+          { label: "Úkol A", text: "Zkus uhodnout, za koho se převlékli gestapáci z Klatov, aby v oslovských lesích splynuli s okolím a nikdo je nepoznal." },
+          { label: "Úkol B", text: "Představ si, jak těžké bylo pro hajného Drába i jeho rodinu rozlišit v lese skutečného kolegu lesníka od nepřítele." }
+        ],
         fieldTaskSolution: "Za myslivce a lesníky.",
         quiz: {
           question: "O jakou obyčejnou věc prosil hajný Josef Dráb svou tetu v tajném motáku z vězení?",
@@ -1706,7 +1756,11 @@
           </div>
           <p>Za minulého režimu byly v oslovském lese postaveny dva „bunkry“ jako součást tehdejší, ideologicky upravené a delší partyzánské stezky, jeden z nich se již nedochoval. Při jeho stavbě se však použily novodobé materiály, které za druhé světové války partyzáni v lese prokazatelně nepoužívali. Kvůli této historické nepřesnosti byla tato část ze současné trasy vypuštěna a dnešní stezka vede pouze po autentických místech.</p>
         `,
-        fieldTask: "Dojdi k replice dřevěného krytu a nahlédni dovnitř. Představ si, že v takto malém prostoru pod zemí žilo několik mužů, stála tam kamínka, zbraně a tiskařský stroj. Zkus na 20 vteřin úplně ztichnout a zaposlouchat se do zvuků lesa – dokázal/a bys podle sluchu poznat, zda po pěšině přichází kamarád se zásobami, nebo cizí slídil? Poté se rozhlédni kolem krytu a najdi tři pařezy – dokážeš si představit, že by z nich stoupal kouř?",
+        fieldIntro: "Dojdi k replice dřevěného krytu a nahlédni dovnitř. Představ si, že v takto malém prostoru pod zemí žilo několik mužů, stála tam kamínka, zbraně a tiskařský stroj.",
+        fieldTasks: [
+          { label: "Úkol A", text: "Zkus na 20 vteřin úplně ztichnout a zaposlouchat se do zvuků lesa – dokázal/a bys podle sluchu poznat, zda po pěšině přichází kamarád se zásobami, nebo cizí slídil?" },
+          { label: "Úkol B", text: "Rozhlédni se kolem krytu a najdi tři pařezy – dokážeš si představit, že by z nich stoupal kouř?" }
+        ],
         quiz: {
           question: "Jak partyzáni zamaskovali komín a větrák původního podzemního krytu, aby si jich v lese nikdo nevšiml?",
           options: [
@@ -1755,7 +1809,10 @@
           <h3>Zajímavost z okolí: Utajený hrdina ze Zvíkova</h3>
           <p>S ilegální skupinou Oslov úzce spolupracoval také Josef Hruška, tehdejší kastelán na nedalekém hradě Zvíkov. Hrad za protektorátu lákal k výletům i nacistické mocipány – například poslední květnovou neděli roku 1943 musel kastelán Hruška obsloužit nezvané hosty z řad německých důstojníků písecké posádky a místních Němců (celkem 65 osob, kvůli nimž si musel vypůjčit další příbory). Nacisté přitom netušili, že kastelán udržuje přímé kontakty s oslovským odbojem. Hruška zároveň věděl o stycích místního udavače Michala Ledneye s Němci. Když na vlastní oči spatřil, jak Ledney hází udavačský pohled adresovaný NSDAP v Písku do poštovní schránky přímo na hradě, schránku svým klíčem tajně odemkl, poštu prohlédl a udání spálil, čímž ohroženým lidem zachránil svobodu.</p>
         `,
-        fieldTask: "Podívej se směrem k vodě a strmým stráním kolem řeky. Troufl by sis v těchto místech skočit ze 40metrového srázu dolů, kdyby ti šlo o život jako Josefovi?",
+        fieldIntro: "Podívej se směrem k vodě a strmým stráním kolem řeky.",
+        fieldTasks: [
+          { label: "Úkol 1", text: "Troufl by sis v těchto místech skočit ze 40metrového srázu dolů, kdyby ti šlo o život jako Josefovi?" }
+        ],
         quiz: {
           question: "Jak se jmenovala hájenka u soutoku, která dnes leží zatopená pod hladinou Orlické přehrady?",
           options: [
@@ -1790,7 +1847,11 @@
             <li><strong>Jaroslav Gottfried:</strong> Mladý zemědělec ze samot (narozen 15. května 1923 v Oslově) do odboje vstoupil v necelých 20 letech, sbíral po samotách potraviny a peníze pro lesní bunkry. Zatčen byl 10. dubna 1944 ráno a popraven gilotinou na Pankráci 7. listopadu 1944 ve věku 21 let.</li>
           </ul>
         `,
-        fieldTask: "Představ si, že jsi tajný kurýr zdejších samot a za tmy neseš jídlo lidem ukrytým v lese. V obchodech je všechno na přídělové lístky a po okolí slídí udavači jako Michal Ledney.<br><br><strong>Úkol:</strong> Co bys schoval/a do batohu nebo nůše (podobně jako místní hospodáři nosili čtyřkilové bochníky chleba, sádlo, mouku či uzené maso) a pod jakou záminkou bys vysvětlil/a svou cestu k lesu, kdyby tě na pěšině potkal zvědavý soused?",
+        fieldIntro: "Představ si, že jsi tajný kurýr zdejších samot a za tmy neseš jídlo lidem ukrytým v lese. V obchodech je všechno na přídělové lístky a po okolí slídí udavači jako Michal Ledney.",
+        fieldTasks: [
+          { label: "Úkol A", text: "Co bys schoval/a do batohu nebo nůše (podobně jako místní hospodáři nosili čtyřkilové bochníky chleba, sádlo, mouku či uzené maso)?" },
+          { label: "Úkol B", text: "Pod jakou záminkou bys vysvětlil/a svou cestu k lesu, kdyby tě na pěšině potkal zvědavý soused?" }
+        ],
         quiz: {
           question: "Jak zachránili odbojáři v čele s Františkem Charvátem a hajným Drábem život Tomáši Ištvánovi z tábora v Letech, když mělo dojít k transportu do Osvětimi?",
           options: [
@@ -2619,7 +2680,16 @@
               <div class="flip-face flip-back">
                 <div>
                   <div class="task-kicker">Zadání úkolu v terénu</div>
-                  <p class="task-text" style="margin-top:8px;">${stop.fieldTask}</p>
+                  ${stop.fieldIntro ? `<p class="field-task-intro">${stop.fieldIntro}</p>` : ''}
+                  ${Array.isArray(stop.fieldTasks) ? `
+                    <div class="field-task-list">
+                      ${stop.fieldTasks.map(t => `
+                        <div class="field-task-item">
+                          <span class="field-task-label">${t.label}</span>${t.text}
+                        </div>
+                      `).join('')}
+                    </div>
+                  ` : `<p class="task-text" style="margin-top:8px;">${stop.fieldTask || ''}</p>`}
                   ${stop.fieldTaskSolution ? `
                     <div class="task-solution-wrap">
                       <button type="button" class="btn-reveal-solution" id="btn-reveal-solution">Odhalit řešení</button>
